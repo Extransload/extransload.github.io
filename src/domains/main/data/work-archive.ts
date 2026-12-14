@@ -452,6 +452,7 @@ export const works: WorkProject[] = [
     ],
     stack: 'Electron · React · BlockNote · Vite · Playwright · JSON',
     links: [
+      { label: '소개 페이지', href: 'https://extransload.github.io/notepane/' },
       { label: 'GitHub', href: 'https://github.com/Extransload/NotePane' },
       { label: '사용 안내', href: 'https://github.com/Extransload/NotePane/blob/main/docs/usage.md' },
     ],
