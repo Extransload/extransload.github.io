@@ -49,8 +49,8 @@
         <div class="line" data-sync="arrive" hidden><span class="box"></span><span class="txt">Book the venue</span></div>
       </div>
     </div>
-    <div class="dev-name" style="left:20px" aria-hidden="true">MACBOOK AIR</div>
-    <div class="dev-name" style="left:580px" aria-hidden="true">MAC MINI</div>
+    <div class="dev-name" style="left:20px" aria-hidden="true">LAPTOP</div>
+    <div class="dev-name" style="left:580px" aria-hidden="true">DESKTOP</div>
     <svg class="wire" viewBox="0 0 160 120" aria-hidden="true">
       <path d="M0 60 C40 60 50 30 80 30 C110 30 120 60 160 60"/>
       <circle class="vault" cx="80" cy="30" r="20"/>
