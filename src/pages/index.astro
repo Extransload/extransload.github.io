@@ -7,7 +7,15 @@ const adminOrigin = adminUrl?.replace(/\/+$/, '').replace(/\/admin$/, '') || '';
 ---
 
 <SplashLayout title="Extransload" description="쓰고 만들고 놀며, 한 장씩 채워갑니다.">
+  <!-- With WebGL the paper fallback never flashes: keep the contents hidden behind a loader until the 3D backdrop is up. -->
+  <script is:inline>
+    if ('WebGL2RenderingContext' in window) {
+      document.documentElement.dataset.splash = 'loading';
+      window.setTimeout(() => delete document.documentElement.dataset.splash, 10000);
+    }
+  </script>
   <main class="book-splash">
+    <div class="splash-loading" role="status" aria-label="불러오는 중"><span aria-hidden="true"></span></div>
     <section class="book-splash__face" id="cover" aria-labelledby="splash-title">
       <div class="book-splash__crest" aria-hidden="true">
         <img
@@ -20,14 +28,7 @@ const adminOrigin = adminUrl?.replace(/\/+$/, '').replace(/\/admin$/, '') || '';
           decoding="async"
         />
       </div>
-
-      <div class="book-splash__center">
-        <h1 class="book-splash__title" id="splash-title">
-          <span class="splash-sr-only">Extransload</span>
-          <img src="/images/extransload-wordmark-crest-tone.webp" class="book-splash__title-glyph" alt="" width="2100" height="402" fetchpriority="high" data-no-zoom />
-        </h1>
-      </div>
-      <p class="book-splash__tagline">쓰고 만들고 놀며, 한 장씩 채워갑니다.</p>
+      <h1 class="splash-sr-only" id="splash-title">Extransload</h1>
       {adminUrl && <div class="book-splash__admin" aria-label="관리자 메뉴" data-admin-controls hidden>
         <a class="book-splash__admin-login" data-admin-login href={`${adminOrigin}/auth/github`} aria-label="관리자 로그인" title="관리자 로그인">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2" /><path d="M5.5 20c.7-3.1 3-5 6.5-5s5.8 1.9 6.5 5" /></svg>
@@ -40,6 +41,13 @@ const adminOrigin = adminUrl?.replace(/\/+$/, '').replace(/\/admin$/, '') || '';
     <SplashTrail />
   </main>
 </SplashLayout>
+<script>
+  const trail = document.querySelector<HTMLElement>('.splash-trail');
+  if (trail)
+    void import('../domains/main/scripts/splash-backdrop')
+      .then(({ mountSplashBackdrop }) => mountSplashBackdrop(trail))
+      .finally(() => delete document.documentElement.dataset.splash);
+</script>
 {adminUrl && <script is:inline define:vars={{ adminOrigin }}>
   const controls = document.querySelector('[data-admin-controls]');
   const login = document.querySelector('[data-admin-login]');

@@ -17,26 +17,26 @@ const themeColor = (page: Page, token: string) =>
 const opacityOf = (page: Page, selector: string) =>
   page.locator(selector).evaluate((element) => parseFloat(getComputedStyle(element).opacity));
 
-test('splash shows the whole book on one screen without a new splash client script', async ({ page }) => {
+test('splash shows the whole book on one screen over its 3D worlds', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await expect(
     page.locator('[data-enhanced], [data-chapter-locked], [data-chapter-visible], [data-cover-ready]'),
   ).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBeLessThanOrEqual(1);
-  for (const selector of ['.book-splash__crest', '.book-splash__title-glyph', '.book-splash__tagline']) {
-    await expect(page.locator(selector)).toBeInViewport();
-    expect(await opacityOf(page, selector)).toBe(1);
-  }
+  await expect(page.locator('.book-splash__crest')).toBeInViewport();
+  expect(await opacityOf(page, '.book-splash__crest')).toBe(1);
   for (const chapter of splashChapters)
     await expect(page.locator(`a.splash-stop#${chapter.id}`)).toBeInViewport({ ratio: 1 });
   await expect(page.locator('.splash-trail script')).toHaveCount(0);
-  // The pre-existing shared lightbox remains; the trail itself adds no runtime.
-  await expect(page.locator('script[src]')).toHaveCount(1);
-  await expect(page.locator('script[src]')).toHaveAttribute('src', /\/_astro\/ImageLightbox\./);
+  // One click-through backdrop draws the five worlds; the paper art keeps its boxes as the fallback.
+  await expect(page.locator('.splash-trail')).toHaveAttribute('data-art', '3d');
+  await expect(page.locator('canvas.splash-backdrop')).toHaveCount(1);
+  await expect(page.locator('canvas.splash-backdrop')).toHaveCSS('pointer-events', 'none');
+  await expect(page.locator('.splash-stop__art svg.chapter-art').first()).toHaveCSS('visibility', 'hidden');
 });
 
-test('splash keeps the original branding in a compact header at every width', async ({ page }) => {
+test('splash shows only the crest above the contents and keeps the name as a hidden heading', async ({ page }) => {
   for (const [width, height] of [
     [1512, 830],
     [1440, 900],
@@ -51,29 +51,17 @@ test('splash keeps the original branding in a compact header at every width', as
       'src',
       '/images/splash-crest-embroidered.webp',
     );
-    await expect(page.locator('.book-splash__title-glyph')).toHaveAttribute(
-      'src',
-      '/images/extransload-wordmark-crest-tone.webp',
-    );
-    await expect(page.locator('.book-splash__tagline')).toHaveText('쓰고 만들고 놀며, 한 장씩 채워갑니다.');
+    await expect(page.getByRole('heading', { level: 1, name: 'Extransload' })).toHaveCount(1);
+    expect(await page.locator('h1').evaluate((e) => e.getBoundingClientRect().width)).toBeLessThanOrEqual(1);
     const gaps = await page.evaluate(() => {
       const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
-      const crest = box('.book-splash__crest');
-      const mark = box('.book-splash__title-glyph');
-      const tagline = box('.book-splash__tagline');
       return {
-        crestToMark: mark.top - crest.bottom,
-        markToTagline: tagline.top - mark.bottom,
-        canvasGap: box('.splash-trail__canvas').top - tagline.bottom,
+        canvasGap: box('.splash-trail__canvas').top - box('.book-splash__crest').bottom,
         headerBottom: box('.book-splash__face').bottom,
       };
     });
-    expect(gaps.markToTagline).toBeGreaterThanOrEqual(0);
-    expect(gaps.markToTagline).toBeLessThanOrEqual(16);
-    expect(gaps.crestToMark).toBeGreaterThan(gaps.markToTagline * 3);
-    expect(gaps.crestToMark).toBeLessThan(80);
     expect(gaps.canvasGap).toBeGreaterThanOrEqual(16);
-    expect(gaps.headerBottom).toBeLessThan(240);
+    expect(gaps.headerBottom).toBeLessThan(140);
   }
 });
 
@@ -82,13 +70,11 @@ test('splash gives the enlarged contents the space saved by the compact header',
   await page.goto('/');
   const sizes = await page.evaluate(() => ({
     crest: document.querySelector('.book-splash__crest')!.getBoundingClientRect().width,
-    title: document.querySelector('.book-splash__title-glyph')!.getBoundingClientRect().width,
     contents: document.querySelector('.splash-trail__canvas')!.getBoundingClientRect().width,
     art: document.querySelector('.splash-stop__art')!.getBoundingClientRect().width,
   }));
-  expect(sizes.crest).toBeLessThan(80);
-  expect(sizes.title).toBeLessThan(340);
-  expect(sizes.contents).toBeGreaterThan(1100);
+  expect(sizes.crest).toBeLessThan(90);
+  expect(sizes.contents).toBeGreaterThan(1200);
   expect(sizes.art).toBeGreaterThan(180);
 });
 
@@ -208,7 +194,6 @@ test('splash chapters retain their data, accessible names and destinations', asy
     const stop = page.locator(`a.splash-stop#${chapter.id}`);
     await expect(stop).toHaveAttribute('href', chapter.href);
     await expect(stop).toHaveAccessibleName(chapter.label);
-    await expect(stop).toHaveAccessibleDescription(chapter.description);
     await expect(stop.locator('.splash-stop__title')).toHaveText(chapter.label);
     await expect(stop.locator('.splash-stop__wordmark image').first()).toHaveAttribute('href', chapter.wordmark.src);
   }

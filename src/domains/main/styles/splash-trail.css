@@ -8,7 +8,7 @@
   --stop-wordmark: clamp(1.05rem, 2.5cqw, 1.75rem);
 
   position: relative;
-  width: clamp(44rem, calc((100svh - 16.4rem) * var(--trail-aspect)), 82rem);
+  width: clamp(44rem, calc((100svh - 12rem) * var(--trail-aspect)), 86rem);
   max-width: calc(100% - 4rem);
   margin: auto auto clamp(1.25rem, calc(3svh - 0.5rem), 2rem);
   padding-top: 1rem;
@@ -174,15 +174,6 @@
   opacity: 1;
 }
 
-.splash-stop__description {
-  display: block;
-  margin-top: 0.25rem;
-  color: #bcb6a8;
-  font-size: clamp(0.65rem, 1.2cqw, 0.82rem);
-  line-height: 1.8;
-  word-break: keep-all;
-}
-
 .splash-stop__invitation {
   display: block;
   margin-top: 0.65rem;
@@ -324,6 +315,39 @@
   }
 }
 
+/* With WebGL the 3D backdrop draws each chapter's world; the paper art and trays keep their boxes. */
+.splash-trail[data-art='3d'] :is(.chapter-art, .splash-stop__tray, .splash-stop__contact) {
+  visibility: hidden;
+}
+
+.splash-trail[data-art='3d'] .splash-stop__copy {
+  text-shadow:
+    0 0 0.9rem rgb(2 7 12 / 95%),
+    0 1px 2px #02070c;
+}
+
+.splash-trail[data-art='3d'] .splash-stop[data-active] .splash-stop__wordmark-layer--gold {
+  opacity: 1;
+}
+
+.splash-trail[data-art='3d'] .splash-stop[data-active] .splash-stop__invitation {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.splash-backdrop {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.splash-page[data-pointing] {
+  cursor: pointer;
+}
+
 /* Keep nearby trays apart when the desktop canvas gets narrow or short. */
 @media (861px <= width <= 900px), (min-width: 861px) and (max-height: 760px) {
   .splash-trail {
@@ -374,10 +398,6 @@
     top: 7.5rem;
     left: 30%;
     width: 40%;
-  }
-
-  .splash-stop__description {
-    font-size: 0.78rem;
   }
 
   .splash-stop__invitation {

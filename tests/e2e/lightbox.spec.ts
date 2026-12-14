@@ -267,9 +267,9 @@ test('a horizontal swipe at fitted scale moves through the group', async ({ page
   await expect(page.locator('[data-lightbox-counter]')).toHaveText(/^1 \//);
 });
 
-test('the splash wordmark is decorative and never opens', async ({ page }) => {
+test('the splash crest is decorative and never opens', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.book-splash__title-glyph')).toBeVisible();
+  await expect(page.locator('.book-splash__crest-img')).toBeAttached();
   await expect(page.locator('img[data-zoomable]')).toHaveCount(0);
 });
 

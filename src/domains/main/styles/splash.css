@@ -55,18 +55,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* 균일한 gap 을 쓰면 안 된다. 워드마크 이미지가 위 10.7% · 아래 4.2% 를
-     투명 여백으로 갖고 있어, 박스가 같은 간격이어도 눈에는 어긋나 보인다.
-     문장은 떼고, 태그라인은 워드마크에 붙여 한 벌로 읽히게 한다. */
-  gap: 0;
+  /* Only the crest shows; the site name stays as a hidden heading for search and screen readers. */
   padding: clamp(1.5rem, 3.5svh, 2.5rem) 1.5rem 0;
   pointer-events: none;
 }
 .book-splash__crest {
   position: relative;
   z-index: 11;
-  width: clamp(3.75rem, 5.3vw, 4.75rem);
-  height: clamp(3.75rem, 5.3vw, 4.75rem);
+  width: clamp(4.25rem, 5.8vw, 5.5rem);
+  height: clamp(4.25rem, 5.8vw, 5.5rem);
 }
 .book-splash__crest-img {
   width: 100%;
@@ -74,30 +71,48 @@
   object-fit: contain;
   filter: drop-shadow(0 4px 14px rgb(0 0 0 / 65%));
 }
-.book-splash__center {
-  position: relative;
-  z-index: 2;
-  margin-top: clamp(1.125rem, 2.3svh, 1.5rem);
+/* Until the 3D backdrop is ready, show a loader instead of the leather and paper fallback. */
+.splash-loading {
+  display: none;
 }
-.book-splash__title {
-  margin: 0;
+html[data-splash='loading'] .splash-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  animation: splash-loading-in 300ms 250ms ease both;
 }
-.book-splash__title-glyph {
-  display: block;
-  height: auto;
-  width: min(54vw, 20.5rem);
-  max-width: 54vw;
+.splash-loading > span {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid rgb(199 167 90 / 22%);
+  border-top-color: var(--cover-gold-bright);
+  border-radius: 50%;
+  animation: splash-loading-turn 900ms linear infinite;
 }
-.book-splash__tagline {
-  position: relative;
-  z-index: 2;
-  width: min(32rem, 100%);
-  margin: clamp(0.15rem, 0.6svh, 0.45rem) 0 0;
-  color: var(--cover-muted);
-  font-size: 0.74rem;
-  letter-spacing: 0.08em;
-  line-height: 1.8;
-  text-align: center;
+html[data-splash='loading'] :is(.splash-trail, .book-splash__crest) {
+  visibility: hidden;
+}
+html[data-splash='loading'] .book-splash::before {
+  opacity: 0;
+}
+.splash-trail[data-art='3d'] {
+  animation: splash-loading-in 600ms ease both;
+}
+@keyframes splash-loading-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes splash-loading-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+/* With WebGL the crest becomes a turning gold medallion drawn by the splash backdrop. */
+.book-splash:has(.splash-trail[data-art='3d']) .book-splash__crest-img {
+  visibility: hidden;
 }
 .splash-sr-only {
   position: absolute;
@@ -152,9 +167,6 @@
   .book-splash__crest {
     width: 4.25rem;
     height: 4.25rem;
-  }
-  .book-splash__tagline {
-    font-size: 0.7rem;
   }
   .book-splash__admin {
     top: 2rem;

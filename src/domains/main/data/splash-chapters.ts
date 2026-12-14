@@ -5,7 +5,6 @@ export interface SplashChapter {
   number: string;
   label: string;
   href: string;
-  description: string;
   invitation: string;
   /** Measured opaque capital bounds and luminance deciles of the embroidery asset. */
   wordmark: {
@@ -24,7 +23,6 @@ export const splashChapters: SplashChapter[] = [
     number: '01',
     label: 'Journal',
     href: '/blog/',
-    description: '읽고, 쓰고, 오래 남겨두고 싶은 것들.',
     invitation: '기록 펼치기',
     wordmark: {
       src: '/images/splash-journal-wordmark-v2.webp',
@@ -40,7 +38,6 @@ export const splashChapters: SplashChapter[] = [
     number: '02',
     label: 'Works',
     href: '/works/',
-    description: '생각이 조금씩 형태를 얻는 곳.',
     invitation: '작업 살펴보기',
     wordmark: {
       src: '/images/splash-works-wordmark.webp',
@@ -56,7 +53,6 @@ export const splashChapters: SplashChapter[] = [
     number: '03',
     label: 'Playroom',
     href: '/playroom/',
-    description: '직접 만든 작은 게임들을 모아 둔 곳.',
     invitation: '놀러 가기',
     wordmark: {
       src: '/images/splash-playroom-wordmark-v2.webp',
@@ -72,7 +68,6 @@ export const splashChapters: SplashChapter[] = [
     number: '04',
     label: 'About',
     href: '/about/',
-    description: '이 장서를 채워가는 사람에 관하여.',
     invitation: '조금 더 알아보기',
     wordmark: {
       src: '/images/splash-about-wordmark.webp',
@@ -88,7 +83,6 @@ export const splashChapters: SplashChapter[] = [
     number: '05',
     label: 'Guestbook',
     href: '/guestbook/',
-    description: '다녀간 자리에는, 짧은 인사 한 줄.',
     invitation: '인사 남기기',
     wordmark: {
       src: '/images/splash-guestbook-wordmark-v2.webp',
