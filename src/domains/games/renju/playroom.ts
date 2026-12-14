@@ -21,6 +21,7 @@ const api = (
   (location.hostname === 'localhost' || location.hostname === '127.0.0.1' ? 'http://localhost:8787' : '')
 ).replace(/\/$/, '');
 const board = new RenjuBoard($('#canvas'));
+board.holdLoading();
 const sound = mountGameSound();
 board.onMoveCommitted = () => sound.playStone();
 const moveConfirm = mountMoveConfirm(board, (point) => {
@@ -215,6 +216,7 @@ function render() {
   moveConfirm.setAvailable(!!myTurn, role === 'white' ? 'white' : 'black');
   board.setSeats(role, playing ? turn : null, { black: !!state?.players.black, white: !!state?.players.white });
   applySeatAppearances();
+  if (state) board.releaseLoading();
   if (finished && state?.winner && state.winner !== 'draw' && replayMove === state.moves.length)
     board.celebrate(state.winner, state.reason === 'five');
   else if (finished && state && replayMove < state.moves.length && board.clearCelebration()) board.reset();

@@ -5,6 +5,7 @@ import { observeViewerAccess } from './avatar-access';
 import { loadLunaAvatar, type LunaAvatar } from './luna-avatar';
 import { FASHION_AVATARS, loadFashionAvatar, type FashionAvatar, type FashionStyle } from './fashion-avatar';
 import { loadPetalAvatar, type PetalAvatar, type AvatarMotion } from './petal-avatar';
+import { RobotAvatar } from './robot-avatar';
 import { classicStoneGeometry, roseStoneGeometry, roseStoneStamp } from './rose-stone';
 import {
   TIER_STONE_IDS,
@@ -36,11 +37,22 @@ const START = -6.3,
   STONE_SCALE_Y = 0.65;
 type Seat = 'black' | 'white';
 type ShowcaseFocus = 'stone' | 'avatar' | 'board';
-const isFashionAvatar = (style: PlayerAppearance['avatar']): style is FashionStyle =>
+/** The AI opponent's look: never offered in the wardrobe or relayed between players. */
+export const AI_AVATAR = 'robot';
+export type SeatAppearance = Omit<PlayerAppearance, 'avatar'> & {
+  avatar: PlayerAppearance['avatar'] | typeof AI_AVATAR;
+};
+const isFashionAvatar = (style: SeatAppearance['avatar']): style is FashionStyle =>
   (FASHION_AVATARS as readonly string[]).includes(style);
-const isRiggedAvatar = (style: PlayerAppearance['avatar']) =>
-  style === 'petal' || style === 'luna' || isFashionAvatar(style);
+const isRiggedAvatar = (style: SeatAppearance['avatar']) =>
+  style === 'petal' || style === 'luna' || style === AI_AVATAR || isFashionAvatar(style);
+const nextFrame = () => {
+  const { promise, resolve } = Promise.withResolvers<number>();
+  requestAnimationFrame(resolve);
+  return promise;
+};
 type AvatarRig = {
+  robot?: RobotAvatar;
   petal?: PetalAvatar;
   loadingPetal?: Promise<void>;
   luna?: LunaAvatar;
@@ -69,6 +81,8 @@ export class RenjuBoard {
   private camera = new THREE.PerspectiveCamera(35, 1, 0.1, 200);
   private renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   private renderRequested = true;
+  private revealing = false;
+  private loadingHeld = false;
   private controls!: OrbitControls | TrackballControls;
   private freeAvatarRotation = false;
   private previewMotion: AvatarMotion = 'idle';
@@ -110,7 +124,7 @@ export class RenjuBoard {
     }),
   };
   private chosenAppearance = new Set<Seat>();
-  private appearance: Record<Seat, PlayerAppearance> = {
+  private appearance: Record<Seat, SeatAppearance> = {
     black: appearanceForSeat('black', 'black', DEFAULT_APPEARANCE),
     white: appearanceForSeat('white', 'white', DEFAULT_APPEARANCE),
   };
@@ -174,6 +188,7 @@ export class RenjuBoard {
     canvas.setAttribute('role', 'application');
     canvas.setAttribute('aria-label', '오목 바둑판');
     canvas.setAttribute('aria-describedby', 'board-keyboard-status');
+    host.setAttribute('aria-busy', 'true');
     canvas.addEventListener('pointerdown', (event) => {
       if (event.button === 1) event.preventDefault();
     });
@@ -301,7 +316,10 @@ export class RenjuBoard {
         this.onImmediateMove?.(point);
       }
     });
-    new ResizeObserver(() => this.resize()).observe(host);
+    new ResizeObserver(() => {
+      this.resize();
+      void this.revealWhenReady();
+    }).observe(host);
     this.resize();
     const stopAccess = observeViewerAccess((allowed) => {
       if (this.freeAvatarRotation === allowed) return;
@@ -337,13 +355,15 @@ export class RenjuBoard {
         if (!rig.group.visible || !rig.character.visible) continue;
         const style = this.appearance[seat].avatar;
         const model =
-          style === 'petal'
-            ? rig.petal
-            : style === 'luna'
-              ? rig.luna
-              : isFashionAvatar(style)
-                ? rig.fashion[style]
-                : undefined;
+          style === AI_AVATAR
+            ? rig.robot
+            : style === 'petal'
+              ? rig.petal
+              : style === 'luna'
+                ? rig.luna
+                : isFashionAvatar(style)
+                  ? rig.fashion[style]
+                  : undefined;
         if (!model || !isRiggedAvatar(this.appearance[seat].avatar)) continue;
         model.update(delta);
         animated = true;
@@ -734,7 +754,7 @@ export class RenjuBoard {
     stone.position.set(START + move.x * STEP, SURFACE - bottom * STONE_SCALE_Y + 0.005, START + move.y * STEP);
     return stone;
   }
-  setAppearance(seat: Seat, appearance: PlayerAppearance) {
+  setAppearance(seat: Seat, appearance: SeatAppearance) {
     if (appearance.avatar === 'rose') appearance = { ...appearance, avatar: 'luna' };
     const stoneChanged = this.appearance[seat].stone !== appearance.stone;
     const stone = this.stoneMaterials[seat];
@@ -766,6 +786,7 @@ export class RenjuBoard {
     for (const arm of rig.activeArms) arm.rotation.z = 0;
     rig.activeHead = rig.head;
     rig.activeArms = rig.arms;
+    if (rig.robot) rig.robot.root.visible = appearance.avatar === AI_AVATAR;
     if (rig.petal) rig.petal.root.visible = appearance.avatar === 'petal';
     if (rig.luna) rig.luna.root.visible = appearance.avatar === 'luna';
     for (const style of FASHION_AVATARS) {
@@ -784,6 +805,12 @@ export class RenjuBoard {
   private ensureAvatarModel(seat: Seat) {
     if (!this.chosenAppearance.has(seat) || !this.avatars[seat].character.visible) return;
     const style = this.appearance[seat].avatar;
+    if (style === AI_AVATAR && !this.avatars[seat].robot) {
+      const robot = new RobotAvatar();
+      this.avatars[seat].robot = robot;
+      this.avatars[seat].character.add(robot.root);
+      this.host.dataset[`${AI_AVATAR}${seat === 'black' ? 'Black' : 'White'}`] = 'ready';
+    }
     if (style === 'petal') void this.ensurePetal(seat);
     if (style === 'luna') void this.ensureLuna(seat);
     if (style !== 'petal' && isFashionAvatar(style)) void this.ensureFashion(seat, style);
@@ -890,6 +917,7 @@ export class RenjuBoard {
           ? this.previewMotion
           : 'idle';
       const dance = this.appearance[seat].dance;
+      this.avatars[seat].robot?.play(motion);
       this.avatars[seat].petal?.play(motion, dance);
       this.avatars[seat].luna?.play(motion, dance);
       for (const style of FASHION_AVATARS) this.avatars[seat].fashion[style]?.play(motion, dance);
@@ -1082,6 +1110,45 @@ export class RenjuBoard {
   }
   private render() {
     this.renderRequested = true;
+  }
+  /** Keeps the loading veil up until the page has dressed the seats it is about to show, e.g. a room's first state. */
+  holdLoading() {
+    this.loadingHeld = true;
+  }
+  releaseLoading() {
+    if (!this.loadingHeld) return;
+    this.loadingHeld = false;
+    void this.revealWhenReady();
+  }
+  private pendingModelLoads() {
+    return (['black', 'white'] as const).flatMap((seat) => {
+      const rig = this.avatars[seat];
+      return [rig.loadingPetal, rig.loadingLuna, ...Object.values(rig.loadingFashion)].filter(
+        (load): load is Promise<void> => !!load,
+      );
+    });
+  }
+  // The host's CSS veil stays until avatar models have parsed and every shader has compiled, so a
+  // player entering a table sees one calm reveal instead of the scene stalling frame by frame.
+  private async revealWhenReady() {
+    if (this.revealing || this.loadingHeld || this.host.dataset.boardReady === 'true') return;
+    const { width, height } = this.host.getBoundingClientRect();
+    if (!width || !height) return;
+    this.revealing = true;
+    try {
+      // Seats the page dresses right after showing the board start their model loads before this frame.
+      await nextFrame();
+      for (let loads = this.pendingModelLoads(); loads.length; loads = this.pendingModelLoads())
+        await Promise.all(loads);
+      await this.renderer.compileAsync(this.scene, this.camera);
+      this.render();
+      await nextFrame();
+      await nextFrame();
+    } finally {
+      this.revealing = false;
+      this.host.dataset.boardReady = 'true';
+      this.host.removeAttribute('aria-busy');
+    }
   }
   private resize() {
     const { width, height } = this.host.getBoundingClientRect();

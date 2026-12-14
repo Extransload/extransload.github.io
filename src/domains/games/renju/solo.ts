@@ -1,4 +1,4 @@
-import { RenjuBoard, coordinate } from './board-3d';
+import { AI_AVATAR, RenjuBoard, coordinate } from './board-3d';
 import { analyzeMove, boardFromMoves, openingMove, SIZE, type Color, type Move, type Point } from './rules';
 import { normalizeDifficulty } from './ai';
 import { mountRulesHelp } from './rules-help';
@@ -17,8 +17,10 @@ const board = new RenjuBoard($('#canvas'));
 let appearance: Appearance = { ...DEFAULT_APPEARANCE };
 function applySeatAppearance() {
   const mySeat = $<HTMLButtonElement>('#side-white').classList.contains('selected') ? 'white' : 'black';
-  board.setAppearance('black', appearanceForSeat('black', mySeat, appearance));
-  board.setAppearance('white', appearanceForSeat('white', mySeat, appearance));
+  for (const seat of ['black', 'white'] as const) {
+    const look = appearanceForSeat(seat, mySeat, appearance);
+    board.setAppearance(seat, seat === mySeat ? look : { ...look, avatar: AI_AVATAR });
+  }
 }
 watchAppearance((next) => {
   appearance = next;
@@ -122,6 +124,7 @@ function render() {
   $('#resign-solo').hidden = !playing;
   $('#replay').hidden = !finished;
   $('#decisive').hidden = !finished || !wonByFive;
+  $('#continue-here').hidden = !finished || replayMove < 1 || replayMove >= moves.length;
   if (finished) {
     $('#move-count').textContent = `${replayMove} / ${moves.length}`;
     const move = moves[replayMove - 1];
@@ -256,6 +259,20 @@ $('#prev').addEventListener('click', () => {
 $('#next').addEventListener('click', () => {
   replayMove = Math.min(moves.length, replayMove + 1);
   render();
+});
+$('#continue-here').addEventListener('click', () => {
+  if (!finished || replayMove < 1 || replayMove >= moves.length) return;
+  generation++;
+  restartWorker();
+  board.clearCelebration();
+  moves = moves.slice(0, replayMove);
+  winner = null;
+  wonByFive = false;
+  finished = false;
+  playing = true;
+  thinking = false;
+  render();
+  aiTurn();
 });
 $('#decisive').addEventListener('click', () => {
   replayMove = moves.length;

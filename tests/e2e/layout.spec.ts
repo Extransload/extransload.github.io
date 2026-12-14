@@ -810,7 +810,9 @@ test.describe('Playroom animations stay active under reduced motion', () => {
   });
 
   const expectCanvasMotion = async (page: Page, selector: string) => {
+    // The loading veil's spinner would otherwise count as scene motion.
     const canvas = page.locator(selector);
+    await expect(canvas.locator('..')).toHaveAttribute('data-board-ready', 'true');
     await canvas.scrollIntoViewIfNeeded();
     const bounds = await canvas.boundingBox();
     expect(bounds).not.toBeNull();
@@ -857,8 +859,19 @@ test.describe('Playroom animations stay active under reduced motion', () => {
   test('solo keeps turn and victory motion', async ({ page }) => {
     await page.goto('/playroom/omokmaru/solo/');
     await expect(page.locator('#stage-overlay .overlay-card')).toHaveCSS('animation-name', 'overlay-enter');
+    const veil = await page
+      .locator('#canvas')
+      .evaluate((host) => [
+        getComputedStyle(host, '::before').animationName,
+        getComputedStyle(host, '::after').transitionDuration,
+      ]);
+    expect(veil[0]).toBe('board-loading-spin');
+    expect(veil[1]).not.toBe('0s');
+    await expect(page.locator('#canvas')).toHaveAttribute('data-board-ready', 'true');
     await page.locator('#side-white').click();
     await page.locator('#difficulty').selectOption('1');
+    // Resigning hands the win to the AI, so the victory motion below is the robot's.
+    await expect(page.locator('#canvas')).toHaveAttribute('data-avatar-black', 'robot');
     await page.locator('#start').click();
     await expect(page.locator('#status')).toHaveText('내 차례');
     await expect(page.locator('.player.active .piece')).toHaveCSS('animation-name', 'turn-piece-pulse');
@@ -877,6 +890,7 @@ test.describe('Playroom animations stay active under reduced motion', () => {
     await expect(page.locator('#status')).toHaveText('내 차례');
     await expect(page.locator('#canvas')).toHaveAttribute('data-board-style', 'linen');
     await expect(page.locator('#canvas')).toHaveAttribute('data-rendered-moves', '1');
+    await expect(page.locator('#canvas')).toHaveAttribute('data-board-ready', 'true');
     await page.locator('#view').click();
     await page.mouse.move(0, 0);
     const bounds = await page.locator('#canvas canvas').boundingBox();
@@ -1120,6 +1134,34 @@ test('solo match replaces start with resign until the match ends', async ({ page
   await expect(page.locator('#start')).toBeVisible();
   await expect(page.locator('#resign-solo')).toBeHidden();
   await expect(page.locator('#replay')).toBeVisible();
+});
+
+test('solo match continues against the AI from a replayed move', async ({ page }) => {
+  await page.goto('/playroom/omokmaru/solo/');
+  await page.locator('#side-white').click();
+  await page.locator('#difficulty').selectOption('1');
+  await expect(page.locator('#canvas')).toHaveAttribute('data-avatar-black', 'robot');
+  await expect(page.locator('#canvas')).toHaveAttribute('data-avatar-white', 'petal');
+  await page.locator('#start').click();
+  const canvas = page.locator('.canvas canvas');
+  const box = await canvas.boundingBox();
+  await expect(page.locator('#canvas')).toHaveAttribute('data-rendered-moves', '1');
+  await canvas.click({ position: { x: box!.width / 2 + 42, y: box!.height / 2 } });
+  await expect(page.locator('#canvas')).toHaveAttribute('data-rendered-moves', '3');
+  page.once('dialog', (dialog) => void dialog.accept());
+  await page.locator('#resign-solo').click();
+  await expect(page.locator('#move-count')).toHaveText('3 / 3');
+  await expect(page.locator('#continue-here')).toBeHidden();
+  await page.locator('#prev').click();
+  await page.locator('#prev').click();
+  await expect(page.locator('#canvas')).toHaveAttribute('data-rendered-moves', '1');
+  await page.locator('#continue-here').click();
+  await expect(page.locator('#replay')).toBeHidden();
+  await expect(page.locator('#resign-solo')).toBeVisible();
+  await expect(page.locator('#status')).toHaveText('내 차례');
+  await expect(page.locator('#canvas')).toHaveAttribute('data-rendered-moves', '1');
+  await canvas.click({ position: { x: box!.width / 2 - 42, y: box!.height / 2 } });
+  await expect(page.locator('#canvas')).toHaveAttribute('data-rendered-moves', '3');
 });
 
 test('desktop board click places a stone immediately', async ({ page }) => {
