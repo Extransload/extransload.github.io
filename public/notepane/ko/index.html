@@ -18,32 +18,68 @@
 <link rel="alternate" hreflang="ko" href="https://extransload.github.io/notepane/ko/">
 <link rel="alternate" hreflang="x-default" href="https://extransload.github.io/notepane/">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/home.css">
 <script defer src="../assets/site.js"></script>
+<script defer src="../assets/home.js"></script>
 </head>
-<body>
+<body class="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></symbol>
   <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.5l7.5-1v7H3zM11.5 4.35L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.35z"/></symbol>
 </svg>
+<div class="home-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="deck-progress" aria-hidden="true"></div>
 
 <header class="bar">
   <a href="./"><img class="wordmark-light" src="../assets/notepane-wordmark.png" alt="NotePane"><img class="wordmark-dark" src="../assets/notepane-wordmark-dark.png" alt="NotePane"></a>
   <nav>
-    <a href="#features" class="hide-sm">기능</a>
-    <a href="#sync" class="hide-sm">동기화</a>
     <a href="download/">다운로드</a>
-    <a href="privacy/">개인정보</a>
+    <a href="privacy/" class="hide-sm">개인정보</a>
     <a href="https://github.com/Extransload/NotePane" class="hide-sm">GitHub</a>
     <div data-lang-menu></div>
   </nav>
 </header>
 
-<main>
-  <section class="hero-home">
-    <div class="wrap">
-      <img class="app-icon" src="../assets/notepane-icon.png" alt="">
+<nav class="rail" aria-label="장면">
+  <button type="button" data-go="spread"><span>펼치기</span><b>01</b></button>
+  <button type="button" data-go="pin"><span>고정</span><b>02</b></button>
+  <button type="button" data-go="sync"><span>동기화</span><b>03</b></button>
+  <button type="button" data-go="get"><span>받기</span><b>04</b></button>
+</nav>
+
+<main class="deck">
+  <div class="scenes">
+    <section class="scene-copy" data-scene="hero">
+      <p class="kicker"><span class="badge">무료 · macOS와 Windows</span></p>
       <h1>메모를 <span class="grad">펼쳐 놓다.</span></h1>
-      <p class="lede">블록 편집기로 쓰고, 모든 메모를 한 창에 깔끔하게 모아 두고, 눈앞에 둬야 할 땐 파스텔 스티커 창으로 화면 곳곳에 펼쳐 놓으세요.</p>
+      <p>쓸 땐 한 창의 블록 편집기로, 봐야 할 땐 화면 곳곳의 스티커 창으로. 계정 없이, 내 디스크에.</p>
+      <div class="cta">
+        <a class="btn btn-primary" data-dl="auto" href="download/">
+          <svg data-os-icon="mac" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-apple"/></svg>
+          <svg data-os-icon="win" hidden viewBox="0 0 24 24" aria-hidden="true"><use href="#i-windows"/></svg>
+          <span data-dl-label>다운로드</span>
+        </a>
+        <a class="btn" href="#spread" data-go="spread">동작 보기</a>
+      </div>
+    </section>
+    <section class="scene-copy" data-scene="spread" id="spread">
+      <p class="kicker"><b>01</b>펼치기</p>
+      <h2>쓸 땐 한 창에. <span class="grad">볼 땐 화면 곳곳에.</span></h2>
+      <p>⌘⇧T 한 번이면 모든 탭이 각자의 파스텔 창이 되어 펼쳐지고, 다시 모입니다. 같은 메모라 복사할 것도 없습니다.</p>
+    </section>
+    <section class="scene-copy" data-scene="pin" id="pin">
+      <p class="kicker"><b>02</b>고정</p>
+      <h2>다른 앱 위에 고정. <span class="grad">일은 그 아래에서.</span></h2>
+      <p>고정한 메모는 어떤 앱 위에서도 떠 있어서, 체크리스트를 보면서 일할 수 있습니다.</p>
+    </section>
+    <section class="scene-copy" data-scene="sync" id="sync">
+      <p class="kicker"><b>03</b>동기화 <span class="badge">곧 나옵니다</span></p>
+      <h2>한 Mac에서 쓰고. <span class="grad">다른 Mac에서 이어서.</span></h2>
+      <p>내 기기에서 암호화해 내 Google Drive에 보관하고, NotePane 서버는 없습니다. 다른 기기에서 온 수정은 빛으로 알려 줍니다.</p>
+    </section>
+    <section class="scene-copy" data-scene="get" id="get">
+      <p class="kicker"><b>04</b>받기</p>
+      <h2>메모에게 <span class="grad">자리를 내주세요.</span></h2>
       <div class="cta">
         <a class="btn btn-primary" data-dl="auto" href="download/">
           <svg data-os-icon="mac" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-apple"/></svg>
@@ -52,165 +88,13 @@
         </a>
         <a class="btn" href="download/">다른 운영체제</a>
       </div>
-      <p class="cta-note">무료 오픈소스 · macOS(Apple 실리콘)와 Windows · v<span data-version>0.5.19</span></p>
-    </div>
-    <div class="hero-shot reveal">
-      <div class="window">
-        <video src="../assets/shots/tour.mp4" poster="../assets/shots/tour-poster.jpg" autoplay muted loop playsinline aria-label="NotePane 시작 화면, 체크리스트 입력, 폴더 속 메모, 태그 검색, Neon Noir 테마로 바꾸기"></video>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="features">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">두 가지 모드</p>
-        <h2 class="section-title">한 창에 모으거나, 책상 위에 펼치거나.</h2>
-        <p class="lede">같은 메모를 두 가지 모양으로. 모드를 바꿔도 복사하거나 내보낼 필요가 없습니다.</p>
-      </div>
-      <div class="modes reveal">
-        <div class="mode">
-          <div class="shot-plain"><img class="shot-light" src="../assets/shots/desk-light.webp" alt="탭 모드: Work와 Reading 폴더의 탭, 체크리스트와 표가 있는 태그 붙은 메모" loading="lazy"><img class="shot-dark" src="../assets/shots/desk-dark.webp" alt="" loading="lazy"></div>
-          <h3>탭 모드</h3>
-          <p>메모는 사이드바에, 원하면 폴더로 묶어서. 각각 <span class="nowrap">⌘1–⌘9</span>로 바로 엽니다.</p>
-        </div>
-        <div class="switch" aria-label="Command Shift T로 전환">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>
-          <span class="keys"><span class="kbd">⌘</span><span class="kbd">⇧</span><span class="kbd">T</span></span>
-        </div>
-        <div class="mode">
-          <div class="shot-plain"><img src="../assets/shots/scatter.webp" alt="화면 곳곳에 펼쳐진 파스텔 스티커 메모 창 세 개" loading="lazy"></div>
-          <h3>스티커 창 모드</h3>
-          <p>메모마다 제 색을 입은 작은 창이 됩니다. 필요한 창은 다른 앱 위에 고정해 두세요.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap row reveal">
-      <div class="row-text">
-        <p class="eyebrow">편집기</p>
-        <h3>진짜 블록 편집기. <span class="kbd">/</span> 하나면 됩니다.</h3>
-        <p>제목, 목록, 체크리스트, 토글, 콜아웃, 열 손잡이가 있는 표, 단 나누기, 강조 표시되는 코드, 수식, 자르기 되는 이미지, 파일, 동영상, 북마크.</p>
-        <div class="chips">
-          <span class="chip">표</span><span class="chip">단 나누기</span><span class="chip">코드 블록</span><span class="chip">수식</span><span class="chip">토글</span><span class="chip">콜아웃</span><span class="chip">북마크</span><span class="chip">Markdown 가져오기</span>
-        </div>
-      </div>
-      <div class="window"><img src="../assets/shots/editor-slash.webp" alt="편집기에서 체크리스트 아래에 열린 슬래시 메뉴" loading="lazy"></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap row flip reveal">
-      <div class="row-text">
-        <p class="eyebrow">찾고 실행하기</p>
-        <h3>모든 것이 <span class="kbd">⌘</span> <span class="kbd">P</span> 한 번.</h3>
-        <p>모든 메모를 검색하고 <code>#태그</code>와 <code>folder:이름</code>으로 좁히세요. <code>&gt;</code>를 치면 명령을 실행합니다: 새 폴더, 테마, 내보내기.</p>
-        <ul>
-          <li>접고, 이름 바꾸고, 탭을 끌어다 넣는 폴더</li>
-          <li>첫 줄 위에 칩으로 붙는 태그</li>
-          <li>저장할 때마다 남는 버전 기록과 휴지통</li>
-        </ul>
-      </div>
-      <div class="window"><img src="../assets/shots/search.webp" alt="launch 태그로 좁힌 검색 팔레트와 폴더·태그 칩" loading="lazy"></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap row reveal">
-      <div class="row-text">
-        <p class="eyebrow">내 취향대로</p>
-        <h3>테마 51가지, 그리고 유리 너머의 사진.</h3>
-        <p>테마를 누르면 모든 창이 한 번에 바뀝니다. 앱 뒤에 사진, 색, 그러데이션을 깔고 그 위 유리를 Solid, Frosted, Clear 중에서 고르세요.</p>
-        <div class="themes" aria-label="테마 일부">
-          <span class="theme"><i style="background: linear-gradient(135deg, #f5f5f2 50%, #8b5cf6 50%)"></i>NotePane Light</span>
-          <span class="theme"><i style="background: linear-gradient(135deg, #242424 50%, #c4b5fd 50%)"></i>NotePane Dark</span>
-          <span class="theme"><i style="background: linear-gradient(135deg, #181825 50%, #cba6f7 50%)"></i>Catppuccin</span>
-          <span class="theme"><i style="background: linear-gradient(135deg, #3b4252 50%, #88c0d0 50%)"></i>Nord</span>
-          <span class="theme"><i style="background: linear-gradient(135deg, #21222c 50%, #bd93f9 50%)"></i>Dracula</span>
-          <span class="theme"><i style="background: linear-gradient(135deg, #16161e 50%, #7aa2f7 50%)"></i>Tokyo Night</span>
-          <span class="theme"><i style="background: linear-gradient(135deg, #1d2021 50%, #83a598 50%)"></i>Gruvbox</span>
-          <span class="theme"><i style="background: linear-gradient(135deg, #1f1d2e 50%, #ebbcba 50%)"></i>Rosé Pine</span>
-          <span class="theme"><i style="background: linear-gradient(135deg, #20222e 50%, #287d8e 50%)"></i>Neon Noir</span>
-        </div>
-      </div>
-      <div class="window"><img src="../assets/shots/background.webp" alt="눈 덮인 산 사진 위에 반투명 유리로 보이는 NotePane 사이드바와 편집기" loading="lazy"></div>
-    </div>
-  </section>
-
-  <section class="section" id="sync">
-    <div class="wrap">
-      <div class="sync reveal">
-        <div class="section-head" style="margin-bottom: 0">
-          <span class="badge">곧 나옵니다</span>
-          <h2 class="section-title" style="margin-top: 14px">내 기기들을 하나로.</h2>
-          <p class="lede">동기화를 켜면 쓰는 모든 Mac과 PC에서 같은 메모를 봅니다. 메모는 기기에서 암호화된 채로 오가고, 중간에 NotePane 서버는 없습니다.</p>
-        </div>
-        <div class="grid-3">
-          <div class="card">
-            <svg class="icon" viewBox="0 0 36 36" aria-hidden="true"><rect x="8" y="16" width="20" height="15" rx="3" fill="none" stroke="var(--brand)" stroke-width="2"/><path d="M12.5 16v-4a5.5 5.5 0 0 1 11 0v4" fill="none" stroke="var(--brand)" stroke-width="2"/><circle cx="18" cy="23.5" r="2" fill="var(--brand)"/></svg>
-            <h3>내 기기에서 암호화</h3>
-            <p>나가기 전에 <span class="nowrap">AES-256-GCM</span>으로 잠급니다. Google도 저희도 못 읽고, 내 기기만 읽습니다.</p>
-          </div>
-          <div class="card">
-            <svg class="icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M10 26h17a6 6 0 0 0 0-12 8 8 0 0 0-15.4-1.8A6.5 6.5 0 0 0 10 26z" fill="none" stroke="var(--cloud)" stroke-width="2" stroke-linejoin="round"/><path d="M18 23v-7m-3 3 3-3 3 3" fill="none" stroke="var(--cloud)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <h3>보관은 내 Google Drive에</h3>
-            <p>NotePane만 보는 숨김 폴더 하나만 씁니다. Drive의 다른 파일에는 손대지 못합니다.</p>
-          </div>
-          <div class="card">
-            <svg class="icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M7 12h22M7 18h14M7 24h18" stroke="var(--brand)" stroke-width="2" stroke-linecap="round"/><circle cx="27" cy="24" r="4" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="2"/></svg>
-            <h3>부딪히지 않고 합쳐지는 수정</h3>
-            <p>두 기기에서 한 메모의 다른 곳을 고쳐도 둘 다 남습니다. 새로 들어온 부분은 빛으로 알려 줍니다.</p>
-          </div>
-        </div>
-        <p class="cta-note" style="text-align:center; margin-top: 26px">데이터를 어떻게 다루는지: <a href="privacy/">개인정보처리방침</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">내 디스크에, 내 것으로</p>
-        <h2 class="section-title">계정도, 추적도, 묶어 두기도 없습니다.</h2>
-      </div>
-      <div class="trust reveal">
-        <div class="card"><div class="num">0</div><p>필요한 계정. 열고 바로 쓰세요.</p></div>
-        <div class="card"><div class="num">0</div><p>분석, 광고, 추적 도구.</p></div>
-        <div class="card"><div class="num">4</div><p>내보내기 형식: PDF, Markdown, HTML, PNG.</p></div>
-        <div class="card"><div class="num">MIT</div><p><a href="https://github.com/Extransload/NotePane">GitHub</a>의 오픈소스.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="final reveal">
-    <div class="wrap">
-      <img src="../assets/notepane-icon.png" alt="">
-      <h2 class="section-title">메모에게 자리를 내주세요.</h2>
-      <div class="cta">
-        <a class="btn btn-primary" data-dl="auto" href="download/">
-          <svg data-os-icon="mac" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-apple"/></svg>
-          <svg data-os-icon="win" hidden viewBox="0 0 24 24" aria-hidden="true"><use href="#i-windows"/></svg>
-          <span data-dl-label>다운로드</span>
-        </a>
-      </div>
-      <p class="cta-note">무료 · v<span data-version>0.5.19</span></p>
-    </div>
-  </section>
+      <p class="cta-note">무료 오픈소스 · v<span data-version>0.5.19</span> · <a href="privacy/">개인정보처리방침</a></p>
+    </section>
+  </div>
+  <div class="stage-wrap"><div class="stage" data-scene="hero"></div></div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Extransload</span>
-    <nav>
-      <a href="download/">다운로드</a>
-      <a href="privacy/">개인정보</a>
-      <a href="https://github.com/Extransload/NotePane/releases">릴리스</a>
-      <a href="https://github.com/Extransload/NotePane">GitHub</a>
-    </nav>
-  </div>
-</footer>
-
+<p class="scroll-hint" aria-hidden="true">스크롤 ↓</p>
+<div class="home-foot"><span>© 2026 Extransload</span><a href="privacy/">개인정보</a><a href="https://github.com/Extransload/NotePane/releases">릴리스</a></div>
 </body>
 </html>

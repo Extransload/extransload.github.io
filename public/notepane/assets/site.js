@@ -1,5 +1,5 @@
-// NotePane site: the language menu, the newest release from GitHub, the visitor's system, copy
-// buttons, and sections that fade in. Every page reads without this file.
+// NotePane site: the language menu, the newest release from GitHub, the visitor's system and copy
+// buttons. Every page reads without this file.
 (() => {
   // Every language the site is written in. A new language is one entry here, its words in TEXT,
   // and its pages under /notepane/<prefix>; English lives at the site root.
@@ -150,24 +150,5 @@
         }, 1600);
       } catch {}
     });
-  }
-
-  // Sections fade in once as they come into view.
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in');
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { rootMargin: '0px 0px -8% 0px' },
-    );
-    reveals.forEach((node) => observer.observe(node));
-  } else {
-    reveals.forEach((node) => node.classList.add('in'));
   }
 })();
