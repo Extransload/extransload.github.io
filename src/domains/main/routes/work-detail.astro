@@ -1,8 +1,8 @@
 ---
 import MainSpaceLayout from '../layouts/MainSpaceLayout.astro';
 import ChapterIsland from '../../../shared/components/ChapterIsland.astro';
-import { works, patents, type WorkProject } from '../data/work-archive';
-import '../../../shared/styles/paper-page.css';
+import { works, patents, papers, type WorkProject } from '../data/work-archive';
+import '../styles/space-works.css';
 import '../styles/work-doc.css';
 
 interface Props {
@@ -16,6 +16,7 @@ const next = position < works.length - 1 ? works[position + 1] : null;
 const milestoneFor = (n: string) => project.milestones.find((m) => m.after === n);
 // 장은 앞 장 위에 쌓인다("04번에서 만든 …"). 참조가 앞을 가리키도록 연대순으로 읽힌다.
 const chapters = project.chapters;
+const cardNumber = project.folio.replace(/^Folio\s*/, '');
 
 // 영상(UCC)과 화면 캡처를 나눠 각자 라벨 아래 놓는다. 비어 있는 그룹은 생략.
 const galleryGroups = [
@@ -28,11 +29,16 @@ const galleryGroups = [
   title={`${project.title} — Works — Extransload`}
   description={project.subtitle}
   canonicalPath={`/works/${project.slug}/`}
+  space="works"
 >
+  <Fragment slot="head">
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet" />
+  </Fragment>
   <ChapterIsland current="works" />
-  <main class="paper-page work-doc" aria-labelledby="work-title" data-work-doc>
+  <main class="work-doc" aria-labelledby="work-title" data-work-doc>
     <div class="work-doc__shell">
       <nav class="work-doc__rail" aria-label="장 목차">
+        <span class="work-doc__pin" aria-hidden="true"></span>
         <a class="work-doc__back" href="/works/">← 목차로 돌아가기</a>
         <b>이 문서</b>
         {chapters.map((chapter) => (
@@ -43,17 +49,19 @@ const galleryGroups = [
         ))}
       </nav>
 
-      <article>
+      <article class="work-doc__paper">
+        <span class="wb-tape work-doc__tape work-doc__tape--left" aria-hidden="true"></span>
+        <span class="wb-tape work-doc__tape work-doc__tape--right" aria-hidden="true"></span>
         <header>
-          <p class="work-doc__eyebrow">{project.folio} · {project.context}</p>
+          <p class="work-doc__eyebrow">No. {cardNumber} · {project.context}</p>
           <h1 id="work-title">{project.title}</h1>
           <p class="work-doc__sub">{project.subtitle}</p>
 
           <dl class="work-doc__facts">
-            <div><dt>기간</dt><dd>{project.period}</dd></div>
-            <div><dt>역할</dt><dd>{project.role}</dd></div>
+            <div class="wb-tag"><dt>기간</dt><dd>{project.period}</dd></div>
+            <div class="wb-tag"><dt>역할</dt><dd>{project.role}</dd></div>
             {project.metrics.slice(2).map((metric) => (
-              <div><dt>{metric.label}</dt><dd>{metric.value}</dd></div>
+              <div class="wb-tag"><dt>{metric.label}</dt><dd>{metric.value}</dd></div>
             ))}
           </dl>
 
@@ -170,6 +178,23 @@ const galleryGroups = [
                   <p class="work-patents__scope">{patent.scope}</p>
                   <p class="work-patents__title">{patent.title}</p>
                   <p class="work-patents__note">{patent.note}</p>
+                  <a class="work-patents__link" href={patent.href} target="_blank" rel="noopener noreferrer">{patent.number} ↗</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {project.slug === 'citewell' && (
+          <section aria-labelledby="papers-title">
+            <h2 id="papers-title">논문</h2>
+            <ul class="work-patents">
+              {papers.map((paper) => (
+                <li>
+                  <p class="work-patents__scope">{paper.published} · {paper.authorship}</p>
+                  <p class="work-patents__title" lang="en">{paper.title}</p>
+                  <p class="work-patents__note">{paper.note}</p>
+                  <a class="work-patents__link" href={paper.href} target="_blank" rel="noopener noreferrer"><span lang="en">{paper.citation}</span> ↗</a>
                 </li>
               ))}
             </ul>

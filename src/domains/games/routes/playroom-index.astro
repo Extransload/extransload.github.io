@@ -7,25 +7,37 @@ import '../../../shared/styles/tokens.css';
 import '../../../shared/styles/scrollbars.css';
 import '../../../shared/themes/midnight.css';
 import '../../../shared/themes/light.css';
-import '../../../shared/styles/paper-page.css';
-import '../../../shared/styles/editorial-surfaces.css';
 import '../styles/playroom-index.css';
 import '../styles/door.css';
 import DoorIcon from '../components/DoorIcon.astro';
+
+// A fixed seed keeps the star field identical between builds and the dev server.
+let seed = 20261214;
+const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const stars = Array.from({ length: 34 }, (_, index) => ({
+  kind: index % 5 === 0 ? 'sparkle' : 'dot',
+  style: [
+    `--x:${(random() * 100).toFixed(2)}%`,
+    `--y:${(random() * 100).toFixed(2)}%`,
+    `--size:${(index % 5 === 0 ? 9 + random() * 6 : 1.5 + random() * 2).toFixed(1)}px`,
+    `--delay:${(-random() * 6).toFixed(2)}s`,
+    `--duration:${(2.8 + random() * 3.6).toFixed(2)}s`,
+  ].join(';'),
+}));
 ---
 
 <!doctype html>
-<html lang="ko" data-theme="midnight">
+<html lang="ko" data-theme="midnight" data-space="playroom">
   <head>
     <script is:inline set:html={earlyThemeScript}></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101e2d" />
+    <meta name="theme-color" content="#140f2a" />
     <title>Playroom — Extransload</title>
     <SeoHead title="Playroom — Extransload" description="Extransload Playroom의 게임 목록" canonicalPath="/playroom/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Gowun+Dodum&family=Jua&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <script is:inline>
       if (new URLSearchParams(location.search).has('room'))
@@ -36,35 +48,46 @@ import DoorIcon from '../components/DoorIcon.astro';
     <ChapterIsland current="playroom" entranceClass="door-control playroom-home">
       <DoorIcon slot="entrance" />
     </ChapterIsland>
-    <main class="paper-page playroom-index" aria-labelledby="playroom-title">
-      <div class="paper-page__column">
-        <header class="paper-page__intro">
-          <p class="paper-page__kicker">Liber III</p>
-          <h1 id="playroom-title" class="paper-page__lede"><span class="sr-only">Playroom — </span>직접 만든 작은 게임들을 모아 둔 곳.</h1>
-        </header>
+    <div class="playroom-sky" aria-hidden="true">
+      <span class="playroom-moon"></span>
+      {stars.map((star) => <i class:list={['playroom-star', `playroom-star--${star.kind}`]} style={star.style}></i>)}
+    </div>
+    <main class="playroom" aria-labelledby="playroom-title">
+      <header class="playroom__intro">
+        <p class="playroom__tag"><span aria-hidden="true">✦</span> Playroom</p>
+        <h1 id="playroom-title" class="playroom__title"><span class="sr-only">Playroom — </span>직접 만든 작은 게임들을 모아 둔 곳.</h1>
+      </header>
 
-        <section class="paper-page__section" aria-labelledby="playroom-games-title">
-          <h2 id="playroom-games-title" class="paper-page__section-title">놀이 목록 · {String(playroomGames.length).padStart(2, '0')}</h2>
-          <ol class="game-list">
-            {playroomGames.map((game) => (
-              <li>
-                <a class="game-card editorial-surface" href={game.href} aria-label={`${game.name} 플레이하기`}>
-                  <div class="game-card-copy">
-                    <span class="paper-page__meta"><span class="paper-page__accent">{game.number}</span><span aria-hidden="true">·</span><span>{game.meta.join(' · ')}</span></span>
-                    <div class="game-card-heading"><h3 class="game-card-name">{game.name}</h3><span class="game-card-subtitle">{game.subtitle}</span></div>
-                    <span class="game-card-description">{game.description}</span>
-                    <span class="game-card-cta">플레이하기 <span aria-hidden="true">↗</span></span>
-                  </div>
-                  <span class="game-card-art" aria-hidden="true">{game.id === 'omokmaru' ? <span class="game-card-board"><span class="game-card-grid"></span><i class="mini-stone mini-stone-black one"></i><i class="mini-stone mini-stone-white two"></i><i class="mini-stone mini-stone-black three"></i><i class="mini-stone mini-stone-white four"></i><i class="mini-stone mini-stone-black five"></i></span> : <span class="game-card-art-number">{game.number}</span>}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-          <p class="paper-page__note">작은 놀이들이 이곳에 하나씩 쌓입니다.</p>
-        </section>
+      <section class="playroom__shelf" aria-labelledby="playroom-games-title">
+        <h2 id="playroom-games-title" class="playroom__shelf-title">놀이 목록 <span class="playroom__count">{String(playroomGames.length).padStart(2, '0')}</span></h2>
+        <ol class="game-list">
+          {playroomGames.map((game) => (
+            <li>
+              <a class="game-card" href={game.href} aria-label={`${game.name} 플레이하기`}>
+                <span class="game-card-art" aria-hidden="true">
+                  {game.id === 'omokmaru' ? (
+                    <>
+                      <span class="game-card-board"><span class="game-card-grid"></span><i class="mini-stone mini-stone-black one"></i><i class="mini-stone mini-stone-white two"></i><i class="mini-stone mini-stone-black three"></i><i class="mini-stone mini-stone-white four"></i><i class="mini-stone mini-stone-black five"></i></span>
+                      <span class="game-card-die"><i></i><i></i><i></i></span>
+                    </>
+                  ) : (
+                    <span class="game-card-art-number">{game.number}</span>
+                  )}
+                </span>
+                <div class="game-card-copy">
+                  <span class="game-card-meta"><span class="game-card-number">{game.number}</span>{game.meta.map((item) => <span class="game-card-chip">{item}</span>)}</span>
+                  <div class="game-card-heading"><h3 class="game-card-name">{game.name}</h3><span class="game-card-subtitle">{game.subtitle}</span></div>
+                  <span class="game-card-description">{game.description}</span>
+                  <span class="game-card-cta">플레이하기 <span aria-hidden="true">↗</span></span>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <p class="playroom__note">작은 놀이들이 이곳에 하나씩 쌓입니다.</p>
+      </section>
 
-        <footer class="paper-page__footer">© {new Date().getFullYear()} Extransload</footer>
-      </div>
+      <footer class="playroom__footer">© {new Date().getFullYear()} Extransload</footer>
     </main>
   </body>
 </html>

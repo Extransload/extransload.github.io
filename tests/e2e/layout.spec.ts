@@ -378,7 +378,10 @@ test('works presents a scannable contents page for every folio', async ({ page }
   // TablePeek keeps its alt text; the HTML wordmark only supplies the serif the SVG mark cannot embed.
   await expect(page.locator("[data-project='tablepeek'] .works-index__cover-wordmark")).toHaveText('TablePeek');
 
-  await expect(page.locator('.works-patents__item')).toHaveCount(2);
+  await expect(page.locator('.works-patents__item:not(.works-papers__item)')).toHaveCount(2);
+  const paperLinks = page.locator('.works-papers__item').getByRole('link', { name: '원문 보기' });
+  await expect(paperLinks).toHaveCount(1);
+  await expect(paperLinks).toHaveAttribute('href', 'https://doi.org/10.3352/jeehp.2026.23.2');
 
   const removedRoute = await page.request.get('/portfolio/');
   expect(removedRoute.status()).toBe(404);
@@ -429,73 +432,58 @@ test('folios with captured screens render them without broken images', async ({ 
   await expect(page.locator('.work-doc__shots figcaption').first()).not.toBeEmpty();
 });
 
-test('works sits on the journal paper surface in both themes', async ({ page }) => {
-  await page.goto('/works/');
+// Only Journal keeps the library look (leather, manuscript paper); every other chapter wears its own space.
+test('each chapter space wears its own look instead of the journal library', async ({ page }) => {
+  for (const space of ['works', 'playroom', 'guestbook', 'about']) {
+    await page.goto(`/${space}/`);
+    await expect(page.locator('html')).toHaveAttribute('data-space', space);
 
-  const readSurface = () =>
-    page.locator('.works-page').evaluate((element) => {
-      const surface = getComputedStyle(element);
-      const texture = getComputedStyle(element, '::before');
-      return {
-        color: surface.color,
-        background: surface.backgroundColor,
-        texture: texture.backgroundImage,
-        textureOpacity: Number(texture.opacity),
-      };
-    });
+    const readLook = () =>
+      page.evaluate(() => {
+        const images = [...document.querySelectorAll('body, body *')]
+          .flatMap((element) => [
+            getComputedStyle(element).backgroundImage,
+            getComputedStyle(element, '::before').backgroundImage,
+            getComputedStyle(element, '::after').backgroundImage,
+          ])
+          .join(' ');
+        const ground = [document.body, document.querySelector('main')!]
+          .map((element) => `${getComputedStyle(element).backgroundColor} ${getComputedStyle(element).backgroundImage}`)
+          .join(' ');
+        return { images, ground };
+      });
 
-  const darkSurface = await readSurface();
-  expect(darkSurface.texture).toContain('article-manuscript-paper-texture.webp');
-  expect(darkSurface.textureOpacity).toBeGreaterThan(0);
+    const dark = await readLook();
+    expect(dark.images, space).not.toContain('works-leather-texture');
+    expect(dark.images, space).not.toContain('article-manuscript-paper-texture');
 
-  await page.locator('html').evaluate((element) => element.setAttribute('data-theme', 'light'));
-  const lightSurface = await readSurface();
-  expect(lightSurface.background).not.toBe(darkSurface.background);
-  expect(lightSurface.color).not.toBe(darkSurface.color);
-  expect(lightSurface.texture).toContain('article-manuscript-paper-texture.webp');
-  expect(lightSurface.textureOpacity).toBeGreaterThan(0);
+    await page.locator('html').evaluate((element) => element.setAttribute('data-theme', 'light'));
+    const light = await readLook();
+    expect(light.images, space).not.toContain('works-leather-texture');
+    expect(light.images, space).not.toContain('article-manuscript-paper-texture');
+    expect(light.ground, space).not.toBe(dark.ground);
+  }
 });
 
-test('leather backdrops share the works texture at one fixed scale', async ({ page }) => {
-  const sizes = new Set<string>();
-  for (const [path, selector] of [
-    ['/', '.book-splash'],
-    ['/about/', '.main-space-page'],
-    ['/works/', '.chapter-island'],
-    ['/guestbook/', '.chapter-island'],
-  ]) {
-    await page.goto(path);
-
-    const backdrop = await page.locator(selector).evaluate((element) => {
-      const style = getComputedStyle(element, '::before');
-      return { image: style.backgroundImage, size: style.backgroundSize };
-    });
-
-    expect(backdrop.image, path).toContain('works-leather-texture-v2.webp');
-    expect(backdrop.size, path).not.toBe('cover');
-    sizes.add(backdrop.size);
-  }
-  expect([...sizes]).toHaveLength(1);
+test('the splash leather keeps the works texture at a fixed tile scale', async ({ page }) => {
+  await page.goto('/');
+  const backdrop = await page.locator('.book-splash').evaluate((element) => {
+    const style = getComputedStyle(element, '::before');
+    return { image: style.backgroundImage, size: style.backgroundSize };
+  });
+  expect(backdrop.image).toContain('works-leather-texture-v2.webp');
+  expect(backdrop.size).not.toBe('cover');
 });
 
 // An unstyled root scrollbar reserves a classic 16px gutter in Chrome on macOS; a styled one overlays the page.
-test('main space pages share the journal scrollbar styling', async ({ page }) => {
-  const scrollbars = new Set<string>();
+test('main space pages style a thin overlay scrollbar', async ({ page }) => {
   for (const path of ['/blog/', '/about/', '/guestbook/', '/works/', '/playroom/']) {
     await page.goto(path);
-
-    const scrollbar = await page.evaluate(() => {
-      const style = getComputedStyle(document.documentElement);
-      return `${style.scrollbarWidth} ${style.scrollbarColor}`;
-    });
-
-    expect(scrollbar, path).toContain('thin');
-    scrollbars.add(scrollbar);
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollbarWidth), path).toBe('thin');
   }
-  expect([...scrollbars]).toHaveLength(1);
 });
 
-test('works keeps small ledger text legible on the light paper', async ({ page }) => {
+test('works keeps small card text legible on the light bench', async ({ page }) => {
   await page.goto('/works/');
   await page.locator('html').evaluate((element) => element.setAttribute('data-theme', 'light'));
 
@@ -518,9 +506,10 @@ test('works keeps small ledger text legible on the light paper', async ({ page }
       '.works-colophon',
     ].map((selector) => {
       const element = document.querySelector(selector)!;
-      // Rows sit on a textured card that is darker than the open paper, so measure against whichever holds the text.
-      const surface = element.closest('.editorial-surface') ?? document.querySelector('.works-page')!;
-      const background = getComputedStyle(surface).backgroundColor;
+      // Measure against the nearest fully opaque surface behind the text; translucent layers let it through.
+      let surface: Element | null = element;
+      while (surface && !/^rgb\(/.test(getComputedStyle(surface).backgroundColor)) surface = surface.parentElement;
+      const background = getComputedStyle(surface ?? document.body).backgroundColor;
       const foreground = getComputedStyle(element).color;
       const [lighter, darker] = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
       return (lighter + 0.05) / (darker + 0.05);
@@ -540,7 +529,7 @@ test('works and its chapter island stay inside narrow mobile viewports', async (
     const dimensions = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
       page: document.documentElement.scrollWidth,
-      column: document.querySelector('.works-page .paper-page__column')?.getBoundingClientRect().width,
+      column: document.querySelector('.works-page .works-sheet')?.getBoundingClientRect().width,
       island: document.querySelector('.chapter-island')?.getBoundingClientRect(),
     }));
 
@@ -556,6 +545,7 @@ test('chapter spaces float one island in place of a large chapter title', async 
     ['/works/', 'Works'],
     ['/guestbook/', 'Guestbook'],
     ['/playroom/', 'Playroom'],
+    ['/about/', 'About'],
   ]) {
     await page.goto(path);
 
@@ -693,25 +683,26 @@ test('the folio rail stays in view on desktop', async ({ page }) => {
   await expect(page.locator('.work-doc__rail')).toHaveCSS('position', 'sticky');
 });
 
-test('work folios sit on the journal paper under the chapter island in both themes', async ({ page }) => {
+test('work folios sit on the workbench under the chapter island in both themes', async ({ page }) => {
   await page.goto('/works/citewell/');
   await expect(page.locator('[data-chapter-island] a[aria-current="page"]')).toHaveAttribute('href', '/works/');
+  await expect(page.locator('html')).toHaveAttribute('data-space', 'works');
 
   const readSurface = () =>
-    page.locator('.work-doc').evaluate((element) => ({
-      background: getComputedStyle(element).backgroundColor,
-      color: getComputedStyle(element).color,
-      texture: getComputedStyle(element, '::before').backgroundImage,
+    page.evaluate(() => ({
+      background: getComputedStyle(document.body).backgroundColor,
+      color: getComputedStyle(document.querySelector('.work-doc')!).color,
+      grid: getComputedStyle(document.body).backgroundImage,
     }));
   const dark = await readSurface();
-  expect(dark.texture).toContain('article-manuscript-paper-texture.webp');
+  expect(dark.grid).toContain('linear-gradient');
 
   // Load the light theme fresh: rail links ease their colour, so a live switch would be measured mid-transition.
   await page.evaluate(() => localStorage.setItem('extransload-theme', 'light'));
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   const light = await readSurface();
-  expect(light.texture).toContain('article-manuscript-paper-texture.webp');
+  expect(light.grid).toContain('linear-gradient');
   expect(light.background).not.toBe(dark.background);
   expect(light.color).not.toBe(dark.color);
 
@@ -723,7 +714,7 @@ test('work folios sit on the journal paper under the chapter island in both them
         .map((channel) => Number(channel) / 255)
         .map((channel) => (channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4))
         .reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
-    const paper = luminance(getComputedStyle(document.querySelector('.work-doc')!).backgroundColor);
+    const paper = luminance(getComputedStyle(document.body).backgroundColor);
     return [
       '.work-doc__eyebrow',
       '.work-doc__back',
@@ -767,7 +758,7 @@ test('sidebar reading icons show collapse-style tooltips on hover and focus', as
   expect(await focusToggle.evaluate((element) => getComputedStyle(element).filter)).toBe('none');
 });
 
-test('playroom lists Omokmaru, opens its board, and About remains standalone', async ({ page }) => {
+test('playroom lists Omokmaru, opens its board, and About introduces the site', async ({ page }) => {
   await page.goto('/playroom/');
   await expect(page.locator('.game-list')).toBeVisible();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Playroom');
@@ -796,7 +787,8 @@ test('playroom lists Omokmaru, opens its board, and About remains standalone', a
   await expect(page.locator('#create')).toBeVisible();
   await expect(page.locator('#create')).toBeEnabled();
   await page.goto('/about/');
-  await expect(page.locator('.main-space-page')).toContainText('Coming soon');
+  await expect(page.getByRole('heading', { level: 1, name: 'About' })).toBeVisible();
+  await expect(page.locator('.about-card a[href="/"]')).toHaveText('입구로 돌아가기');
   await expect(page.locator('.site-header')).toHaveCount(0);
 });
 
@@ -842,6 +834,10 @@ test.describe('Playroom animations stay active under reduced motion', () => {
           .evaluate((element) => getComputedStyle(element).transitionDuration),
       ).not.toBe('0s');
     }
+    await expect(page.locator('.playroom-star').first()).toHaveCSS('animation-name', 'playroom-twinkle');
+    await expect(page.locator('.playroom-moon')).toHaveCSS('animation-name', 'playroom-moon-glow');
+    await expect(page.locator('.game-card-board').first()).toHaveCSS('animation-name', 'playroom-float');
+    await expect(page.locator('.game-card-die')).toHaveCSS('animation-name', 'playroom-die-bob');
     await page.goto('/playroom/omokmaru/');
     await page.evaluate(() => {
       const clock = document.querySelector<HTMLElement>('#clock-black')!;
@@ -1781,9 +1777,9 @@ test('short pages fill at least the viewport height', async ({ page }) => {
   // Independent spaces render through the main-space layout, which has its own
   // filling container rather than the blog shell's .site-content.
   const shortPages = [
-    { route: '/about/', container: '.main-space-page' },
+    { route: '/about/', container: '.about-dusk' },
     { route: '/blog/categories/', container: '.site-content' },
-    { route: '/guestbook/', container: '.paper-page' },
+    { route: '/guestbook/', container: '.guestbook-page' },
     { route: '/blog/posts/3/', container: '.site-content' },
   ];
 

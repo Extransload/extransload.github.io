@@ -1,4 +1,64 @@
-/* Playroom catalog on the journal paper surface. Every motion here stays on regardless of reduced motion (see AGENTS.md). */
+/* Playroom catalog: a violet night game room under a twinkling sky, a lavender day room in the light theme.
+   Every motion here stays on regardless of reduced motion (see AGENTS.md). */
+[data-space='playroom'] {
+  --pr-sky-top: #36285c;
+  --pr-sky-mid: #221944;
+  --pr-sky-bottom: #140f2a;
+  --pr-glow: rgb(169 139 255 / 22%);
+  --pr-text: #f3efff;
+  --pr-muted: #bdb2e6;
+  --pr-lilac: #d9ccff;
+  --pr-yellow: #ffe3a0;
+  --pr-accent: #ffe3a0;
+  --pr-star: #fff8e6;
+  --pr-sparkle: #ffe3a0;
+  --pr-moon: #ffe3a0;
+  --pr-card-top: #3a2b6e;
+  --pr-card-bottom: #251b4b;
+  --pr-card-edge: #5c48a6;
+  --pr-card-base: #0f0b22;
+  --pr-hover-edge: #d9ccff;
+  --pr-focus: #ffe3a0;
+  --pr-chip-bg: rgb(217 204 255 / 12%);
+  --pr-chip-text: #e4dcff;
+  --pr-cta-bg: #ffe3a0;
+  --pr-cta-text: #2a1d4f;
+  --pr-display: 'Fredoka', 'Jua', 'Nunito', system-ui, sans-serif;
+  --pr-body: 'Nunito', 'Gowun Dodum', system-ui, sans-serif;
+  --color-code-shell: #241a48;
+  --color-code-shell-edge: #6a55b8;
+
+  background-color: var(--pr-sky-bottom);
+  color-scheme: dark;
+}
+
+[data-space='playroom'][data-theme='light'] {
+  --pr-sky-top: #fbf8ff;
+  --pr-sky-mid: #efe8ff;
+  --pr-sky-bottom: #ddd0fb;
+  --pr-glow: rgb(255 215 122 / 34%);
+  --pr-text: #261b4a;
+  --pr-muted: #574a82;
+  --pr-accent: #5a3fc0;
+  --pr-star: #b9a3f5;
+  --pr-sparkle: #f0b93f;
+  --pr-moon: #ffd77a;
+  --pr-card-top: #fff;
+  --pr-card-bottom: #f3eeff;
+  --pr-card-edge: #c9b9f3;
+  --pr-card-base: #b6a1ec;
+  --pr-hover-edge: #5a3fc0;
+  --pr-focus: #5a3fc0;
+  --pr-chip-bg: #ebe4ff;
+  --pr-chip-text: #43337a;
+  --pr-cta-bg: #ffd77a;
+  --pr-cta-text: #2a1d4f;
+  --color-code-shell: #ebe4ff;
+  --color-code-shell-edge: #a58cec;
+
+  color-scheme: light;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -6,130 +66,277 @@
 body {
   margin: 0;
   min-height: 100svh;
-  background: var(--color-background);
+  background:
+    radial-gradient(48rem 30rem at 82% -4%, var(--pr-glow), transparent 70%),
+    linear-gradient(180deg, var(--pr-sky-top) 0%, var(--pr-sky-mid) 48%, var(--pr-sky-bottom) 100%);
+  color: var(--pr-text);
+  font-family: var(--pr-body);
+  word-break: keep-all;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Sky: a fixed layer of round stars and four-point sparkles, plus a crescent that turns into a sun by day. */
+.playroom-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.playroom-star {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  animation: playroom-twinkle var(--duration) ease-in-out var(--delay) infinite;
+}
+
+.playroom-star--dot {
+  border-radius: 50%;
+  background: var(--pr-star);
+  box-shadow: 0 0 6px var(--pr-star);
+}
+
+.playroom-star--sparkle {
+  background: var(--pr-sparkle);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+
+@keyframes playroom-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    scale: 0.7;
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1.1;
+  }
+}
+
+.playroom-moon {
+  position: absolute;
+  top: 6.5rem;
+  right: max(1.5rem, calc(50% - 34rem));
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  box-shadow: inset -1.1rem 0.4rem 0 0 var(--pr-moon);
+  filter: drop-shadow(0 0 1.25rem rgb(255 227 160 / 45%));
+  rotate: -18deg;
+  animation: playroom-moon-glow 7s ease-in-out infinite;
+}
+
+[data-theme='light'] .playroom-moon {
+  background: var(--pr-moon);
+  box-shadow: 0 0 0 0.6rem rgb(255 215 122 / 28%);
+}
+
+@keyframes playroom-moon-glow {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -0.5rem;
+  }
+}
+
+/* Page column */
+.playroom {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2rem, 52rem);
+  margin: 0 auto;
+  padding: 9rem 0 3rem;
+}
+
+.playroom__intro {
+  margin-bottom: 3rem;
+}
+
+.playroom__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+  padding: 0.3rem 0.85rem 0.35rem;
+  border: 1.5px solid color-mix(in srgb, var(--pr-lilac) 45%, transparent);
+  border-radius: 999px;
+  color: var(--pr-accent);
+  font-family: var(--pr-display);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+[data-theme='light'] .playroom__tag {
+  border-color: var(--pr-card-edge);
+  background: rgb(255 255 255 / 60%);
+}
+
+.playroom__title {
+  margin: 0;
+  font-family: Jua, var(--pr-display);
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.playroom__shelf-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.25rem;
+  color: var(--pr-muted);
+  font-family: Jua, var(--pr-display);
+  font-size: 1.125rem;
+  font-weight: 400;
+}
+
+.playroom__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 1.6rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: var(--pr-chip-bg);
+  color: var(--pr-accent);
+  font-family: var(--pr-display);
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .game-list {
   display: grid;
-  gap: 1rem;
-  margin: 1.25rem 0 0;
+  gap: 1.75rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* Each game is a card on the same textured surface as comment forms and tables. */
+/* Each game is a chunky cartridge: ridged top, a lilac label holding the art, and a pressed-plastic base. */
 .game-card {
-  display: flex;
-  flex-wrap: wrap;
+  position: relative;
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1.5rem;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: 5px;
+  gap: 1.75rem;
+  padding: 1.75rem 1.75rem 1.5rem;
+  border: 2px solid var(--pr-card-edge);
+  border-radius: 1.75rem 1.75rem 1.25rem 1.25rem;
+  background: linear-gradient(165deg, var(--pr-card-top), var(--pr-card-bottom));
+  box-shadow:
+    0 0.5rem 0 var(--pr-card-base),
+    0 1.75rem 3rem rgb(8 4 26 / 45%),
+    inset 0 1px 0 rgb(255 255 255 / 14%);
+  color: inherit;
+  text-decoration: none;
   transition:
-    border-color 0.25s ease,
-    transform 0.25s ease;
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-/* The textured card sits a shade darker than the paper, so its muted text darkens to keep 4.5:1. */
 [data-theme='light'] .game-card {
-  --color-text-muted: #5c574f;
+  box-shadow:
+    0 0.5rem 0 var(--pr-card-base),
+    0 1.5rem 2.5rem rgb(90 63 192 / 18%),
+    inset 0 1px 0 #fff;
+}
+
+.game-card::before {
+  position: absolute;
+  top: 0.55rem;
+  left: 50%;
+  width: min(9rem, 40%);
+  height: 0.45rem;
+  content: '';
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--pr-card-edge) 90%, transparent) 0 2px,
+    transparent 2px 6px
+  );
+  translate: -50% 0;
+}
+
+@keyframes playroom-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+.game-list > li:nth-child(2n) {
+  --pr-float-delay: -3s;
 }
 
 .game-card:hover,
 .game-card:focus-visible {
-  border-color: color-mix(in srgb, var(--color-accent) 60%, var(--color-border));
-  transform: translateY(-2px);
+  border-color: var(--pr-hover-edge);
+  transform: translateY(-4px) rotate(-0.4deg);
 }
 
 .game-card:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 0.25rem;
+  outline: 3px solid var(--pr-focus);
+  outline-offset: 0.35rem;
 }
 
-.game-card-copy {
-  display: flex;
-  flex: 1 1 22rem;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.game-card-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 0.875rem;
-}
-
-.game-card-name {
-  margin: 0;
-  font-family: var(--font-prose);
-  font-size: 1.5rem;
-  font-weight: 600;
-  transition: color 0.25s ease;
-}
-
-.game-card:hover .game-card-name,
-.game-card:focus-visible .game-card-name {
-  color: var(--color-accent-strong);
-}
-
-.game-card-subtitle {
-  font-family: var(--font-prose);
-  font-size: 1.0625rem;
-}
-
-.game-card-description {
-  color: var(--color-text-muted);
-  font-family: var(--font-prose);
-  font-size: 0.9375rem;
-}
-
-.game-card-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  margin-top: 0.375rem;
-  color: var(--color-signature-yellow);
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
-[data-theme='light'] .game-card-cta {
-  color: var(--color-accent-strong);
-}
-
-.game-card-cta span {
-  display: inline-block;
-  transition: transform 0.25s ease;
-}
-
-.game-card:hover .game-card-cta span,
-.game-card:focus-visible .game-card-cta span {
-  transform: translate(3px, -3px);
-}
-
+/* Label: the art window of the cartridge. */
 .game-card-art {
+  position: relative;
   display: grid;
   place-items: center;
-  flex: 0 0 11rem;
-  height: 8.25rem;
+  height: 11rem;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background:
+    radial-gradient(1.5px 1.5px at 14% 22%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 82% 16%, #fff 99%, transparent),
+    radial-gradient(2px 2px at 70% 82%, #fff8 99%, transparent),
+    radial-gradient(1.5px 1.5px at 24% 78%, #fffa 99%, transparent),
+    radial-gradient(circle at 50% 120%, #ffe3a0 0, transparent 60%), linear-gradient(160deg, #cbb8ff, #8f6ff0);
+  box-shadow:
+    inset 0 0 0 3px rgb(255 255 255 / 22%),
+    inset 0 -0.75rem 1.5rem rgb(40 20 100 / 22%);
 }
 
 .game-card-board {
   position: relative;
   width: 7.5rem;
   aspect-ratio: 1;
-  border: 5px solid #c79861;
+  border: 5px solid #c99a55;
   border-bottom-width: 6px;
   border-radius: 12px;
   background: repeating-linear-gradient(2deg, #e5bd84 0 5px, #dbb17a 6px, #e5bd84 7px 12px);
   box-shadow:
-    0 8px 0 #956d45,
-    0 18px 26px #05131b80;
+    0 8px 0 #9b6c35,
+    0 18px 26px rgb(30 15 70 / 50%);
   transform: perspective(650px) rotateX(24deg) rotateZ(-13deg);
+  /* The board floats inside its window; the card itself stays put so it is easy to hit. */
+  animation: playroom-float 6s ease-in-out var(--pr-float-delay, 0s) infinite;
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -154,7 +361,7 @@ body {
   width: 10%;
   aspect-ratio: 1;
   border-radius: 50%;
-  box-shadow: 1px 3px 3px #14242f5c;
+  box-shadow: 1px 3px 3px #1a0f3c5c;
 }
 
 .mini-stone-black {
@@ -190,34 +397,349 @@ body {
   top: 35%;
   left: 46%;
   box-shadow:
-    0 0 0 3px #d1ad6f96,
-    1px 3px 3px #14242f5c;
+    0 0 0 3px #ffe3a0c0,
+    1px 3px 3px #1a0f3c5c;
+}
+
+/* The navy die with gold pips from the splash world, bobbing beside the board. */
+.game-card-die {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.4rem;
+  display: block;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 0.5rem;
+  background: linear-gradient(145deg, #2d4a70, #1f3552 60%, #142339);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 25%),
+    0 0.45rem 0.8rem rgb(20 10 60 / 45%);
+  rotate: 14deg;
+  animation: playroom-die-bob 3.2s ease-in-out infinite;
+}
+
+.game-card-die i {
+  position: absolute;
+  width: 0.36rem;
+  height: 0.36rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f4dc95, #c9a85a 70%);
+  translate: -50% -50%;
+}
+
+.game-card-die i:nth-child(1) {
+  top: 26%;
+  left: 26%;
+}
+
+.game-card-die i:nth-child(2) {
+  top: 50%;
+  left: 50%;
+}
+
+.game-card-die i:nth-child(3) {
+  top: 74%;
+  left: 74%;
+}
+
+@keyframes playroom-die-bob {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 14deg;
+  }
+
+  50% {
+    translate: 0 -0.4rem;
+    rotate: 24deg;
+  }
 }
 
 .game-card-art-number {
-  color: var(--color-signature-yellow);
-  font-family: var(--font-prose);
+  color: #2a1d4f;
+  font-family: var(--pr-display);
   font-size: 4rem;
+  font-weight: 600;
   line-height: 1;
 }
 
-/* The Playroom door sits inside the dark chapter island instead of on the ivory top bar. */
-.chapter-island .door-control {
+.game-card-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.game-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.game-card-number,
+.game-card-chip {
+  padding: 0.15rem 0.6rem 0.2rem;
+  border-radius: 999px;
+  font-family: var(--pr-display);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.game-card-number {
+  background: var(--pr-yellow);
+  color: #2a1d4f;
+  font-weight: 600;
+}
+
+.game-card-chip {
+  background: var(--pr-chip-bg);
+  color: var(--pr-chip-text);
+}
+
+.game-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+
+.game-card-name {
+  margin: 0;
+  font-family: Jua, var(--pr-display);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.2;
+  transition: color 0.25s ease;
+}
+
+.game-card:hover .game-card-name,
+.game-card:focus-visible .game-card-name {
+  color: var(--pr-accent);
+}
+
+.game-card-subtitle {
+  color: var(--pr-lilac);
+  font-family: 'Gowun Dodum', var(--pr-body);
+  font-size: 1.0625rem;
+}
+
+[data-theme='light'] .game-card-subtitle {
+  color: var(--pr-accent);
+}
+
+.game-card-description {
+  color: var(--pr-muted);
+  font-family: 'Gowun Dodum', var(--pr-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.game-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  padding: 0.55rem 1.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--pr-cta-bg);
+  box-shadow: 0 0.25rem 0 color-mix(in srgb, var(--pr-cta-bg) 55%, #6a4b10);
+  color: var(--pr-cta-text);
+  font-family: Jua, var(--pr-display);
+  font-size: 1rem;
+}
+
+.game-card-cta span {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.game-card:hover .game-card-cta span,
+.game-card:focus-visible .game-card-cta span {
+  transform: translate(3px, -3px);
+}
+
+.playroom__note {
+  margin: 2.25rem 0 0;
+  color: var(--pr-muted);
+  font-family: 'Gowun Dodum', var(--pr-body);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+.playroom__footer {
+  margin-top: 4rem;
+  padding-top: 1.25rem;
+  border-top: 1.5px dashed color-mix(in srgb, var(--pr-lilac) 30%, transparent);
+  color: var(--pr-muted);
+  font-family: var(--pr-display);
+  font-size: 0.875rem;
+}
+
+[data-theme='light'] .playroom__footer {
+  border-top-color: var(--pr-card-edge);
+}
+
+@media (max-width: 640px) {
+  .playroom {
+    padding-top: 7rem;
+  }
+
+  .playroom__intro {
+    margin-bottom: 2.25rem;
+  }
+
+  .game-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.5rem 1.1rem 1.25rem;
+  }
+
+  .game-card-art {
+    height: 10rem;
+  }
+
+  .playroom-moon {
+    top: 5.25rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    box-shadow: inset -0.75rem 0.3rem 0 0 var(--pr-moon);
+  }
+
+  [data-theme='light'] .playroom-moon {
+    box-shadow: 0 0 0 0.45rem rgb(255 215 122 / 28%);
+  }
+}
+
+/* Chapter island: a violet toy pill with tiny stars in place of the journal leather. */
+[data-space='playroom'] .chapter-island {
+  --island-gold: #ffe3a0;
+  --island-gold-bright: #fff1c9;
+  --island-ink: #ece6ff;
+  --island-muted: #a99bd6;
+  --pr-island-hover: rgb(217 204 255 / 14%);
+
+  border: 1.5px solid rgb(217 204 255 / 34%);
+  background: linear-gradient(180deg, #33266a, #1d1640);
+  box-shadow:
+    0 0.35rem 0 #0f0b22,
+    0 1.25rem 2.5rem rgb(8 4 26 / 50%),
+    inset 0 1px 0 rgb(255 255 255 / 12%);
+}
+
+[data-space='playroom'][data-theme='light'] .chapter-island {
+  --island-gold: #4f36ad;
+  --island-gold-bright: #3b2690;
+  --island-ink: #2a1d4f;
+  --island-muted: #7a6caa;
+  --pr-island-hover: rgb(90 63 192 / 10%);
+
+  border-color: #c9b9f3;
+  background: linear-gradient(180deg, #fff, #f1ebff);
+  box-shadow:
+    0 0.35rem 0 #c9b9f3,
+    0 1.25rem 2.5rem rgb(90 63 192 / 16%),
+    inset 0 1px 0 #fff;
+}
+
+[data-space='playroom'] .chapter-island::before {
+  opacity: 1;
+  background:
+    radial-gradient(1.5px 1.5px at 8% 30%, #fff9 99%, transparent),
+    radial-gradient(1px 1px at 22% 72%, #fff7 99%, transparent),
+    radial-gradient(1.5px 1.5px at 58% 20%, #ffe3a0aa 99%, transparent),
+    radial-gradient(1px 1px at 76% 66%, #fff8 99%, transparent),
+    radial-gradient(1.5px 1.5px at 92% 28%, #fff9 99%, transparent);
+  background-size: 22rem 4rem;
+}
+
+[data-space='playroom'][data-theme='light'] .chapter-island::before {
+  opacity: 0.8;
+  background-image:
+    radial-gradient(2px 2px at 8% 30%, #c9b9f3 99%, transparent),
+    radial-gradient(1.5px 1.5px at 22% 72%, #ffd77a 99%, transparent),
+    radial-gradient(2px 2px at 58% 20%, #c9b9f3 99%, transparent),
+    radial-gradient(1.5px 1.5px at 76% 66%, #ffd77a 99%, transparent),
+    radial-gradient(2px 2px at 92% 28%, #c9b9f3 99%, transparent);
+}
+
+[data-space='playroom'] .chapter-island__toggle,
+[data-space='playroom'] .chapter-island__name {
+  font-family: Fredoka, Jua, sans-serif;
+  font-weight: 500;
+}
+
+[data-space='playroom'] .chapter-island__toggle {
+  font-size: 1.125rem;
+}
+
+[data-space='playroom'] .chapter-island__name {
+  font-size: 1.0625rem;
+}
+
+[data-space='playroom'] .chapter-island__number {
+  font-family: Fredoka, sans-serif;
+  letter-spacing: 0.06em;
+}
+
+[data-space='playroom'] .chapter-island__entrance:hover,
+[data-space='playroom'] .chapter-island__theme:hover,
+[data-space='playroom'] .chapter-island__toggle:hover,
+[data-space='playroom'] .chapter-island__chapter:hover {
+  background: var(--pr-island-hover);
+}
+
+[data-space='playroom'] .chapter-island__chapters {
+  border-top: 1.5px dashed color-mix(in srgb, var(--island-muted) 45%, transparent);
+}
+
+[data-space='playroom'] .chapter-island__chapter[aria-current='page'] {
+  background: color-mix(in srgb, var(--island-gold) 16%, transparent);
+}
+
+/* The Playroom door sits inside the chapter island: lilac frame, warm yellow leaf. */
+[data-space='playroom'] .chapter-island .door-control {
   flex-basis: 2.75rem;
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 999px;
 }
 
-.chapter-island .door-control:hover,
-.chapter-island .door-control:focus-visible {
-  background: rgb(201 172 102 / 12%);
+[data-space='playroom'] .chapter-island .door-control:hover,
+[data-space='playroom'] .chapter-island .door-control:focus-visible {
+  background: var(--pr-island-hover);
 }
 
-.chapter-island .door-frame {
-  border-color: var(--island-gold);
+[data-space='playroom'] .chapter-island .door-frame {
+  border-color: #d9ccff;
+  background: #140f2a;
 }
 
-.chapter-island .door-floor {
-  background: var(--island-gold);
+[data-space='playroom'] .chapter-island .door-leaf {
+  border-color: #c9a85a;
+  background: #ffe3a0;
+  box-shadow: inset 2px 0 #fff4d4;
+}
+
+[data-space='playroom'] .chapter-island .door-knob {
+  background: #5a3fc0;
+}
+
+[data-space='playroom'] .chapter-island .door-light {
+  background: #fff1c9;
+}
+
+[data-space='playroom'] .chapter-island .door-floor {
+  background: #d9ccff;
+}
+
+[data-space='playroom'][data-theme='light'] .chapter-island .door-frame,
+[data-space='playroom'][data-theme='light'] .chapter-island .door-floor {
+  border-color: #5a3fc0;
+  background: #5a3fc0;
+}
+
+[data-space='playroom'][data-theme='light'] .chapter-island .door-frame {
+  background: #2a1d4f;
 }

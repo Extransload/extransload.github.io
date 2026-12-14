@@ -1,0 +1,649 @@
+/* About wears the splash's dusk floating island: amber sky, lantern glow, drifting leaves and fireflies. */
+[data-space='about'] {
+  --about-sky-top: #4a3422;
+  --about-sky-mid: #2e1f13;
+  --about-sky-bottom: #1a110a;
+  --about-haze: rgb(255 179 92 / 20%);
+  --about-horizon: rgb(201 120 60 / 18%);
+  --about-ink: #f3e3cc;
+  --about-muted: #c9a985;
+  --about-accent: #ffb35c;
+  --about-accent-bright: #ffd48a;
+  --about-line: rgb(255 179 92 / 22%);
+  --about-card: rgb(26 17 10 / 58%);
+  --about-card-edge: rgb(255 179 92 / 24%);
+  --about-card-shadow: 0 1.5rem 4rem rgb(8 4 1 / 55%);
+  --about-firefly: #f6e07a;
+  --about-firefly-glow: rgb(255 214 120 / 65%);
+  --about-leaf-amber: #e0b85a;
+  --about-leaf-rust: #c9783c;
+  --about-rock-light: #6e5641;
+  --about-rock: #5a4636;
+  --about-rock-shade: #3d2e22;
+  --about-rock-deep: #2f231a;
+  --about-grass: #5f6b34;
+  --about-grass-edge: #434c24;
+  --about-trunk: #4a3324;
+  --about-foliage: #b39645;
+  --about-foliage-dark: #7d8240;
+  --about-lamp: #ffd48a;
+  --about-iron: #2a2420;
+  --about-book: #e8d6b4;
+  --about-book-shade: #cdb48c;
+  --about-lamp-dot: #ffd48a;
+  --about-font-text: 'Gowun Batang', 'Noto Serif KR', georgia, serif;
+  --about-font-hand: 'Gaegu', 'Gowun Batang', cursive;
+  --about-font-pen: 'Nanum Pen Script', 'Gaegu', cursive;
+
+  background: var(--about-sky-bottom);
+}
+
+[data-space='about'][data-theme='light'] {
+  --about-sky-top: #f7c793;
+  --about-sky-mid: #fbdcb5;
+  --about-sky-bottom: #fff3e1;
+  --about-haze: rgb(255 179 92 / 34%);
+  --about-horizon: rgb(255 214 160 / 60%);
+  --about-ink: #4a2f1c;
+  --about-muted: #8a6244;
+  --about-accent: #b4561a;
+  --about-accent-bright: #9a4512;
+  --about-line: rgb(122 74 38 / 20%);
+  --about-card: rgb(255 249 238 / 74%);
+  --about-card-edge: rgb(122 74 38 / 18%);
+  --about-card-shadow: 0 1.5rem 3.5rem rgb(150 84 30 / 18%);
+  --about-firefly: #f2a64a;
+  --about-firefly-glow: rgb(255 179 92 / 55%);
+  --about-rock-light: #a5805f;
+  --about-rock: #8c6a4f;
+  --about-rock-shade: #6e523d;
+  --about-rock-deep: #5a4232;
+  --about-grass: #7e8a45;
+  --about-grass-edge: #66703a;
+  --about-trunk: #5d4130;
+  --about-foliage: #d0a94c;
+  --about-foliage-dark: #96994d;
+  --about-iron: #4a3a2e;
+  --about-book: #fff8ea;
+  --about-book-shade: #ecd9b8;
+  --about-lamp-dot: #f2a64a;
+}
+
+[data-space='about'] body.main-space-layout {
+  background: var(--about-sky-bottom);
+}
+
+.about-dusk {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: clamp(6rem, 12vh, 8rem) clamp(1.25rem, 5vw, 4rem) clamp(3rem, 8vh, 5rem);
+  color: var(--about-ink);
+  font-family: var(--about-font-text);
+}
+
+/* The sky stays put while the profile scrolls over it, so the dusk and its particles never run out. */
+.about-dusk__sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 72% 22%, var(--about-haze), transparent 40%),
+    radial-gradient(ellipse 80% 30% at 50% 100%, var(--about-horizon), transparent 70%),
+    linear-gradient(180deg, var(--about-sky-top) 0%, var(--about-sky-mid) 55%, var(--about-sky-bottom) 100%);
+}
+
+.about-dusk__firefly {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 0.3125rem;
+  height: 0.3125rem;
+  border-radius: 50%;
+  background: var(--about-firefly);
+  box-shadow: 0 0 0.75rem 0.25rem var(--about-firefly-glow);
+  opacity: 0;
+  animation: about-firefly var(--duration) ease-in-out var(--delay) infinite;
+}
+
+.about-dusk__leaf {
+  position: absolute;
+  top: -2rem;
+  left: var(--x);
+  width: 0.875rem;
+  height: 0.5625rem;
+  border-radius: 0 100%;
+  background: var(--about-leaf-amber);
+  opacity: 0.85;
+  animation: about-leaf var(--duration) linear var(--delay) infinite;
+}
+
+.about-dusk__leaf--rust {
+  background: var(--about-leaf-rust);
+}
+
+@keyframes about-firefly {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+
+  30% {
+    opacity: 0.9;
+  }
+
+  50% {
+    opacity: 0.35;
+    transform: translate(1.75rem, -2.25rem);
+  }
+
+  70% {
+    opacity: 0.85;
+  }
+
+  85% {
+    transform: translate(-1rem, -1.25rem);
+  }
+}
+
+@keyframes about-leaf {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  25% {
+    transform: translate(2.5rem, 28vh) rotate(110deg);
+  }
+
+  50% {
+    transform: translate(-1.5rem, 56vh) rotate(200deg);
+  }
+
+  75% {
+    transform: translate(2rem, 84vh) rotate(310deg);
+  }
+
+  100% {
+    transform: translate(0, calc(100vh + 4rem)) rotate(400deg);
+  }
+}
+
+/* Hero: name and one-liner beside the floating island */
+.about-dusk__stage {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  width: min(100%, 48rem);
+}
+
+.about-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(1rem, 4vw, 2.5rem);
+}
+
+.about-hero__name {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--about-ink);
+  font-size: clamp(2.25rem, 6vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+
+.about-hero__label {
+  margin-bottom: 0.375rem;
+  color: var(--about-accent);
+  font-family: var(--about-font-hand);
+  font-size: 1.375rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.about-hero__alias {
+  margin: 0.5rem 0 0;
+  color: var(--about-muted);
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
+}
+
+.about-hero__line {
+  grid-column: 1 / -1;
+  margin: clamp(0.25rem, 2vw, 0.75rem) 0 0;
+  color: var(--about-accent-bright);
+  font-family: var(--about-font-pen);
+  font-size: clamp(2.5rem, 10vw, 4.75rem);
+  font-weight: 400;
+  line-height: 1.1;
+  text-shadow: 0 0 1rem rgb(255 179 92 / 28%);
+  word-break: keep-all;
+}
+
+[data-space='about'][data-theme='light'] .about-hero__line {
+  text-shadow: none;
+}
+
+.about-isle {
+  width: clamp(7.5rem, 30vw, 17rem);
+  height: auto;
+  overflow: visible;
+}
+
+.about-isle__body {
+  animation: about-bob 7s ease-in-out infinite alternate;
+}
+
+.about-isle__glow {
+  animation: about-glow 3.2s ease-in-out infinite alternate;
+}
+
+.about-isle__rock-light {
+  fill: var(--about-rock-light);
+}
+
+.about-isle__rock {
+  fill: var(--about-rock);
+}
+
+.about-isle__rock-shade {
+  fill: var(--about-rock-shade);
+}
+
+.about-isle__rock-deep {
+  fill: var(--about-rock-deep);
+}
+
+.about-isle__grass-edge {
+  fill: var(--about-grass-edge);
+}
+
+.about-isle__root {
+  fill: none;
+  stroke: var(--about-trunk);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.about-isle__grass {
+  fill: var(--about-grass);
+}
+
+.about-isle__pebble {
+  fill: var(--about-rock-light);
+  animation: about-bob 5s ease-in-out -1s infinite alternate;
+}
+
+.about-isle__pebble--late {
+  animation-duration: 6s;
+  animation-delay: -3s;
+}
+
+.about-isle__trunk {
+  fill: var(--about-trunk);
+}
+
+.about-isle__crown circle {
+  fill: var(--about-foliage);
+}
+
+.about-isle__crown .about-isle__crown-dark {
+  fill: var(--about-foliage-dark);
+}
+
+.about-isle__book {
+  fill: var(--about-book);
+}
+
+.about-isle__book--right {
+  fill: var(--about-book-shade);
+}
+
+.about-isle__book-cover {
+  fill: var(--about-leaf-rust);
+}
+
+.about-isle__post {
+  stroke: var(--about-iron);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.about-isle__cap {
+  fill: var(--about-leaf-amber);
+}
+
+.about-isle__lamp {
+  fill: var(--about-lamp);
+}
+
+@keyframes about-bob {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-0.75rem);
+  }
+}
+
+@keyframes about-glow {
+  from {
+    opacity: 0.65;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Profile card */
+.about-card {
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: 1px solid var(--about-card-edge);
+  border-radius: 1.75rem;
+  background: var(--about-card);
+  box-shadow: var(--about-card-shadow);
+  font-size: 1rem;
+  line-height: 1.8;
+  backdrop-filter: blur(8px);
+  word-break: keep-all;
+}
+
+.about-card p {
+  margin: 0;
+}
+
+.about-card p + p {
+  margin-top: 0.625rem;
+}
+
+.about-card a {
+  color: var(--about-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--about-line);
+  text-underline-offset: 0.3em;
+}
+
+.about-card a:hover {
+  color: var(--about-accent-bright);
+  text-decoration-color: currentcolor;
+}
+
+.about-card a:focus-visible {
+  border-radius: 0.25rem;
+  outline: 2px solid var(--about-accent);
+  outline-offset: 3px;
+}
+
+.about-section + .about-section {
+  margin-top: clamp(2rem, 5vw, 2.75rem);
+  padding-top: clamp(2rem, 5vw, 2.75rem);
+  border-top: 1px dashed var(--about-line);
+}
+
+.about-section__title {
+  margin: 0 0 0.875rem;
+  color: var(--about-accent);
+  font-family: var(--about-font-pen);
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.about-now__role {
+  color: var(--about-ink);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.about-now__when {
+  display: block;
+  color: var(--about-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+/* Timeline: a dashed path with a small lantern at each stop */
+.about-path {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-path__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1.75rem;
+  padding-bottom: 1.5rem;
+}
+
+.about-path__step:last-child {
+  padding-bottom: 0;
+}
+
+.about-path__step::before {
+  position: absolute;
+  top: 0.75rem;
+  bottom: -0.5rem;
+  left: 7.875rem;
+  border-left: 1px dashed var(--about-line);
+  content: '';
+}
+
+.about-path__step:last-child::before {
+  display: none;
+}
+
+.about-path__step::after {
+  position: absolute;
+  top: 0.5625rem;
+  left: calc(7.875rem - 0.3125rem);
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--about-lamp-dot);
+  box-shadow: 0 0 0.625rem 0.125rem var(--about-firefly-glow);
+  content: '';
+}
+
+.about-card .about-path__when {
+  margin: 0;
+  color: var(--about-accent);
+  font-family: var(--about-font-pen);
+  font-size: 1.5rem;
+  line-height: 1.3;
+  text-align: right;
+}
+
+.about-path__where {
+  margin: 0 0 0.25rem;
+  color: var(--about-ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.about-path__body {
+  color: var(--about-muted);
+}
+
+@media (max-width: 640px) {
+  .about-path__step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-left: 1.5rem;
+  }
+
+  .about-path__step::before {
+    left: 0.3125rem;
+  }
+
+  .about-path__step::after {
+    left: 0;
+  }
+
+  .about-card .about-path__when {
+    text-align: left;
+  }
+}
+
+.about-card .about-way__point {
+  margin-top: 1rem;
+  color: var(--about-accent-bright);
+  font-family: var(--about-font-pen);
+  font-size: 2.125rem;
+  line-height: 1.2;
+}
+
+.about-more,
+.about-contact {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-contact li {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+}
+
+.about-more li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.about-more li + li {
+  margin-top: 0.5rem;
+}
+
+.about-more li::before {
+  position: absolute;
+  top: 0.8em;
+  left: 0;
+  width: 0.5rem;
+  height: 0.3125rem;
+  border-radius: 0 100%;
+  background: var(--about-leaf-amber);
+  content: '';
+}
+
+.about-contact__label {
+  min-width: 4rem;
+  color: var(--about-muted);
+}
+
+.about-card__foot {
+  margin-top: clamp(2rem, 5vw, 2.75rem);
+  text-align: right;
+}
+
+.about-card .about-card__home {
+  font-family: var(--about-font-pen);
+  font-size: 1.625rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-dusk__firefly,
+  .about-dusk__leaf,
+  .about-isle__body,
+  .about-isle__glow,
+  .about-isle__pebble {
+    animation: none;
+  }
+
+  .about-dusk__firefly {
+    opacity: 0.6;
+  }
+
+  .about-dusk__leaf {
+    display: none;
+  }
+}
+
+/* The shared chapter island becomes a walnut lantern pill here instead of navy leather. */
+[data-space='about'] .chapter-island {
+  --island-gold: #ffb35c;
+  --island-gold-bright: #ffd48a;
+  --island-ink: #f3e3cc;
+  --island-muted: #b39a7c;
+
+  border-color: rgb(255 179 92 / 30%);
+  background: #241710;
+}
+
+[data-space='about'] .chapter-island::before {
+  opacity: 1;
+  background: radial-gradient(ellipse at 50% 0%, rgb(255 179 92 / 16%), transparent 70%);
+}
+
+[data-space='about'] .chapter-island__toggle,
+[data-space='about'] .chapter-island__name {
+  font-family: var(--about-font-hand);
+  font-weight: 700;
+}
+
+[data-space='about'] .chapter-island__toggle {
+  font-size: 1.375rem;
+}
+
+[data-space='about'] .chapter-island__name {
+  font-size: 1.3125rem;
+}
+
+[data-space='about'] .chapter-island__entrance:hover,
+[data-space='about'] .chapter-island__theme:hover,
+[data-space='about'] .chapter-island__toggle:hover,
+[data-space='about'] .chapter-island__chapter:hover {
+  background: rgb(255 179 92 / 12%);
+}
+
+[data-space='about'] .chapter-island__chapter[aria-current='page'] {
+  background: rgb(255 179 92 / 16%);
+}
+
+[data-space='about'] .chapter-island__chapters {
+  border-top-color: rgb(255 179 92 / 22%);
+}
+
+[data-space='about'][data-theme='light'] .chapter-island {
+  --island-gold: #b4561a;
+  --island-gold-bright: #9a4512;
+  --island-ink: #4a2f1c;
+  --island-muted: #8a6244;
+
+  border-color: rgb(122 74 38 / 22%);
+  background: #fff4e3;
+  box-shadow:
+    0 1rem 2.25rem rgb(150 84 30 / 18%),
+    inset 0 1px 0 rgb(255 255 255 / 70%);
+}
+
+[data-space='about'][data-theme='light'] .chapter-island::before {
+  background: radial-gradient(ellipse at 50% 0%, rgb(255 179 92 / 22%), transparent 70%);
+}
+
+[data-space='about'][data-theme='light'] .chapter-island__chapters {
+  border-top-color: rgb(122 74 38 / 16%);
+}
+
+[data-space='about'] .scroll-progress__fill {
+  background: var(--about-accent);
+  box-shadow: 0 0 0.5rem var(--about-haze);
+}
+
+[data-space='about'] .page-loader {
+  color: var(--about-accent);
+  background: linear-gradient(180deg, var(--about-sky-top), var(--about-sky-bottom));
+}

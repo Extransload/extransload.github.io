@@ -20,21 +20,27 @@
 
 ## 디자인 헤리티지
 
-이 사이트의 최상위 디자인 원칙은 **그리스 신화와 서구 고서를 연상시키는 한 권의 책을 열고, 그 안의 여러 공간을 탐험하는 경험**입니다. 기존의 “서구적 에디토리얼 매거진”은 이 헤리티지를 표현하는 보조 문법이며, 상충할 때는 책과 탐험의 경험을 우선합니다.
+`/`는 다섯 장의 3D 세계가 경계 없이 섞인 입구이고, 각 장은 자기만의 세계를 입습니다. **서구 고서를 펼치는 사서 같은 느낌은 Journal(블로그)에만 씁니다.** 아래 목록은 Journal과 입구의 메달·가죽 바탕에 적용되는 원칙입니다.
 
-- `/`는 책의 표지이자 입구이며, Blog·Works·Games·About은 책 안에서 발견하는 장 또는 공간으로 다룹니다.
+- Journal은 책 안에서 글을 읽는 공간으로 다룹니다.
 - 표면은 평면 색상이나 일반적인 노이즈가 아니라 가죽·스웨이드·종이·직물처럼 재료가 식별되는 질감을 사용합니다.
 - 기본 색감은 깊은 청색, 아이보리, 오래된 황동과 금박 계열을 중심으로 구성합니다.
 - 그리스 신화, 고전 장정, 문장, 각인, 테두리 장식은 절제해서 사용하되 책 표지의 물성을 강화해야 합니다.
 - UI는 SaaS 대시보드나 일반 블로그 템플릿처럼 보이지 않아야 하며, 페이지 전환과 탐색은 책을 열고 장을 넘기는 인상을 지향합니다.
 - 사이드바와 코드 패널은 같은 재료 언어를 공유하되, 동일한 비트맵이나 패턴을 그대로 반복하지 않습니다.
 
-### 장 공간: journal 지면과 챕터 아일랜드
+### 장 공간: 장마다 다른 세계와 챕터 아일랜드
 
-Works(목차와 상세), 방명록, Playroom은 journal과 같은 종이 지면을 쓰고 다크·라이트 테마를 모두 지원합니다. 페이지마다 큰 장 제목을 두지 않고, 화면 위에 떠 있는 챕터 아일랜드(`src/shared/components/ChapterIsland.astro`)가 장 이름, 장 이동, 테마 전환을 맡습니다. journal은 가죽 사이드바를 그대로 씁니다.
+Works, Playroom, Guestbook, About은 Journal의 가죽·원고지를 쓰지 않고 각자의 세계를 입습니다. 페이지는 `<html data-space="works|playroom|guestbook|about">`를 달고(`MainSpaceLayout`의 `space` 속성), 공유 부품은 그 공간 선택자 아래에서만 다시 칠합니다. 모든 공간은 다크·라이트 테마를 지원합니다. 페이지마다 큰 장 제목을 두지 않고, 화면 위에 떠 있는 챕터 아일랜드(`src/shared/components/ChapterIsland.astro`)가 장 이름, 장 이동, 테마 전환을 맡습니다.
 
-- 지면 스타일은 `src/shared/styles/paper-page.css`, 아일랜드 스타일은 `src/shared/styles/chapter-island.css`에 있습니다.
-- 상세 폴리오(`/works/<slug>/`)는 같은 지면 위의 기술 문서입니다. 읽고 판단하기 위한 문서이므로 본문은 산세리프와 모노스페이스를 유지하고 제목만 명조로 맞춥니다. 가죽 질감과 장식 테두리는 쓰지 않습니다. 스타일은 `src/domains/main/styles/work-doc.css`에 있습니다.
+| 장 | 세계 | 스타일 |
+| --- | --- | --- |
+| Works | 나무 작업대: 프로젝트를 테이프로 붙인 카드, 상세는 테이프로 붙인 종이 | `src/domains/main/styles/space-works.css`, `works.css`, `work-doc.css` |
+| Playroom | 보랏빛 밤 게임방: 별, 카트리지 모양 카드 | `src/domains/games/styles/playroom-index.css` |
+| Guestbook | 청록 바다 위 항공우편: 엽서 모양 입력칸과 글 | `src/domains/main/styles/guestbook.css` |
+| About | 노을 진 섬: 이승규를 소개하는 프로필 | `src/domains/main/styles/about.css` |
+
+- Journal 지면 스타일은 `src/shared/styles/paper-page.css`, 아일랜드 기본 스타일은 `src/shared/styles/chapter-island.css`에 있습니다.
 - 사이트 문구는 페이지에 무엇이 있는지 담백하게 적습니다.
 
 ## 로컬 개발

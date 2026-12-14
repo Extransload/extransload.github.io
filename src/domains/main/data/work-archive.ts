@@ -1537,10 +1537,25 @@ export const patents = [
     title: 'AI 및 프로그램을 통한 논문 구조 자동 분석 및 태깅과 변환 시스템 및 방법',
     scope: '논문 변환',
     note: '자동 분석·태깅 시스템, 변환 시스템, 옵션 관리 시스템으로 구성',
+    number: 'KR102885380B1',
+    href: 'https://patents.google.com/patent/KR102885380B1/ko',
   },
   {
     title: '서지 정보 구조 자동 분석 및 형식 변경 방법',
     scope: '참고문헌 변환',
     note: '다단계 검증과 AI 분석을 거쳐 저널별 템플릿으로 형식 변환',
+    number: 'KR102910028B1',
+    href: 'https://patents.google.com/patent/KR102910028B1/ko',
+  },
+];
+
+export const papers = [
+  {
+    title: 'Comparison of reference management software with new artificial intelligence-based tools',
+    citation: 'J Educ Eval Health Prof. 2026;23:2',
+    published: '2026.01.15',
+    authorship: '7명 중 2저자',
+    note: 'EndNote·Zotero·Mendeley 같은 기존 참고문헌 관리 프로그램의 역사와 한계를 정리하고, PubMed 대조 검증을 넣은 CiteWell을 새 유형으로 소개',
+    href: 'https://doi.org/10.3352/jeehp.2026.23.2',
   },
 ];

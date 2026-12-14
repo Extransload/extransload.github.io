@@ -1,6 +1,6 @@
 ---
 interface Props {
-  name: 'problem' | 'work' | 'decision' | 'outcome' | 'patent' | 'citewell' | 'danchu' | 'degureure';
+  name: 'problem' | 'work' | 'decision' | 'outcome' | 'patent' | 'paper' | 'citewell' | 'danchu' | 'degureure';
   class?: string;
 }
 
@@ -57,6 +57,14 @@ const { name, class: className } = Astro.props;
       <circle cx="12" cy="9.2" r="5.7" />
       <path d="M9.6 7.2h2.6a1.9 1.9 0 0 1 0 3.8H9.6V7.2Zm0 3.8v2.4" />
       <path d="M8.3 14.4 6.6 21l5.4-2.6L17.4 21l-1.7-6.6" />
+    </>
+  )}
+
+  {name === 'paper' && (
+    <>
+      <path d="M12 6.2C9.9 4.7 6.9 4.3 3.5 4.8v13.6c3.4-.5 6.4-.1 8.5 1.4 2.1-1.5 5.1-1.9 8.5-1.4V4.8c-3.4-.5-6.4-.1-8.5 1.4Z" />
+      <path d="M12 6.2v13.6" />
+      <path d="M6.2 8.6h3.3M6.2 11.6h3.3M14.5 8.6h3.3M14.5 11.6h3.3" />
     </>
   )}
 

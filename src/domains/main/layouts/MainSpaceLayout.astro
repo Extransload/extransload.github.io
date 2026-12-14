@@ -14,18 +14,21 @@ interface Props {
   title: string;
   description?: string;
   canonicalPath?: string;
+  /** The chapter whose own look this page wears; only Journal keeps the library look. */
+  space?: 'works' | 'playroom' | 'about' | 'guestbook';
 }
 
 const {
   title,
   description = 'Extransload의 다음 공간을 준비하고 있습니다.',
   canonicalPath = '/',
+  space,
 } = Astro.props;
 
 ---
 
 <!doctype html>
-<html lang="ko" data-theme="midnight">
+<html lang="ko" data-theme="midnight" data-space={space}>
   <head>
     <script is:inline set:html={earlyThemeScript}></script>
     <meta charset="UTF-8" />
@@ -38,6 +41,7 @@ const {
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <title>{title}</title>
+    <slot name="head" />
   </head>
   <body class="main-space-layout">
     <PageLoader />

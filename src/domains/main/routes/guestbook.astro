@@ -3,22 +3,38 @@ import MainSpaceLayout from '../layouts/MainSpaceLayout.astro';
 import ChapterIsland from '../../../shared/components/ChapterIsland.astro';
 import Comments from '../../../shared/components/Comments.astro';
 
-import '../../../shared/styles/paper-page.css';
 import '../styles/guestbook.css';
 ---
 
-<MainSpaceLayout title="방명록 — Extransload" description="Extransload 방명록" canonicalPath="/guestbook/">
+<MainSpaceLayout title="방명록 — Extransload" description="Extransload 방명록" canonicalPath="/guestbook/" space="guestbook">
+  <Fragment slot="head">
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
+  </Fragment>
   <ChapterIsland current="guestbook" />
-  <main class="paper-page guestbook-page" aria-labelledby="guestbook-title">
-    <div class="paper-page__column">
-      <header class="paper-page__intro">
-        <p class="paper-page__kicker">Liber V · Signed by passing guests</p>
-        <h1 id="guestbook-title" class="paper-page__lede"><span class="sr-only">Guestbook — </span>다녀간 자리에는, 짧은 인사 한 줄.</h1>
+  <main class="guestbook-page" aria-labelledby="guestbook-title">
+    <div class="guestbook-sea" aria-hidden="true">
+      <svg class="guestbook-plane guestbook-plane--far" viewBox="0 0 64 40" width="64" height="40">
+        <path class="guestbook-plane__wing" d="M2 20 62 2 26 24Z" />
+        <path class="guestbook-plane__fold" d="M26 24 62 2 34 38Z" />
+        <path class="guestbook-plane__keel" d="M26 24 30 31 34 38" />
+      </svg>
+      <svg class="guestbook-plane guestbook-plane--near" viewBox="0 0 64 40" width="64" height="40">
+        <path class="guestbook-plane__wing" d="M2 20 62 2 26 24Z" />
+        <path class="guestbook-plane__fold" d="M26 24 62 2 34 38Z" />
+        <path class="guestbook-plane__keel" d="M26 24 30 31 34 38" />
+      </svg>
+    </div>
+
+    <div class="guestbook-column">
+      <header class="guestbook-intro">
+        <p class="guestbook-label" aria-hidden="true"><span>PAR AVION</span><span>항공우편</span></p>
+        <h1 id="guestbook-title" class="guestbook-title"><span class="guestbook-sr-only">Guestbook — </span>방명록</h1>
+        <p class="guestbook-lede">다녀간 자리에 짧은 인사 한 줄 남겨 주세요.</p>
       </header>
 
       <Comments page="/guestbook/" guestbook />
 
-      <footer class="paper-page__footer">© {new Date().getFullYear()} Extransload</footer>
+      <footer class="guestbook-footer">© {new Date().getFullYear()} Extransload</footer>
     </div>
   </main>
 </MainSpaceLayout>
