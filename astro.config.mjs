@@ -16,6 +16,10 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         !page.includes('/admin/') && !page.includes('/blog/search/') && !page.includes('/playroom/gomoku/'),
+      // The NotePane product pages are static HTML in public/notepane/, so Astro does not see them.
+      customPages: ['', 'download/', 'privacy/', 'ko/', 'ko/download/', 'ko/privacy/'].map(
+        (page) => `https://extransload.github.io/notepane/${page}`,
+      ),
     }),
   ],
   markdown: {
