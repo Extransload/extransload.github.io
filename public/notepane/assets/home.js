@@ -11,8 +11,16 @@
 
   stage.innerHTML = `
     <div class="o-app" aria-hidden="true">
-      <div class="o-bar"><div class="lights"><i></i><i></i><i></i></div><div class="o-url">docs.example.com/launch</div></div>
-      <div class="o-body"><i class="h"></i><i></i><i style="width:88%"></i><i style="width:72%"></i><i class="c"></i><i></i><i style="width:64%"></i></div>
+      <div class="o-bar"><div class="lights"><i></i><i></i><i></i></div>zsh — ~/notepane</div>
+      <div class="o-term">
+        <div data-term="c1"><span class="t-p">~/notepane ❯</span> <span class="t-cmd"></span></div>
+        <div data-term="c2" hidden><span class="t-p">~/notepane ❯</span> <span class="t-cmd"></span></div>
+        <div class="t-out" data-term="o1" hidden>› building NotePane 0.6.0 for macOS and Windows</div>
+        <div class="t-ok" data-term="o2" hidden>✓ NotePane-0.6.0-arm64.dmg</div>
+        <div class="t-ok" data-term="o3" hidden>✓ NotePane-Setup-0.6.0.exe</div>
+        <div class="t-ok t-strong" data-term="o4" hidden>✓ published v0.6.0</div>
+        <div data-term="c3" hidden><span class="t-p">~/notepane ❯</span> </div>
+      </div>
     </div>
     <div class="m-win" aria-hidden="true">
       <div class="m-title"><div class="lights"><i></i><i></i><i></i></div>Launch plan<span class="glyph is-done"></span></div>
@@ -114,8 +122,24 @@
     setTimeout(() => cursor.classList.remove('is-down'), 140);
   }
 
+  // The terminal in the pin scene: its lines, and one caret that sits on the line being typed.
+  const termCaret = document.createElement('span');
+  termCaret.className = 'caret t-caret';
+  const term = (key) => $(`[data-term=${key}]`);
+  function termLine(key) {
+    const line = term(key);
+    line.hidden = false;
+    line.append(termCaret);
+  }
+  function resetTerm() {
+    for (const key of ['c2', 'o1', 'o2', 'o3', 'o4', 'c3']) term(key).hidden = true;
+    for (const command of stage.querySelectorAll('.t-cmd')) command.textContent = '';
+    termCaret.remove();
+  }
+
   function reset() {
     stage.classList.remove('is-spread', 'show-keys', 'app-focused');
+    resetTerm();
     $('[data-hero=type]').textContent = '';
     $('[data-hero=tick]').classList.remove('is-done');
     $('[data-pin=tick]').classList.remove('is-done');
@@ -161,13 +185,28 @@
       const tick = $('[data-pin=tick]');
       run(
         [
-          [0, () => (tick.classList.remove('is-done'), stage.classList.remove('app-focused'), moveCursor(520, 560))],
-          [500, () => moveCursor(330, 260)],
-          [1000, () => (click(), stage.classList.add('app-focused'))],
-          [900, () => moveCursor(470, 330)],
-          [1200, () => moveCursor(712, 158)],
+          [
+            0,
+            () => (
+              resetTerm(),
+              tick.classList.remove('is-done'),
+              stage.classList.remove('app-focused'),
+              moveCursor(520, 560)
+            ),
+          ],
+          [400, () => moveCursor(300, 300)],
+          [900, () => (click(), stage.classList.add('app-focused'), termLine('c1'))],
+          ...typeInto(term('c1').querySelector('.t-cmd'), 'git tag v0.6.0', 300, 55),
+          [450, () => termLine('c2')],
+          ...typeInto(term('c2').querySelector('.t-cmd'), 'npm run release', 250, 55),
+          [500, () => (term('o1').hidden = false)],
+          [800, () => (term('o2').hidden = false)],
+          [350, () => (term('o3').hidden = false)],
+          [450, () => (term('o4').hidden = false)],
+          [300, () => termLine('c3')],
+          [500, () => moveCursor(712, 152)],
           [1000, () => (click(), tick.classList.add('is-done'))],
-          [1600, () => moveCursor(420, 300)],
+          [1400, () => moveCursor(560, 360)],
         ],
         2200,
       );
