@@ -1,5 +1,10 @@
 ---
 import BlogLayout from '../../domains/blog/layouts/BlogLayout.astro';
+import { postsGroupedBy } from '../../domains/blog/content/archive';
+
+const categories = [...(await postsGroupedBy((post) => [post.data.category]))]
+  .map(([name, posts]) => ({ name, count: posts.length }))
+  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 ---
 
 <BlogLayout
@@ -8,12 +13,22 @@ import BlogLayout from '../../domains/blog/layouts/BlogLayout.astro';
   canonicalPath="/blog/"
 >
   <main class="shell shell--home">
-    <section class="intro intro--home" aria-labelledby="site-title">
-      <h1 id="site-title">
-        <span class="intro--home__line" aria-hidden="true">읽고, 쓰고, 남겨둔 것들.</span>
-        <span class="intro--home__line intro--home__line--typing" aria-hidden="true"><span class="intro--home__typing" data-home-typing>언젠가 답이 됩니다.</span><span class="intro--home__cursor"></span></span>
-        <span class="sr-only">읽고, 쓰고, 남겨둔 것들. 언젠가 답이 됩니다.</span>
-      </h1>
+    <section class="home-shelf" aria-labelledby="site-title">
+      <h1 id="site-title" class="sr-only">Extransload 블로그</h1>
+      <div class="home-shelf__stage" data-home-shelf>
+        <nav class="home-shelf__books" aria-label="카테고리">
+          <ul>
+            {categories.map(({ name, count }) => (
+              <li>
+                <a href={`/blog/categories/${encodeURIComponent(name)}/`} data-shelf-book data-name={name} data-count={count}>
+                  {name}<small>{count}</small>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <p class="home-shelf__caption" data-shelf-caption aria-hidden="true"></p>
+      </div>
     </section>
 
     <section class="home-search" aria-labelledby="home-search-title">
@@ -35,53 +50,13 @@ import BlogLayout from '../../domains/blog/layouts/BlogLayout.astro';
   </main>
 </BlogLayout>
 
-<script is:inline slot="body-end">
-  (() => {
-    const phrases = [
-      '언젠가 답이 됩니다.',
-      '다시 꺼내볼 만합니다.',
-      '다음 생각으로 이어집니다.',
-      '아직 끝나지 않았습니다.',
-    ];
-
-    const startTyping = () => {
-      const target = document.querySelector('[data-home-typing]');
-      if (!target || target.dataset.typingBound) return;
-      target.dataset.typingBound = 'true';
-
-      let phraseIndex = 0;
-      let characterIndex = Array.from(phrases[phraseIndex]).length;
-
-      const typeNextPhrase = () => {
-        const currentPhrase = Array.from(phrases[phraseIndex]);
-        characterIndex -= 1;
-        target.textContent = currentPhrase.slice(0, characterIndex).join('');
-
-        if (characterIndex > 0) {
-          window.setTimeout(typeNextPhrase, 48);
-          return;
-        }
-
-        phraseIndex = (phraseIndex + 1) % phrases.length;
-        const nextPhrase = Array.from(phrases[phraseIndex]);
-        const typeCharacter = () => {
-          characterIndex += 1;
-          target.textContent = nextPhrase.slice(0, characterIndex).join('');
-
-          if (characterIndex < nextPhrase.length) {
-            window.setTimeout(typeCharacter, 82);
-            return;
-          }
-          window.setTimeout(typeNextPhrase, 1800);
-        };
-
-        window.setTimeout(typeCharacter, 420);
-      };
-
-      window.setTimeout(typeNextPhrase, 1800);
-    };
-
-    startTyping();
-    document.addEventListener('astro:page-load', startTyping);
-  })();
+<script>
+  const host = document.querySelector<HTMLElement>('[data-home-shelf]');
+  if (host) {
+    import('../../domains/blog/scripts/home-shelf')
+      .then(({ mountHomeShelf }) => mountHomeShelf(host))
+      .catch(() => {
+        host.dataset.state = 'fallback';
+      });
+  }
 </script>

@@ -1014,53 +1014,79 @@ h1 {
   letter-spacing: -0.04em;
 }
 
-.intro--home h1 {
+.home-shelf__stage {
+  position: relative;
+  display: grid;
+  height: clamp(15rem, 42vh, 24rem);
+  place-items: center;
+}
+
+.home-shelf__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+/* The links stay the keyboard and screen reader path; they become the visible shelf only without WebGL. */
+.home-shelf__books ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
   margin: 0;
-  font-size: clamp(2.35rem, 3.8vw, 3.6rem);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.035em;
+  padding: 0;
+  list-style: none;
 }
 
-.intro--home__line {
-  display: block;
-  white-space: nowrap;
-}
-
-h1 .intro--home__line {
-  color: var(--color-signature-blue);
-  text-shadow: 0 0 0.8rem color-mix(in srgb, var(--color-signature-blue) 22%, transparent);
-}
-
-.intro--home__line--typing {
-  min-height: 1.25em;
-  margin-top: 0.1em;
-}
-
-.intro--home__typing {
-  white-space: nowrap;
-}
-
-h1 .intro--home__line--typing,
-h1 .intro--home__typing {
+.home-shelf__books a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
   color: var(--color-signature-yellow);
-  text-shadow: 0 0 0.8rem color-mix(in srgb, var(--color-signature-yellow) 22%, transparent);
+  font-family: var(--font-display);
+  text-decoration: none;
 }
 
-.intro--home__cursor {
-  display: inline-block;
-  width: 0.06em;
-  height: 0.88em;
-  margin: 0 0.06em 0 0.1em;
-  vertical-align: -0.06em;
-  background: var(--color-signature-yellow);
-  animation: home-typing-cursor 800ms steps(1, end) infinite;
+.home-shelf__books small {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
 }
 
-@keyframes home-typing-cursor {
-  50% {
-    opacity: 0;
-  }
+.home-shelf__stage:not([data-state='fallback']) .home-shelf__books {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.home-shelf__caption {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  margin: 0;
+  color: var(--color-signature-yellow);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 0.3rem);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.home-shelf__caption.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .shell--home {
@@ -1068,11 +1094,6 @@ h1 .intro--home__typing {
   min-height: calc(100dvh - 8rem);
   flex-direction: column;
   justify-content: center;
-}
-
-.intro--home {
-  border-bottom: 0;
-  text-align: center;
 }
 
 .home-search {
