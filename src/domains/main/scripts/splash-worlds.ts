@@ -501,72 +501,55 @@ function aboutWorld(kit: Kit, environment: THREE.Texture, random: Random): World
   };
 }
 
-// ── Guestbook: the envelope in the middle, paper planes circling it ──
-function paperPlane() {
-  const geometry = new THREE.BufferGeometry();
-  // nose at +z; two wings and a keel
-  geometry.setAttribute(
-    'position',
-    new THREE.BufferAttribute(
-      new Float32Array([
-        0, 0, 0.5, -0.32, 0.04, -0.3, 0, 0, -0.3, 0, 0, 0.5, 0, 0, -0.3, 0.32, 0.04, -0.3, 0, 0, 0.5, 0, -0.12, -0.3, 0,
-        0, -0.3,
-      ]),
-      3,
-    ),
-  );
-  geometry.computeVertexNormals();
-  return geometry;
+// ── Guestbook: a lit window on a winter night, snow drifting down past it ──
+/** Flakes falling through a slab of the region, swaying as they go and warmed by the window's light. */
+function snowfall(kit: Kit, random: Random, count: number, size: number, near: number, far: number) {
+  const TOP = 9;
+  const FALL = 15;
+  const field = sparkles(kit, count, size);
+  const baseX = Float32Array.from({ length: count }, () => (random() - 0.5) * 34);
+  const speed = Float32Array.from({ length: count }, () => 0.35 + random() * 0.45);
+  const phase = Float32Array.from({ length: count }, () => random() * Math.PI * 2);
+  const brightness = Float32Array.from({ length: count }, () => 0.45 + random() * 0.45);
+  for (let i = 0; i < count; i += 1)
+    field.positions.set([baseX[i], TOP - random() * FALL, far + random() * (near - far)], i * 3);
+  const white = new THREE.Color('#eef4ff');
+  const amber = new THREE.Color('#ffc27a');
+  const tint = new THREE.Color();
+  return {
+    points: field.points,
+    update(time: number, dt: number, hover: number) {
+      for (let i = 0; i < count; i += 1) {
+        let y = field.positions[i * 3 + 1] - speed[i] * dt;
+        if (y < TOP - FALL) y += FALL;
+        const x = baseX[i] + Math.sin(time * (0.4 + speed[i] * 0.5) + phase[i]) * 0.35;
+        field.positions[i * 3] = x;
+        field.positions[i * 3 + 1] = y;
+        const warmth = Math.max(0, 1 - Math.hypot(x, y - 0.45) / 3.4) * (0.65 + 0.35 * hover);
+        field.set(i, tint.copy(white).lerp(amber, warmth), brightness[i] * (1 + warmth * 0.6));
+      }
+      field.flush();
+    },
+  };
 }
 
 function guestbookWorld(kit: Kit, environment: THREE.Texture, random: Random): World {
-  const { scene, camera, bg } = stage(kit, environment, '#1b4a4c', '#0a2224', '#fff0d0', '#8fd0d6');
-  const piece = centre(guestbook(kit), 1.9, -0.3);
-  piece.root.getObjectByName('contact-shadow')!.visible = false;
+  const { scene, camera, bg } = stage(kit, environment, '#3a4b5e', '#141d28', '#dfe8f5', '#8fa8c8');
+  const piece = centre(guestbook(kit), 2.3, -0.6);
   scene.add(piece.root);
 
-  const paper = new THREE.MeshStandardMaterial({ color: '#f3ecdc', roughness: 0.8, side: THREE.DoubleSide });
-  const planeGeometry = paperPlane();
-  const planes = Array.from({ length: 7 }, (_, index) => {
-    const plane = mesh(planeGeometry, paper);
-    plane.scale.setScalar(0.8 + random() * 0.5);
-    plane.userData = {
-      radius: 2.2 + random() * 1.1,
-      height: -0.2 + random() * 2,
-      speed: 0.25 + random() * 0.2,
-      phase: (index / 7) * Math.PI * 2,
-      tilt: (random() - 0.5) * 0.6,
-    };
-    scene.add(plane);
-    return plane;
-  });
+  const farSnow = snowfall(kit, random, 260, 0.15, -4, -14);
+  const nearSnow = snowfall(kit, random, 80, 0.3, 3, -3);
+  scene.add(farSnow.points, nearSnow.points);
 
-  const field = dust(kit, random, 120, '#bff0f0');
-  scene.add(field.points);
-
-  const next = new THREE.Vector3();
-  let travel = 0;
   return {
     scene,
     camera,
     bg,
     update(time, dt, hover, look) {
       piece.update(time, dt, hover);
-      travel += dt * (1 + 1.6 * hover);
-      for (const plane of planes) {
-        const { radius, height, speed, phase, tilt } = plane.userData;
-        const at = (a: number, out: THREE.Vector3) =>
-          out.set(
-            Math.cos(a) * radius,
-            height + Math.sin(a * 2) * 0.3 + Math.sin(a) * tilt,
-            Math.sin(a) * radius * 0.55,
-          );
-        const angle = travel * speed + phase;
-        at(angle, plane.position);
-        plane.lookAt(at(angle + 0.05, next));
-        plane.rotateZ(-0.35);
-      }
-      field.update(time);
+      farSnow.update(time, dt, hover);
+      nearSnow.update(time, dt, hover);
       aim(camera, look);
     },
   };

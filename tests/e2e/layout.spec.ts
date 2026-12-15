@@ -232,7 +232,7 @@ test('splash gives each illustration its own hover response', async ({ page }) =
     ['works', '.art-drifter'],
     ['playroom', '.art-orbit'],
     ['about', '.art-drifter'],
-    ['guestbook', '.art-letter'],
+    ['guestbook', '.art-flakes'],
   ]) {
     const stop = page.locator(`#${id}`);
     const part = stop.locator(detail);

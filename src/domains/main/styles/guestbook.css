@@ -1,8 +1,8 @@
-/* Guestbook wears its splash world: airmail postcards drifting over a teal night sea (light theme: sea mist). */
-/* The shared page loader shows the sea instead of the journal leather. */
+/* Guestbook wears its splash world: a night window with snow falling outside and notes on frosted glass. */
+/* The shared page loader shows the winter night instead of the journal leather. */
 html[data-space='guestbook'] .page-loader {
   color: var(--gb-text);
-  background: linear-gradient(var(--gb-sea-top), var(--gb-sea-bottom));
+  background: linear-gradient(var(--gb-out-top), var(--gb-out-bottom));
   font-family: var(--gb-font);
 }
 
@@ -11,53 +11,62 @@ html[data-space='guestbook'] .page-loader__mark {
 }
 
 html[data-space='guestbook'] .page-loader__rule {
-  background: linear-gradient(90deg, transparent, var(--gb-dust), transparent);
+  background: linear-gradient(90deg, transparent, var(--gb-accent), transparent);
 }
 
 [data-space='guestbook'] {
-  --gb-sea-top: #1b4a4c;
-  --gb-sea-bottom: #0a2224;
-  --gb-text: #e3f4f2;
-  --gb-muted: #a3cbc8;
-  --gb-dust: rgb(191 240 240 / 55%);
-  --gb-line: rgb(191 240 240 / 26%);
-  --gb-paper: #ece3cf;
-  --gb-ink: #173b3d;
-  --gb-ink-muted: #48625f;
-  --gb-rule: rgb(23 59 61 / 22%);
-  --gb-red: #c2453b;
-  --gb-blue: #2c5aa0;
-  --gb-error: #a3322a;
-  --gb-stamp-frame: #fffdf7;
-  --gb-shadow: 0 1.25rem 2.5rem rgb(0 12 14 / 45%), 0 0.125rem 0.375rem rgb(0 12 14 / 35%);
-  --gb-hand: 'Nanum Pen Script', 'Gowun Dodum', cursive;
-  --gb-font: 'Gowun Dodum', var(--font-ui);
-  --gb-airmail: repeating-linear-gradient(
-    -45deg,
-    var(--gb-red) 0 0.875rem,
-    var(--gb-paper) 0.875rem 1.375rem,
-    var(--gb-blue) 1.375rem 2.25rem,
-    var(--gb-paper) 2.25rem 2.75rem
-  );
-  --gb-waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='28'%3E%3Cpath d='M0 14q20-9 40 0t40 0 40 0 40 0' fill='none' stroke='%23bff0f0' stroke-opacity='.16' stroke-width='1.2'/%3E%3C/svg%3E");
+  --gb-out-top: #1d2836;
+  --gb-out-bottom: #0b111a;
+  --gb-flake: rgb(255 255 255 / 90%);
+  --gb-flake-soft: rgb(255 255 255 / 55%);
+  --gb-warm: rgb(255 168 88 / 32%);
+  --gb-mullion: #0a0f16;
+  --gb-frost: rgb(196 212 228 / 14%);
+  --gb-frost-edge: rgb(230 240 250 / 30%);
+  --gb-frost-inset: rgb(255 255 255 / 7%);
+  --gb-wipe: rgb(6 10 16 / 50%);
+  --gb-shadow: 0 0.75rem 1.875rem rgb(0 0 0 / 28%);
+  --gb-lights-opacity: 0.75;
+  --gb-text: #eef3f8;
+  --gb-muted: #c3cfdb;
+  --gb-rule: rgb(230 240 250 / 22%);
+  --gb-accent: #ffc27a;
+  --gb-field: rgb(6 12 20 / 38%);
+  --gb-field-edge: rgb(230 240 250 / 36%);
+  --gb-submit: #ffb866;
+  --gb-submit-ink: #1b1206;
+  --gb-error: #ffb4a8;
+  --gb-font: 'IBM Plex Sans KR', var(--font-ui);
+  --gb-serif: 'Noto Serif KR', serif;
 }
 
 [data-space='guestbook'][data-theme='light'] {
-  --gb-sea-top: #eef6f3;
-  --gb-sea-bottom: #cfe4df;
-  --gb-text: #123c3e;
-  --gb-muted: #3d6466;
-  --gb-dust: rgb(30 106 106 / 30%);
-  --gb-line: rgb(18 60 62 / 24%);
-  --gb-paper: #fffcf3;
-  --gb-stamp-frame: #ece4cf;
-  --gb-shadow: 0 0.875rem 1.75rem rgb(18 60 62 / 14%), 0 0.0625rem 0.25rem rgb(18 60 62 / 14%);
-  --gb-waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='28'%3E%3Cpath d='M0 14q20-9 40 0t40 0 40 0 40 0' fill='none' stroke='%231e6a6a' stroke-opacity='.16' stroke-width='1.2'/%3E%3C/svg%3E");
+  --gb-out-top: #cfd9e2;
+  --gb-out-bottom: #b3c1ce;
+  --gb-flake: #fff;
+  --gb-flake-soft: rgb(255 255 255 / 85%);
+  --gb-warm: rgb(255 170 90 / 38%);
+  --gb-mullion: #f2f5f7;
+  --gb-frost: rgb(255 255 255 / 64%);
+  --gb-frost-edge: rgb(255 255 255 / 95%);
+  --gb-frost-inset: rgb(255 255 255 / 60%);
+  --gb-wipe: rgb(255 255 255 / 55%);
+  --gb-shadow: 0 0.625rem 1.5rem rgb(30 45 60 / 16%);
+  --gb-lights-opacity: 0.35;
+  --gb-text: #132030;
+  --gb-muted: #34445a;
+  --gb-rule: rgb(19 32 48 / 20%);
+  --gb-accent: #8f4a0e;
+  --gb-field: rgb(255 255 255 / 75%);
+  --gb-field-edge: rgb(19 32 48 / 30%);
+  --gb-submit: #9a4f10;
+  --gb-submit-ink: #fff;
+  --gb-error: #9b2c1f;
 }
 
-/* Overscroll shows the body, so it carries the deep sea instead of the main-space navy. */
+/* Overscroll shows the body, so it carries the night outside instead of the main-space navy. */
 [data-space='guestbook'] .main-space-layout {
-  background: var(--gb-sea-bottom);
+  background: var(--gb-out-bottom);
 }
 
 .guestbook-page {
@@ -71,117 +80,95 @@ html[data-space='guestbook'] .page-loader__rule {
   font-family: var(--gb-font);
 }
 
-.guestbook-page::before,
-.guestbook-page::after {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  content: '';
-}
-
-/* Sea gradient with drifting dust specks, as in the splash world. */
-.guestbook-page::before {
-  z-index: -3;
-  background:
-    radial-gradient(circle at 18% 24%, var(--gb-dust) 0 1px, transparent 1.6px) 0 0 / 11rem 9rem,
-    radial-gradient(circle at 64% 58%, var(--gb-dust) 0 1.2px, transparent 1.9px) 0 0 / 17rem 13rem,
-    radial-gradient(circle at 40% 80%, var(--gb-dust) 0 0.8px, transparent 1.4px) 0 0 / 7rem 11rem,
-    linear-gradient(180deg, var(--gb-sea-top), var(--gb-sea-bottom));
-}
-
-/* Swell lines that thicken toward the bottom of the viewport. */
-.guestbook-page::after {
-  top: 45%;
-  z-index: -2;
-  background: var(--gb-waves) 0 0 / 10rem 1.75rem repeat;
-  mask-image: linear-gradient(transparent, #000 70%);
-}
-
-.guestbook-sea {
+/* The window stays fixed, so the snow never runs out while the notes scroll. */
+.guestbook-window {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  background: linear-gradient(180deg, var(--gb-out-top), var(--gb-out-bottom));
 }
 
-.guestbook-plane {
+.guestbook-window > * {
   position: absolute;
-  left: 0;
-  overflow: visible;
-  animation: guestbook-drift 46s linear infinite;
+  inset: 0;
 }
 
-.guestbook-plane--far {
-  top: 22%;
-  width: 2.5rem;
-  height: auto;
-  opacity: 0.55;
-  animation-delay: -18s;
+/* Blurred street lights far below the window. */
+.guestbook-window__lights {
+  opacity: var(--gb-lights-opacity);
+  filter: blur(7px);
+  background:
+    radial-gradient(circle at 8% 78%, rgb(255 190 120 / 60%) 0 0.35rem, transparent 0.8rem),
+    radial-gradient(circle at 22% 64%, rgb(170 205 255 / 50%) 0 0.3rem, transparent 0.7rem),
+    radial-gradient(circle at 81% 70%, rgb(255 200 140 / 55%) 0 0.4rem, transparent 0.9rem),
+    radial-gradient(circle at 93% 55%, rgb(170 205 255 / 45%) 0 0.3rem, transparent 0.7rem),
+    radial-gradient(circle at 64% 86%, rgb(255 180 110 / 50%) 0 0.35rem, transparent 0.8rem),
+    radial-gradient(circle at 37% 90%, rgb(255 220 170 / 45%) 0 0.3rem, transparent 0.7rem);
 }
 
-.guestbook-plane--near {
-  top: 64%;
-  width: 3.75rem;
-  height: auto;
-  opacity: 0.8;
-  animation-duration: 34s;
-  animation-delay: -6s;
+/* Two tiled flake layers fall at different speeds; the near one is larger and out of focus. */
+.guestbook-window__snow {
+  background-image:
+    radial-gradient(circle at 23px 31px, var(--gb-flake) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 131px 12px, var(--gb-flake-soft) 0 1.1px, transparent 1.9px),
+    radial-gradient(circle at 211px 97px, var(--gb-flake) 0 1.9px, transparent 2.7px),
+    radial-gradient(circle at 77px 141px, var(--gb-flake-soft) 0 1.3px, transparent 2.1px),
+    radial-gradient(circle at 173px 203px, var(--gb-flake) 0 1.4px, transparent 2.2px),
+    radial-gradient(circle at 39px 229px, var(--gb-flake-soft) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 247px 167px, var(--gb-flake-soft) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 109px 83px, var(--gb-flake) 0 1px, transparent 1.7px);
+  background-size: 263px 251px;
+  animation: guestbook-snow-far 26s linear infinite;
 }
 
-.guestbook-plane__wing {
-  fill: #f4fbfa;
+.guestbook-window__snow--near {
+  opacity: 0.6;
+  filter: blur(1.4px);
+  background-size: 419px 401px;
+  transform: scale(1.6);
+  transform-origin: 0 0;
+  animation: guestbook-snow-near 44s linear infinite;
 }
 
-.guestbook-plane__fold {
-  fill: #bfdcda;
-}
-
-.guestbook-plane__keel {
-  fill: none;
-  stroke: #8fb9b6;
-  stroke-width: 1;
-}
-
-[data-space='guestbook'][data-theme='light'] .guestbook-plane__wing {
-  fill: #fff;
-  stroke: rgb(18 60 62 / 35%);
-  stroke-width: 0.8;
-}
-
-[data-space='guestbook'][data-theme='light'] .guestbook-plane__fold {
-  fill: #d4e8e5;
-  stroke: rgb(18 60 62 / 35%);
-  stroke-width: 0.8;
-}
-
-@keyframes guestbook-drift {
-  0% {
-    transform: translate(-12vw, 0) rotate(-6deg);
+@keyframes guestbook-snow-far {
+  to {
+    background-position: 52px 251px;
   }
+}
 
-  50% {
-    transform: translate(46vw, -4vh) rotate(3deg);
+@keyframes guestbook-snow-near {
+  to {
+    background-position: -84px 401px;
   }
+}
 
-  100% {
-    transform: translate(112vw, 1vh) rotate(-4deg);
-  }
+.guestbook-window__fog {
+  background:
+    radial-gradient(120% 80% at 50% 40%, transparent 30%, rgb(200 215 230 / 16%) 100%),
+    linear-gradient(180deg, rgb(200 215 230 / 5%), rgb(200 215 230 / 12%));
+}
+
+/* Lamp light from the room, reflected low on the glass. */
+.guestbook-window__warm {
+  top: auto;
+  height: 45%;
+  background: radial-gradient(70% 100% at 50% 100%, var(--gb-warm), transparent 70%);
+}
+
+.guestbook-window__frame {
+  border: 1rem solid var(--gb-mullion);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .guestbook-plane {
+  .guestbook-window__snow {
     animation: none;
-    transform: translate(70vw, 0) rotate(-6deg);
-  }
-
-  .guestbook-plane--far {
-    transform: translate(18vw, 0) rotate(4deg);
   }
 }
 
 .guestbook-column {
-  max-width: 60rem;
+  max-width: 64rem;
   margin: 0 auto;
 }
 
@@ -193,41 +180,27 @@ html[data-space='guestbook'] .page-loader__rule {
   text-align: center;
 }
 
-/* An airmail etiquette label: blue tab, paper tab. */
 .guestbook-label {
-  display: inline-flex;
   margin: 0;
-  overflow: hidden;
-  border: 2px solid var(--gb-blue);
-  border-radius: 3px;
-  font: 700 0.75rem/1 var(--font-ui);
-  transform: rotate(-2deg);
+  color: var(--gb-accent);
+  font: 600 0.875rem/1.4 var(--gb-font);
+  letter-spacing: 0.18em;
 }
 
-.guestbook-label span {
-  padding: 0.375rem 0.625rem;
-}
-
-.guestbook-label span:first-child {
-  color: #fff;
-  background: var(--gb-blue);
-  letter-spacing: 0.14em;
-}
-
-.guestbook-label span:last-child {
-  color: var(--gb-blue);
-  background: var(--gb-paper);
-}
-
+/* The title is wiped clear on the fogged glass. */
 .guestbook-title {
   margin: 0;
+  padding: 0.15em 0.8em;
+  border-radius: 999px;
   color: var(--gb-text);
-  font: 400 clamp(3rem, 8vw, 4rem) / 1 var(--gb-hand);
+  background: radial-gradient(closest-side, var(--gb-wipe) 0 55%, transparent);
+  font: 600 clamp(2.6rem, 6vw, 3.6rem) / 1.2 var(--gb-serif);
+  text-shadow: 0 0 1.125rem rgb(255 255 255 / 22%);
 }
 
 .guestbook-lede {
   margin: 0;
-  color: var(--gb-muted);
+  color: var(--gb-text);
   font-size: 1rem;
   line-height: 1.7;
 }
@@ -247,13 +220,13 @@ html[data-space='guestbook'] .page-loader__rule {
 .guestbook-footer {
   margin-top: 4.5rem;
   padding-top: 1.5rem;
-  border-top: 1px dashed var(--gb-line);
+  border-top: 1px solid var(--gb-rule);
   color: var(--gb-muted);
   font-size: 0.875rem;
   text-align: center;
 }
 
-/* --- The shared comment thread, restyled as postcards. --- */
+/* --- The shared comment thread, restyled as notes on frosted glass. --- */
 [data-space='guestbook'] .comments {
   margin: 3.5rem 0 0;
   color: var(--gb-text);
@@ -263,7 +236,7 @@ html[data-space='guestbook'] .page-loader__rule {
 
 [data-space='guestbook'] .comments-heading {
   padding-bottom: 0.75rem;
-  border-bottom: 1px dashed var(--gb-line);
+  border-bottom: 1px solid var(--gb-rule);
 }
 
 [data-space='guestbook'] .comments h2 {
@@ -271,16 +244,16 @@ html[data-space='guestbook'] .page-loader__rule {
   align-items: center;
   gap: 0.5rem;
   color: var(--gb-text);
-  font: 400 1.0625rem/1.5 var(--gb-font);
+  font: 600 1.125rem/1.5 var(--gb-serif);
 }
 
 [data-space='guestbook'] .comments h2 [data-count] {
   min-width: 1.5rem;
   padding: 0 0.5rem;
-  border: 1px solid var(--gb-line);
   border-radius: 999px;
-  color: var(--gb-muted);
-  font: 0.8125rem/1.5rem var(--gb-font);
+  color: var(--gb-submit-ink);
+  background: var(--gb-submit);
+  font: 600 0.8125rem/1.5rem var(--gb-font);
   text-align: center;
 }
 
@@ -288,189 +261,183 @@ html[data-space='guestbook'] .page-loader__rule {
   display: none;
 }
 
-/* Loading, empty and unreachable-server notes float on the sea as slips. */
+/* Frosted panel shared by notes, status lines, the compose form and the load-more button. */
+[data-space='guestbook']
+  .comments
+  :is([data-list] > .comment-entry, .comment-compose, [data-list-status], .comment-more) {
+  border: 1px solid var(--gb-frost-edge);
+  background: var(--gb-frost);
+  backdrop-filter: blur(14px) saturate(1.1);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 16%),
+    var(--gb-shadow);
+}
+
 [data-space='guestbook'] .comments [data-list-status] {
-  position: relative;
   margin: 1.25rem 0 0;
-  padding: 0.875rem 1.125rem 0.875rem 3.25rem;
-  border: 1px dashed var(--gb-line);
+  padding: 0.875rem 1.125rem;
   border-radius: 0.75rem;
-  color: var(--gb-muted);
-  background: color-mix(in srgb, var(--gb-sea-bottom) 45%, transparent);
+  color: var(--gb-text);
   font-size: 0.875rem;
 }
 
-[data-space='guestbook'] .comments [data-list-status]::before {
-  position: absolute;
-  top: 50%;
-  left: 1.125rem;
-  width: 1.375rem;
-  height: 1rem;
-  content: '';
-  background: currentcolor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 16'%3E%3Cpath d='M1 1h20v14H1zM1 1l10 8 10-8' fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")
-    center / contain no-repeat;
-  transform: translateY(-50%);
+[data-space='guestbook'] .comments [data-list-status]:empty {
+  display: none;
 }
 
 [data-space='guestbook'] .comments [data-list-status][data-error='true'] {
-  border: 1px solid color-mix(in srgb, var(--gb-red) 70%, transparent);
-  color: #f3c1b9;
-  background: color-mix(in srgb, #2a1416 40%, transparent);
-}
-
-[data-space='guestbook'][data-theme='light'] .comments [data-list-status] {
-  background: rgb(255 255 255 / 45%);
-}
-
-[data-space='guestbook'][data-theme='light'] .comments [data-list-status][data-error='true'] {
+  border-left: 3px solid var(--gb-error);
   color: var(--gb-error);
-  background: rgb(255 246 243 / 70%);
 }
 
-/* Received postcards: a masonry of slightly tilted cards in airmail envelopes' striped edges. */
 [data-space='guestbook'] .comments [data-list] {
-  columns: 2 22rem;
-  column-gap: 1.75rem;
-  margin-top: 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: 1.5rem;
 }
 
 [data-space='guestbook'] .comments [data-list] > .comment-entry {
   position: relative;
-  margin: 0 0 1.75rem;
-  padding: 1.125rem 1.25rem 0.875rem;
-  border: 0.3125rem solid transparent;
-  border-radius: 0.25rem;
-  color: var(--gb-ink);
-  background:
-    linear-gradient(var(--gb-paper), var(--gb-paper)) padding-box,
-    var(--gb-airmail) border-box;
-  box-shadow: var(--gb-shadow);
-  color-scheme: light;
-  break-inside: avoid;
-  transform: rotate(var(--gb-tilt, 0deg));
+  margin: 0;
+  padding: 1.2rem 1.35rem 1rem;
+  border-radius: 1rem;
+  color: var(--gb-text);
 }
 
 [data-space='guestbook'] .comments .comment-entry .comment-entry {
-  padding: 0.625rem 0 0;
+  margin: 0;
+  padding: 0;
   border: 0;
-}
-
-[data-space='guestbook'] .comments [data-list] > .comment-entry:nth-child(3n + 1) {
-  --gb-tilt: -0.6deg;
-}
-
-[data-space='guestbook'] .comments [data-list] > .comment-entry:nth-child(3n + 2) {
-  --gb-tilt: 0.5deg;
 }
 
 [data-space='guestbook'] .comment-meta {
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
   gap: 0.5rem 0.75rem;
 }
 
 [data-space='guestbook'] .comment-meta strong {
-  color: var(--gb-ink);
-  font: 400 1.5rem/1.1 var(--gb-hand);
+  color: var(--gb-text);
+  font: 600 1rem/1.4 var(--gb-serif);
 }
 
 [data-space='guestbook'] .comment-meta .comment-author--administrator {
-  color: var(--gb-blue);
-  font-weight: 400;
+  color: var(--gb-accent);
 }
 
-[data-space='guestbook'] .comment-meta .comment-author--administrator::before {
-  content: '\2708\FE0E';
-  font: 0.875rem/1 var(--font-ui);
-}
-
-/* The date reads as a small postmark. */
 [data-space='guestbook'] .comment-meta time {
-  padding: 0.125rem 0.5rem;
-  border: 1px solid color-mix(in srgb, var(--gb-ink) 40%, transparent);
-  border-radius: 999px;
-  color: var(--gb-ink-muted);
+  color: var(--gb-muted);
   font-size: 0.75rem;
-  transform: rotate(-3deg);
 }
 
 [data-space='guestbook'] .comments .comment-text {
-  margin: 0.5rem 0 0.625rem;
-  color: var(--gb-ink);
-  background: linear-gradient(transparent calc(1.875em - 1px), var(--gb-rule) 0) 0 0 / 100% 1.875em;
+  margin: 0.5rem 0 0.75rem;
+  color: var(--gb-text);
   font-size: 0.9375rem;
-  line-height: 1.875em;
+  line-height: 1.75;
 }
 
 [data-space='guestbook'] .comments .comment-text--private {
-  color: var(--gb-ink-muted);
+  color: var(--gb-muted);
   font-style: normal;
 }
 
 [data-space='guestbook'] .comment-actions {
   gap: 0.25rem;
   padding-top: 0.5rem;
-  border-top: 1px dashed var(--gb-rule);
+  border-top: 1px solid var(--gb-rule);
   font-size: 0.8125rem;
 }
 
 [data-space='guestbook'] .comments .comment-replies {
-  margin: 0.75rem 0 0 0.25rem;
-  padding-left: 0.875rem;
-  border-left: 2px dashed color-mix(in srgb, var(--gb-ink) 28%, transparent);
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
-/* Everything inside a card or the form sits on paper, so controls use the teal ink. */
+[data-space='guestbook'] .comments .comment-replies:not(:empty) {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0.8rem 0 0.2rem;
+}
+
+[data-space='guestbook'] .comments .comment-replies > .comment-entry {
+  padding: 0.7rem 0.9rem 0.5rem;
+  border-left: 3px solid var(--gb-rule);
+  border-radius: 0.5rem;
+  background: var(--gb-frost-inset);
+}
+
+/* The owner's reply carries the warm lamp light. */
+[data-space='guestbook']
+  .comments
+  .comment-replies
+  > .comment-entry:has(> .comment-meta .comment-author--administrator) {
+  border-left-color: var(--gb-accent);
+}
+
+[data-space='guestbook']
+  .comments
+  .comment-replies
+  > .comment-entry:has(> .comment-meta .comment-author--administrator)::before {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--gb-accent);
+  content: '주인 답장';
+  font: 700 0.75rem/1.4 var(--gb-font);
+  letter-spacing: 0.08em;
+}
+
 [data-space='guestbook'] .comments button {
   border-radius: 999px;
-  color: var(--gb-ink-muted);
+  color: var(--gb-muted);
   font-family: var(--gb-font);
 }
 
 [data-space='guestbook'] .comments button:hover {
-  color: var(--gb-ink);
-  background: color-mix(in srgb, var(--gb-ink) 8%, transparent);
+  color: var(--gb-text);
+  background: var(--gb-frost-inset);
 }
 
 [data-space='guestbook'] .comments :is(input, textarea, button):focus-visible {
-  outline: 2px solid var(--gb-blue);
+  outline: 2px solid var(--gb-accent);
   outline-offset: 2px;
 }
 
 [data-space='guestbook'] .comments .comment-like,
 [data-space='guestbook'] .comment-actions button[aria-pressed='true'] {
-  color: var(--gb-red);
+  color: var(--gb-accent);
 }
 
 [data-space='guestbook'] .comments .comment-like {
-  border: 1px solid color-mix(in srgb, var(--gb-red) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gb-accent) 45%, transparent);
 }
 
 [data-space='guestbook'] .comments label {
-  color: var(--gb-ink-muted);
+  color: var(--gb-muted);
   font-size: 0.8125rem;
 }
 
 [data-space='guestbook'] .comments input:not([type='radio']),
 [data-space='guestbook'] .comments textarea {
-  border: 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--gb-ink) 45%, transparent);
-  border-radius: 0;
-  color: var(--gb-ink);
-  background: transparent;
-  padding: 0.375rem 0.125rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--gb-field-edge);
+  border-radius: 0.5rem;
+  color: var(--gb-text);
+  background: var(--gb-field);
   font: 0.9375rem/1.5 var(--gb-font);
 }
 
 [data-space='guestbook'] .comments input::placeholder,
 [data-space='guestbook'] .comments textarea::placeholder {
-  color: var(--gb-ink-muted);
-  opacity: 0.8;
+  color: var(--gb-muted);
+  opacity: 0.85;
 }
 
 [data-space='guestbook'] .comments :is(.comment-compose, .comment-entry) .comment-status {
-  color: var(--gb-ink-muted);
+  color: var(--gb-muted);
   font-size: 0.8125rem;
 }
 
@@ -479,23 +446,23 @@ html[data-space='guestbook'] .page-loader__rule {
 }
 
 [data-space='guestbook'] .comments .comment-admin-notice {
-  color: var(--gb-blue);
+  color: var(--gb-accent);
   font-size: 0.8125rem;
 }
 
 [data-space='guestbook'] .comments .comment-submit {
-  border: 1px solid var(--gb-ink);
   padding: 0.5rem 1rem;
-  color: var(--gb-ink);
+  border: 1px solid var(--gb-field-edge);
+  color: var(--gb-text);
   font-size: 0.875rem;
 }
 
-/* Inline editors open inside a card as a dashed note instead of the journal's textured shell. */
 [data-space='guestbook'] .comments .comment-editor {
+  margin-top: 0.5rem;
   padding: 0.75rem;
-  border: 1px dashed color-mix(in srgb, var(--gb-ink) 35%, transparent);
-  border-radius: 0.5rem;
-  background: rgb(255 255 255 / 35%);
+  border: 1px solid var(--gb-rule);
+  border-radius: 0.625rem;
+  background: var(--gb-frost-inset);
 }
 
 [data-space='guestbook'] .comments .comment-editor::before {
@@ -503,188 +470,78 @@ html[data-space='guestbook'] .page-loader__rule {
 }
 
 [data-space='guestbook'] .comments .comment-more {
-  margin: 0.25rem auto 0;
-  border: 1px dashed var(--gb-line);
+  margin: 1.25rem auto 0;
   padding: 0.5rem 1.25rem;
   color: var(--gb-text);
-  background: color-mix(in srgb, var(--gb-sea-bottom) 45%, transparent);
 }
 
 [data-space='guestbook'] .comments .comment-more:hover {
   color: var(--gb-text);
-  background: color-mix(in srgb, var(--gb-sea-bottom) 70%, transparent);
+  background: var(--gb-frost-edge);
 }
 
-/* The compose form is a postcard: message on the left, stamp, postmark and address lines on the right. */
+/* The compose form is one more frosted pane with its own heading. */
 [data-space='guestbook'] .comments .comment-compose {
-  display: grid;
-  grid-template:
-    'body stamp' 6.25rem
-    'body fields' auto
-    'body visibility' auto
-    'body notice' auto
-    'body footer' 1fr
-    'status status' auto
-    / minmax(0, 1fr) minmax(15rem, 19rem);
   max-width: 52rem;
-  margin: 3rem auto 0;
-  padding: 1.75rem 2rem 1.5rem;
+  margin: 2.5rem auto 0;
+  padding: 1.3rem 1.5rem 1.4rem;
   overflow: visible;
-  border: 0.5rem solid transparent;
-  border-radius: 0.375rem;
-  color: var(--gb-ink);
-  color-scheme: light;
-  background:
-    linear-gradient(var(--gb-paper), var(--gb-paper)) padding-box,
-    var(--gb-airmail) border-box;
-  box-shadow: var(--gb-shadow);
+  border-radius: 1rem;
+  color: var(--gb-text);
 }
 
-/* Postmark with cancellation waves, partly over the stamp. */
+/* Replaces the shared paper texture layer with the pane's title. */
 [data-space='guestbook'] .comments .comment-compose::before {
-  inset: 1.125rem 3.5rem auto auto;
-  z-index: 3;
-  width: 8.5rem;
-  height: 4.75rem;
+  position: static;
+  display: block;
+  margin: 0 0 0.9rem;
   opacity: 1;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 136 76'%3E%3Cg fill='none' stroke='%23173b3d' stroke-opacity='.5' stroke-width='1.6'%3E%3Ccircle cx='98' cy='38' r='30'/%3E%3Ccircle cx='98' cy='38' r='25'/%3E%3Cpath d='M0 22q8-6 16 0t16 0 16 0 16 0M0 32q8-6 16 0t16 0 16 0 16 0M0 42q8-6 16 0t16 0 16 0 16 0M0 52q8-6 16 0t16 0 16 0 16 0'/%3E%3C/g%3E%3Cg fill='%23173b3d' fill-opacity='.55' font-family='Helvetica,Arial,sans-serif' text-anchor='middle'%3E%3Ctext x='98' y='35' font-size='7.5' letter-spacing='1'%3EGUESTBOOK%3C/text%3E%3Ctext x='98' y='49' font-size='10'%3E05%3C/text%3E%3C/g%3E%3C/svg%3E")
-    center / contain no-repeat;
-  background-blend-mode: normal;
-  mix-blend-mode: multiply;
-  transform: rotate(-8deg);
-}
-
-/* Perforated stamp: a little teal sea with a paper plane. */
-[data-space='guestbook'] .comments .comment-compose::after {
-  position: absolute;
-  top: 1rem;
-  right: 1.25rem;
-  z-index: 2;
-  box-sizing: border-box;
-  width: 4.25rem;
-  height: 5.125rem;
-  padding: 0.3rem;
-  content: '';
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 72' preserveAspectRatio='none'%3E%3Crect width='60' height='72' fill='%231b4a4c'/%3E%3Crect y='46' width='60' height='26' fill='%230f3133'/%3E%3Cpath d='M0 48q7.5-4 15 0t15 0 15 0 15 0M0 57q7.5-4 15 0t15 0 15 0 15 0' fill='none' stroke='%23bff0f0' stroke-opacity='.45'/%3E%3Ccircle cx='46' cy='14' r='5' fill='%23ffe3a0' fill-opacity='.9'/%3E%3Cpath d='M8 31 50 19 22 34Z' fill='%23f4fbfa'/%3E%3Cpath d='M22 34 50 19 28 42Z' fill='%23bfdcda'/%3E%3C/svg%3E")
-      content-box no-repeat,
-    var(--gb-stamp-frame);
-  background-size:
-    100% 100%,
-    auto;
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    radial-gradient(circle, #0000 0.16rem, #000 0.17rem) -0.25rem -0.25rem / 0.5rem 0.5rem;
-  transform: rotate(3deg);
-}
-
-[data-space='guestbook'] .comments .comment-fields {
-  grid-area: fields;
-  grid-template-columns: 1fr;
-  gap: 0.875rem;
-}
-
-[data-space='guestbook'] .comments .comment-fields label {
-  grid-template-columns: 4.25rem minmax(0, 1fr);
-  align-items: end;
-  gap: 0.5rem;
-}
-
-[data-space='guestbook'] .comments .comment-fields input[name='nickname'] {
-  padding-bottom: 0.125rem;
-  font: 1.5rem/1.2 var(--gb-hand);
-}
-
-[data-space='guestbook'] .comments .comment-visibility {
-  grid-area: visibility;
-  display: grid;
-  gap: 0.5rem;
-  margin: 1.25rem 0 0;
+  color: var(--gb-text);
+  background: none;
+  content: '창에 한 줄 적기';
+  font: 600 1.125rem/1.4 var(--gb-serif);
 }
 
 [data-space='guestbook'] .comments .comment-visibility legend {
-  margin-bottom: 0.5rem;
-  color: var(--gb-ink-muted);
+  margin-bottom: 0.375rem;
+  color: var(--gb-muted);
   font-size: 0.8125rem;
 }
 
 [data-space='guestbook'] .comments .comment-visibility label {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  column-gap: 0.5rem;
-  color: var(--gb-ink);
+  gap: 0 0.375rem;
+  color: var(--gb-text);
   font-size: 0.875rem;
 }
 
 [data-space='guestbook'] .comments .comment-visibility input {
-  accent-color: var(--gb-ink);
+  accent-color: var(--gb-accent);
 }
 
 [data-space='guestbook'] .comments .comment-visibility span {
-  grid-column: 2;
-  color: var(--gb-ink-muted);
+  color: var(--gb-muted);
   font-size: 0.75rem;
 }
 
-[data-space='guestbook'] .comments .comment-compose > .comment-admin-notice {
-  grid-area: notice;
-  margin: 0;
-}
-
-/* The message side writes on ruled lines and is divided from the address side like a real postcard. */
-[data-space='guestbook'] .comments .comment-body-label {
-  grid-area: body;
-  align-content: start;
-  margin: 0 2rem 0 0;
-  padding-right: 2rem;
-  border-right: 1px solid var(--gb-rule);
-}
-
 [data-space='guestbook'] .comments .comment-body-label textarea {
-  min-height: 14rem;
-  padding: 0 0.25rem;
-  border: 0;
-  background: linear-gradient(transparent calc(2rem - 1px), var(--gb-rule) 0) 0 0 / 100% 2rem local;
-  font-size: 1rem;
-  line-height: 2rem;
+  min-height: 8rem;
   resize: vertical;
 }
 
-[data-space='guestbook'] .comments .comment-compose-footer {
-  grid-area: footer;
-  align-self: end;
-  margin-top: 1.5rem;
-}
-
 [data-space='guestbook'] .comments .comment-compose .comment-submit {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.625rem 1.375rem;
+  padding: 0.625rem 1.5rem;
   border: 0;
-  color: var(--gb-paper);
-  background: var(--gb-ink);
-}
-
-[data-space='guestbook'] .comments .comment-compose .comment-submit::after {
-  width: 1.125rem;
-  height: 0.75rem;
-  content: '';
-  background: currentcolor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40'%3E%3Cpath d='M2 20 62 2 26 24ZM26 24 62 2 34 38Z'/%3E%3C/svg%3E")
-    center / contain no-repeat;
+  color: var(--gb-submit-ink);
+  background: var(--gb-submit);
+  font-weight: 600;
 }
 
 [data-space='guestbook'] .comments .comment-compose .comment-submit:hover {
-  color: var(--gb-paper);
-  background: var(--gb-blue);
-}
-
-[data-space='guestbook'] .comments .comment-compose > [data-compose-status] {
-  grid-area: status;
-  margin-top: 0.875rem;
+  color: var(--gb-submit-ink);
+  background: color-mix(in srgb, var(--gb-submit) 85%, var(--gb-text));
 }
 
 @media (max-width: 720px) {
@@ -692,121 +549,81 @@ html[data-space='guestbook'] .page-loader__rule {
     padding: 7.5rem 1rem 3rem;
   }
 
+  .guestbook-window__frame {
+    border-width: 0.5rem;
+  }
+
+  [data-space='guestbook'] .comments .comment-fields {
+    grid-template-columns: 1fr;
+  }
+
   [data-space='guestbook'] .comments .comment-compose {
-    grid-template:
-      'stamp' 5.5rem
-      'fields' auto
-      'visibility' auto
-      'notice' auto
-      'body' auto
-      'footer' auto
-      'status' auto
-      / minmax(0, 1fr);
-    padding: 1.25rem 1.125rem;
-  }
-
-  [data-space='guestbook'] .comments .comment-compose::before {
-    top: 0.75rem;
-    right: 3rem;
-    width: 7.5rem;
-  }
-
-  [data-space='guestbook'] .comments .comment-compose::after {
-    top: 0.75rem;
-    right: 0.875rem;
-    width: 3.75rem;
-    height: 4.5rem;
-  }
-
-  [data-space='guestbook'] .comments .comment-body-label {
-    margin: 1.5rem 0 0;
-    padding: 1.25rem 0 0;
-    border-top: 1px solid var(--gb-rule);
-    border-right: 0;
-  }
-
-  [data-space='guestbook'] .comments .comment-body-label textarea {
-    min-height: 10rem;
-  }
-
-  [data-space='guestbook'] .comments [data-list] > .comment-entry {
-    margin-bottom: 1.25rem;
+    padding: 1.125rem;
   }
 }
 
-/* --- Chapter island: a teal pill ringed with an airmail stripe. --- */
+/* --- Chapter island: a frosted pill lit by the lamp. --- */
 [data-space='guestbook'] .chapter-island {
-  --island-gold: #9fe3e0;
-  --island-gold-bright: #dffbf8;
-  --island-ink: #d7ecea;
-  --island-muted: #85aeab;
+  --island-gold: #ffc27a;
+  --island-gold-bright: #ffd8a6;
+  --island-ink: #eef3f8;
+  --island-muted: #a3b3c4;
 
-  border-color: rgb(191 240 240 / 22%);
-  background: #0c2b2d;
+  border-color: rgb(230 240 250 / 30%);
+  background: rgb(14 22 33 / 60%);
+  backdrop-filter: blur(12px);
 }
 
+/* Frosted glass, not the shared leather. */
 [data-space='guestbook'] .chapter-island::before {
-  padding: 3px;
-  border-radius: inherit;
-  opacity: 0.85;
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--gb-red) 0 0.625rem,
-    transparent 0.625rem 0.9375rem,
-    var(--gb-blue) 0.9375rem 1.5625rem,
-    transparent 1.5625rem 1.875rem
-  );
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
+  content: none;
+  background: none;
 }
 
 [data-space='guestbook'] .chapter-island__toggle,
 [data-space='guestbook'] .chapter-island__name {
   font-family: var(--gb-font);
-  font-size: 1.0625rem;
-  font-weight: 400;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 [data-space='guestbook']
   .chapter-island
   :is(.chapter-island__entrance, .chapter-island__theme, .chapter-island__toggle):hover,
 [data-space='guestbook'] .chapter-island__chapter:hover {
-  background: rgb(191 240 240 / 10%);
+  background: rgb(230 240 250 / 10%);
 }
 
 [data-space='guestbook'] .chapter-island__chapter[aria-current='page'] {
-  background: rgb(191 240 240 / 14%);
+  background: rgb(255 194 122 / 14%);
 }
 
 [data-space='guestbook'] .chapter-island__chapters {
-  border-top-color: rgb(191 240 240 / 18%);
+  border-top-color: rgb(230 240 250 / 18%);
 }
 
 [data-space='guestbook'][data-theme='light'] .chapter-island {
-  --island-gold: #1e6a6a;
-  --island-gold-bright: #0f4c4d;
-  --island-ink: #173b3d;
-  --island-muted: #5a7573;
+  --island-gold: #8f4a0e;
+  --island-gold-bright: #6f3806;
+  --island-ink: #132030;
+  --island-muted: #54657a;
 
-  border-color: rgb(23 59 61 / 18%);
-  background: #fffcf3;
-  box-shadow:
-    0 0.75rem 1.75rem rgb(18 60 62 / 16%),
-    inset 0 1px 0 rgb(255 255 255 / 60%);
+  border-color: rgb(19 32 48 / 15%);
+  background: rgb(255 255 255 / 72%);
+  box-shadow: 0 0.75rem 1.75rem rgb(30 45 60 / 16%);
 }
 
 [data-space='guestbook'][data-theme='light']
   .chapter-island
   :is(.chapter-island__entrance, .chapter-island__theme, .chapter-island__toggle):hover,
 [data-space='guestbook'][data-theme='light'] .chapter-island__chapter:hover {
-  background: rgb(23 59 61 / 7%);
+  background: rgb(19 32 48 / 7%);
 }
 
 [data-space='guestbook'][data-theme='light'] .chapter-island__chapter[aria-current='page'] {
-  background: rgb(23 59 61 / 9%);
+  background: rgb(143 74 14 / 10%);
 }
 
 [data-space='guestbook'][data-theme='light'] .chapter-island__chapters {
-  border-top-color: rgb(23 59 61 / 14%);
+  border-top-color: rgb(19 32 48 / 14%);
 }

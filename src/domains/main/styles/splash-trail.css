@@ -138,7 +138,7 @@
   overflow: visible;
 }
 
-.splash-stop :is(.art-drifter, .art-ribbon, .art-orbit, .art-letter, .art-stars) {
+.splash-stop :is(.art-drifter, .art-ribbon, .art-orbit, .art-flakes, .art-stars) {
   transform-box: fill-box;
   transform-origin: center;
   transition: transform var(--trail-open) var(--trail-ease);
@@ -225,8 +225,8 @@
   transform: rotate(-3deg) scale(1.04);
 }
 
-.splash-stop:is(:hover, :focus-visible) .art-letter {
-  transform: translateY(-38px) rotate(-3deg);
+.splash-stop:is(:hover, :focus-visible) .art-flakes {
+  transform: translateY(18px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -264,9 +264,9 @@
     animation: splash-detail-drift 4s ease-in-out infinite;
   }
 
-  .splash-stop:is(:hover, :focus-visible) .art-letter {
-    --detail-x: 0px;
-    --detail-y: -7px;
+  .splash-stop:is(:hover, :focus-visible) .art-flakes {
+    --detail-x: 6px;
+    --detail-y: 8px;
 
     animation: splash-detail-drift 3.6s ease-in-out infinite;
   }

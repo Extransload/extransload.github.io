@@ -125,23 +125,39 @@ const toneId = `paper-tone-${chapter}`;
   </>}
 
   {chapter === 'guestbook' && <>
-    <g class="art-object art-letter">
-      <path d="M139 157L470 122L493 351L161 386Z" fill={`url(#${paperId})`} stroke="#a3916a" stroke-width=".7" />
-      <g stroke="#887655" stroke-opacity=".55" stroke-linecap="round">
-        <path d="m186 205 225-24m-221 44 188-20m-184 42 212-22m-207 44 171-18" />
-        <path d="M351 290q10-17 17-3t12-5q10 6 23-5" />
-      </g>
-      <text x="181" y="188" fill="#897247" font-family="Georgia, serif" font-size="23" font-style="italic">Dear visitor,</text>
+    <defs>
+      <radialGradient id={`room-${chapter}`} cx="320" cy="300" r="190" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#f3d39a" /><stop offset=".45" stop-color="#d49a58" /><stop offset="1" stop-color="#7a4a2a" />
+      </radialGradient>
+      <radialGradient id={`frost-${chapter}`} r=".72">
+        <stop stop-color="#eef3f6" stop-opacity=".04" /><stop offset=".55" stop-color="#eef3f6" stop-opacity=".14" />
+        <stop offset=".85" stop-color="#eef3f6" stop-opacity=".6" /><stop offset="1" stop-color="#eef3f6" stop-opacity=".9" />
+      </radialGradient>
+      <radialGradient id={`halo-${chapter}`}>
+        <stop stop-color="#e6b06a" stop-opacity=".4" /><stop offset="1" stop-color="#e6b06a" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <path class="art-lines" d="M80 470q120-26 240-8t240-10" stroke={`url(#${foilId})`} stroke-dasharray="2 6" opacity=".5" />
+    <g class="art-object art-window">
+      <ellipse cx="320" cy="250" rx="240" ry="220" fill={`url(#halo-${chapter})`} />
+      <rect x="196" y="96" width="248" height="300" rx="5" fill="#1b2530" stroke={`url(#${foilId})`} stroke-width="3" />
+      {[[212, 112], [324, 112], [212, 250], [324, 250]].map(([x, y]) => <>
+        <rect x={x} y={y} width="104" height="130" fill={`url(#room-${chapter})`} />
+        <rect x={x} y={y} width="104" height="130" fill={`url(#frost-${chapter})`} />
+      </>)}
+      <path d="M212 112q30 120 4 268h-4ZM428 112q-30 120-4 268h4Z" fill="#5c3220" opacity=".55" />
+      <path d="M376 160q-12-14-24-2t24 30q36-20 24-30t-24 2" stroke="#fff3d8" stroke-opacity=".75" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M196 101q36-15 76-8t74-4 64 3 34 9" stroke="#e9edef" stroke-width="7" stroke-linecap="round" />
+      <rect x="176" y="392" width="288" height="16" rx="3" fill="#2a3644" stroke={`url(#${foilId})`} stroke-width="1.5" />
+      <path d="M180 395q8-22 44-16t58-6 72 4 58-6 44 10 4 14Z" fill={`url(#${paperId})`} />
+      <path d="M222 408l4 18 4-18m42 0 3 12 3-12m70 0 4 20 4-20m54 0 3 11 3-11" fill="#c9d6df" stroke="#c9d6df" stroke-linejoin="round" />
     </g>
-    <g class="art-envelope">
-      <path d="M101 260L538 260L528 451L115 451Z" fill="#b7a37d" />
-      <path d="M101 260L317 390L538 260L528 451L115 451Z" fill={`url(#${paperId})`} stroke="#a08c64" />
-      <path d="M115 451L271 346m257 105L366 345" stroke="#ad9973" stroke-width="1" />
-      <path d="M113 277L317 407L524 277" stroke="#ac9470" stroke-opacity=".35" />
-      <circle cx="318" cy="393" r="26" fill="#76613a" />
-      <circle cx="318" cy="393" r="22" stroke="#cdb77c" stroke-width="1" />
-      <image href="/images/heart-embroidered-filled.webp" x="302" y="378" width="32" height="30" />
+    <g class="art-flakes" fill="#e7ecef">
+      <circle cx="128" cy="140" r="4" /><circle cx="168" cy="226" r="2.5" /><circle cx="104" cy="318" r="3.5" />
+      <circle cx="150" cy="404" r="2" /><circle cx="500" cy="118" r="3" /><circle cx="536" cy="214" r="4.5" />
+      <circle cx="476" cy="300" r="2.5" /><circle cx="522" cy="392" r="3.5" /><circle cx="262" cy="62" r="2.5" />
+      <circle cx="404" cy="48" r="3.5" /><circle cx="88" cy="214" r="2" /><circle cx="560" cy="300" r="2" />
+      <path d="M140 270v20m-10-10h20m-17-7 14 14m0-14-14 14M492 236v20m-10-10h20m-17-7 14 14m0-14-14 14" stroke="#e7ecef" stroke-width="1.5" stroke-linecap="round" />
     </g>
-    <path class="art-lines" d="M88 153q-19-36 16-54t47 26q16 25-22 54M533 144q53 8 32 60" stroke={`url(#${foilId})`} stroke-dasharray="2 6" opacity=".6" />
   </>}
 </svg>
