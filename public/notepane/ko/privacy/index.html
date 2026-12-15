@@ -37,7 +37,7 @@
   <p class="eyebrow">개인정보처리방침</p>
   <h1>내 노트는 나만의 것.</h1>
   <p class="lede">노트는 내 기기에만 있습니다. 동기화를 켜면 내 기기에서 먼저 암호화한 뒤 <strong>내 Google Drive</strong>로 보냅니다. 저희는 서버를 운영하지 않으며, 여러분의 노트나 Google 데이터를 받지 않습니다.</p>
-  <p class="date">시행일 2026년 12월 14일</p>
+  <p class="date">시행일 2026년 12월 15일</p>
 </section>
 
 <section class="wrap grid-3 promise" aria-label="요약">
@@ -54,7 +54,7 @@
   <div class="card">
     <svg class="icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M10 26h17a6 6 0 0 0 0-12 8 8 0 0 0-15.4-1.8A6.5 6.5 0 0 0 10 26z" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linejoin="round"/><path d="M6 6l24 24" stroke="var(--brand)" stroke-width="2" stroke-linecap="round"/></svg>
     <h3>NotePane 서버 없음</h3>
-    <p>동기화는 내 기기와 내 Google Drive 사이에서만 오갑니다. 저희를 거치지 않습니다.</p>
+    <p>동기화와 AI는 내 컴퓨터에서 내가 고른 서비스로 바로 갑니다. 저희를 거치지 않습니다.</p>
   </div>
 </section>
 
@@ -95,6 +95,7 @@
     <a href="#device">내 기기에 저장되는 것</a>
     <a href="#sync">Google Drive 동기화</a>
     <a href="#google-policy">Google API 정책</a>
+    <a href="#ai">내 AI 연결</a>
     <a href="#connections">그 밖의 연결</a>
     <a href="#choices">선택과 삭제</a>
     <a href="#children">아동</a>
@@ -123,8 +124,18 @@
 
     <h3 id="google-policy">Google API 서비스 사용자 데이터 정책</h3>
     <div class="note">
-      <p>NotePane이 Google API로 받은 정보를 쓰고 옮기는 방식은 제한된 사용(Limited Use) 요건을 포함한 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 서비스 사용자 데이터 정책</a>을 따릅니다. NotePane은 Google 사용자 데이터를 앱 안에서 동기화를 제공하는 데에만 쓰고, 다른 용도로는 쓰지 않습니다. Extransload의 누구도 그 데이터를 읽지 않습니다.</p>
+      <p>NotePane이 Google API로 받은 정보를 쓰고 옮기는 방식은 제한된 사용(Limited Use) 요건을 포함한 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 서비스 사용자 데이터 정책</a>을 따릅니다. NotePane은 Google 사용자 데이터를 앱 안에서 내가 쓰는 기능에만 씁니다. 동기화, 그리고 내가 직접 노트에 AI 명령을 실행했을 때 고른 글을 내가 연결한 AI 제공자에게 보내는 것입니다(아래 참고). 저희는 Google 사용자 데이터를 AI나 머신러닝 모델을 만들거나 개선하거나 학습시키는 데 쓰지 않으며, Extransload의 누구도 그 데이터를 읽지 않습니다.</p>
     </div>
+
+    <h2 id="ai">내 AI 연결 (선택)</h2>
+    <p>AI는 <span class="path">Settings › AI › Use AI</span>를 켜고 내 모델을 연결하기 전까지 꺼져 있습니다. 꺼져 있는 동안에는 아무것도 보내지 않습니다. NotePane에는 자체 AI 서비스나 계정이 없습니다.</p>
+    <ul>
+      <li><strong>글을 받는 곳.</strong> 내가 연결한 제공자뿐입니다. OpenAI(ChatGPT 로그인, 또는 내 컴퓨터에 설치한 Codex CLI), Anthropic(내 Claude API 키), Google(내 Gemini API 키) 중 하나입니다. Ollama나 LM Studio는 모델이 내 컴퓨터에서 돌아서 밖으로 나가는 것이 없습니다. 요청은 내 컴퓨터에서 그 제공자에게 바로 가고, 저희를 거치지 않습니다.</li>
+      <li><strong>보내는 것과 보내는 때.</strong> AI 명령을 실행할 때만, 그 명령이 다루는 글만 보냅니다. 선택한 글, 커서가 있는 줄, 노트 처음부터 커서까지, 또는 노트 전체입니다(요약, 다듬기, 이어 쓰기, 할 일 뽑기). <span class="path">AI: Organize notes</span>는 무엇을 보낼지 먼저 보여 줍니다. 각 노트의 제목, 폴더, 태그, 마지막 수정일, 길이, 앞 280자이고, 그다음 합치자고 제안한 노트의 전체 내용입니다.</li>
+      <li><strong>노트는 내가 고를 때만 바뀝니다.</strong> 답은 Insert나 Replace를 눌러야 노트에 들어가고, 노트 정리는 Apply를 눌러야 노트를 바꿉니다. 되돌리기로 원래대로 돌릴 수 있습니다.</li>
+      <li><strong>제공자의 약관.</strong> 제공자가 요청을 어떻게 다루는지는 그 제공자와 맺은 내 계정 조건을 따릅니다. <a href="https://openai.com/policies/privacy-policy">OpenAI</a>, <a href="https://www.anthropic.com/legal/privacy">Anthropic</a>, <a href="https://ai.google.dev/gemini-api/terms">Google Gemini API</a>. 요청은 내 요금제 사용량에 들어가거나 내 계정에 청구됩니다. Gemini API 무료 등급으로 보낸 요청은 Google이 자사 제품 개선에 쓸 수 있습니다.</li>
+      <li><strong>키와 로그인 정보가 있는 곳.</strong> API 키와 ChatGPT 로그인 정보는 내 기기에만, 내 사용자 계정만 읽을 수 있는 파일에 저장됩니다(Windows에서는 운영체제가 암호화합니다). 동기화하지 않고, 저희에게 보내지 않습니다. Codex CLI는 자체 로그인 정보를 쓰며, NotePane은 그것을 읽거나 저장하지 않습니다.</li>
+    </ul>
 
     <h2 id="connections">NotePane이 하는 그 밖의 연결</h2>
     <ul>
@@ -137,6 +148,7 @@
       <li><strong>한 기기에서 동기화 멈추기:</strong> <span class="path">Settings › Sync › Turn off sync › Disconnect</span>. 노트는 그 기기와 Drive에 그대로 남습니다.</li>
       <li><strong>동기화 데이터 지우기:</strong> <span class="path">Settings › Sync › Turn off sync › Delete synced data</span>를 누르면 내 Google Drive에서 NotePane 숨김 폴더를 지우고, 모든 기기에서 동기화를 끕니다. 각 기기의 노트는 남습니다.</li>
       <li><strong>Google 권한 해제:</strong> 언제든 <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>에서 NotePane의 접근 권한을 없앨 수 있습니다.</li>
+      <li><strong>AI 끄기와 모델 연결 해제:</strong> <span class="path">Settings › AI</span>에서 Use AI를 끄거나, API 키를 지우거나, ChatGPT에서 로그아웃합니다. ChatGPT 설정에서도 NotePane 연결을 끊을 수 있습니다.</li>
       <li><strong>기기에서 모두 지우기:</strong> 앱에서 노트를 지우거나, NotePane을 삭제하고 앱 데이터 폴더를 지웁니다.</li>
     </ul>
     <p>저희는 여러분의 데이터를 받지 않으므로, 대신 보거나 내보내거나 지워 드릴 수 없습니다. 위의 모든 것은 여러분이 직접 정할 수 있습니다.</p>

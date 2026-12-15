@@ -37,7 +37,7 @@
   <p class="eyebrow">Privacy Policy</p>
   <h1>Your notes are yours.</h1>
   <p class="lede">Your notes stay on your devices. If you turn on sync, they are encrypted on your device before they reach <strong>your own Google Drive</strong>. We do not run a server, and we never receive your notes or your Google data.</p>
-  <p class="date">Effective December 14, 2026</p>
+  <p class="date">Effective December 15, 2026</p>
 </section>
 
 <section class="wrap grid-3 promise" aria-label="The short version">
@@ -54,7 +54,7 @@
   <div class="card">
     <svg class="icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M10 26h17a6 6 0 0 0 0-12 8 8 0 0 0-15.4-1.8A6.5 6.5 0 0 0 10 26z" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linejoin="round"/><path d="M6 6l24 24" stroke="var(--brand)" stroke-width="2" stroke-linecap="round"/></svg>
     <h3>No NotePane server</h3>
-    <p>Sync goes straight between your devices and your Google Drive. Nothing passes through us.</p>
+    <p>Sync and AI go straight from your computer to the services you choose. Nothing passes through us.</p>
   </div>
 </section>
 
@@ -99,6 +99,7 @@
     <a href="#device">On your device</a>
     <a href="#sync">Google Drive sync</a>
     <a href="#google-policy">Google API policy</a>
+    <a href="#ai">AI with your own model</a>
     <a href="#connections">Other connections</a>
     <a href="#choices">Your choices</a>
     <a href="#children">Children</a>
@@ -127,8 +128,18 @@
 
     <h3 id="google-policy">Google API Services User Data Policy</h3>
     <div class="note">
-      <p>NotePane's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. NotePane uses Google user data only to provide sync to you, inside the app, and for nothing else. No person at Extransload reads it.</p>
+      <p>NotePane's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. NotePane uses Google user data only to provide features you use in the app: sync, and, when you run an AI command on a note yourself, sending the text you chose to the AI provider you connected (see below). We do not use Google user data to develop, improve, or train AI or machine learning models, and no person at Extransload reads it.</p>
     </div>
+
+    <h2 id="ai">AI with your own model (optional)</h2>
+    <p>AI is off until you turn on <span class="path">Settings › AI › Use AI</span> and connect a model of your own. While it is off, nothing is sent anywhere. NotePane has no AI service or account of its own.</p>
+    <ul>
+      <li><strong>Who receives the text.</strong> Only the provider you connect: OpenAI (through your ChatGPT sign-in or the Codex CLI installed on your computer), Anthropic (your Claude API key), or Google (your Gemini API key). With Ollama or LM Studio the model runs on your computer and nothing leaves it. The request goes straight from your computer to that provider. It does not pass through us.</li>
+      <li><strong>What is sent, and when.</strong> Only when you run an AI command, and only what that command works on: the text you selected, the line you are on, the note up to the cursor, or the whole note (Summarize, Polish, Continue writing, Pull out to-dos). <span class="path">AI: Organize notes</span> first shows what it will send: each note's title, folder, tags, last edit date, length, and first 280 characters, and then the full text of notes it proposes to combine.</li>
+      <li><strong>Your notes change only when you say so.</strong> An answer goes into a note only when you choose Insert or Replace, and Organize notes changes notes only when you choose Apply. Undo puts them back.</li>
+      <li><strong>The provider's terms.</strong> What the provider does with a request is set by your account with it: <a href="https://openai.com/policies/privacy-policy">OpenAI</a>, <a href="https://www.anthropic.com/legal/privacy">Anthropic</a>, <a href="https://ai.google.dev/gemini-api/terms">Google Gemini API</a>. Requests count toward your plan or are billed to your account. Google may use requests made on the Gemini API's free tier to improve its products.</li>
+      <li><strong>Where keys and sign-ins are kept.</strong> API keys and your ChatGPT sign-in are stored on your device only, in a file only your user account can read (on Windows, encrypted by the operating system). They are not synced and never sent to us. The Codex CLI keeps its own sign-in; NotePane does not read or store it.</li>
+    </ul>
 
     <h2 id="connections">Other connections NotePane makes</h2>
     <ul>
@@ -141,6 +152,7 @@
       <li><strong>Stop syncing on one device:</strong> <span class="path">Settings › Sync › Turn off sync › Disconnect</span>. Your notes stay on that device and in Drive.</li>
       <li><strong>Delete the synced data:</strong> <span class="path">Settings › Sync › Turn off sync › Delete synced data</span> removes NotePane's hidden folder from your Google Drive and turns sync off on every device. Your notes remain on each device.</li>
       <li><strong>Revoke Google access:</strong> you can remove NotePane's access at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+      <li><strong>Turn AI off or disconnect a model:</strong> <span class="path">Settings › AI</span>. Turn off Use AI, delete an API key, or sign out of ChatGPT; you can also disconnect NotePane in ChatGPT's settings.</li>
       <li><strong>Delete everything on a device:</strong> delete notes in the app, or uninstall NotePane and delete its app data folder.</li>
     </ul>
     <p>Because we never receive your data, we cannot view, export, or delete it for you; everything above is in your control.</p>
