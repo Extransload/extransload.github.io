@@ -36,7 +36,12 @@ test('splash shows the whole book on one screen over its 3D worlds', async ({ pa
   await expect(page.locator('.splash-stop__art svg.chapter-art').first()).toHaveCSS('visibility', 'hidden');
 });
 
+// Each splash load draws the 3D worlds; on the CI runner's CPU WebGL one load takes ~5s,
+// so tests that reload the splash at several viewports need more than the default 30s.
+const SPLASH_RELOADS_TIMEOUT = 90_000;
+
 test('splash shows only the crest above the contents and keeps the name as a hidden heading', async ({ page }) => {
+  test.setTimeout(SPLASH_RELOADS_TIMEOUT);
   for (const [width, height] of [
     [1512, 830],
     [1440, 900],
@@ -79,6 +84,7 @@ test('splash gives the enlarged contents the space saved by the compact header',
 });
 
 test('splash trays and chapter targets fit the canvas without overlapping', async ({ page }) => {
+  test.setTimeout(SPLASH_RELOADS_TIMEOUT);
   for (const [width, height] of [
     [1440, 900],
     [1512, 830],
@@ -129,6 +135,7 @@ test('splash sets each illustration on a leather-blue tray without a resting gol
 });
 
 test('splash preserves actual embroidery with matched capital height and pewter-to-gold layers', async ({ page }) => {
+  test.setTimeout(SPLASH_RELOADS_TIMEOUT);
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
@@ -267,6 +274,7 @@ test('splash keyboard focus follows editorial order and draws the same contour',
 });
 
 test('splash uses the same links as a readable illustrated list on narrow screens', async ({ page }) => {
+  test.setTimeout(SPLASH_RELOADS_TIMEOUT);
   for (const width of [320, 390, 760, 860]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/');

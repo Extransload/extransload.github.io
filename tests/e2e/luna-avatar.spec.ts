@@ -25,7 +25,8 @@ test('Luna persists from the wardrobe into actual solo win and loss animations',
   await expect(page.getByText('기본 보기', { exact: true })).toHaveCount(0);
   await page.goto('/playroom/omokmaru/solo/');
   await page.locator('#side-white').click();
-  await expect(page.locator('#canvas')).toHaveAttribute('data-avatar-black', 'luna');
+  // The AI seat always wears the robot; the wardrobe look goes to the player's seat.
+  await expect(page.locator('#canvas')).toHaveAttribute('data-avatar-black', 'robot');
   await expect(page.locator('#canvas')).toHaveAttribute('data-avatar-white', 'luna');
   await expect(page.locator('#canvas')).toHaveAttribute('data-luna-white', 'ready', { timeout: 30_000 });
   await page.locator('#start').click();
