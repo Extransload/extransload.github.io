@@ -49,7 +49,7 @@
   <div class="card">
     <svg class="icon" viewBox="0 0 36 36" aria-hidden="true"><rect x="8" y="16" width="20" height="15" rx="3" fill="none" stroke="var(--brand)" stroke-width="2"/><path d="M12.5 16v-4a5.5 5.5 0 0 1 11 0v4" fill="none" stroke="var(--brand)" stroke-width="2"/><circle cx="18" cy="23.5" r="2" fill="var(--brand)"/></svg>
     <h3>Encrypted before it leaves</h3>
-    <p>With sync on, everything is locked with AES-256-GCM on your device. Only your devices can open it; not Google, not us.</p>
+    <p>With sync on, everything is locked with AES-256-GCM on your device before it goes to your Drive. Turn on Extra protection and only your devices can open it; not Google, not us.</p>
   </div>
   <div class="card">
     <svg class="icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M10 26h17a6 6 0 0 0 0-12 8 8 0 0 0-15.4-1.8A6.5 6.5 0 0 0 10 26z" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linejoin="round"/><path d="M6 6l24 24" stroke="var(--brand)" stroke-width="2" stroke-linecap="round"/></svg>
@@ -119,8 +119,8 @@
     <ul>
       <li><strong>What NotePane asks Google for.</strong> Only the permission <code>https://www.googleapis.com/auth/drive.appdata</code>. It lets NotePane create, read, update, and delete files in a hidden folder of your Google Drive that belongs to NotePane alone. NotePane <strong>cannot see, open, or change any other file in your Drive</strong>. Through this permission NotePane also reads your Google account's email address and internal account ID, to show which account is connected and to make sure your devices use the same account, and your Drive storage usage, to show how much space is used.</li>
       <li><strong>What is uploaded.</strong> Your notes, folders, attachments, and small records NotePane needs to keep your devices in step (for example, the names of your connected devices and which notes were deleted).</li>
-      <li><strong>Encryption.</strong> Everything is encrypted on your device with AES-256-GCM before it is uploaded. The key is protected by a recovery code that is shown only to you. Neither Google nor we can read the content of what is stored in Drive. Google can see the number and size of the files and when they change.</li>
-      <li><strong>Where your Google sign-in is kept.</strong> The sign-in token from Google, the encryption key, and the recovery code are stored on your device only (on Windows, encrypted by the operating system). They are never sent to us.</li>
+      <li><strong>Encryption.</strong> Everything is encrypted on your device with AES-256-GCM before it is uploaded. By default the key is kept in the same hidden Drive folder, so signing in with Google is all a new device needs; this also means Google, or anyone who gets into your Google account, could read the content. If you turn on <span class="path">Settings › Sync › Extra protection</span>, the key is locked with a recovery code shown only to you, and neither Google nor we can read the content. We never receive the key either way. Google can see the number and size of the files and when they change.</li>
+      <li><strong>Where your Google sign-in is kept.</strong> The sign-in token from Google, the encryption key and, with Extra protection, the recovery code are stored on your device (on Windows, encrypted by the operating system) and never sent to us. Without Extra protection the key is also kept in your Drive folder, as above.</li>
       <li><strong>Who receives the data.</strong> Your encrypted data travels only between your devices and Google's servers. We do not receive it, sell it, share it, or use it for advertising, and we do not use it to train AI models.</li>
       <li><strong>Your Google storage.</strong> The files count toward your Google account's storage.</li>
     </ul>
