@@ -467,14 +467,19 @@ html:not(.js) .trail__motto,
   height: 100%;
 }
 
-.trail.is-3d .trail-hint,
+.js .trail:not(.is-fallback) .trail-hint,
 .trail.is-3d .now-labels {
   display: block;
 }
 
 .trail.is-3d .trail-top,
-.trail.is-3d .trail-dock {
+.js .trail:not(.is-fallback) .trail-dock {
   display: flex;
+}
+
+/* The rail paints before the 3D loads; it starts answering clicks once the trail is up. */
+.js .trail:not(.is-3d, .is-fallback) .trail-dock {
+  pointer-events: none;
 }
 
 .trail.is-3d .trail-sheet {

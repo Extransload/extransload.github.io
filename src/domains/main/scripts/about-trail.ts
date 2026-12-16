@@ -1575,33 +1575,14 @@ export async function startAboutTrail(stage: HTMLElement) {
     const bumps = new Float32Array(signs.length);
 
     // The rail: every stop of the path at once; clicking one walks there and opens its full text right away.
-    const railItems = steps.map((step, i) => {
-      const label = need(step, '.trail-list__when').textContent!.trim();
-      const title = need(step, '.trail-list__where').textContent!.trim();
-      const line = need(step, '.trail-list__story p').textContent!.trim();
-      const item = document.createElement('li');
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'rail-item';
-      button.title = `${label} · ${title}`;
-      for (const [cls, text] of [
-        ['rail-item__label', step.dataset.tag ? `${step.dataset.tag} · ${label}` : label],
-        ['rail-item__title', title],
-        ['rail-item__line', line],
-      ]) {
-        const span = document.createElement('span');
-        span.className = cls;
-        span.textContent = text;
-        button.append(span);
-      }
+    // The page renders the rail so it shows before the 3D; here it only gets wired up.
+    const railItems = [...rail.querySelectorAll<HTMLButtonElement>('.rail-item')];
+    railItems.forEach((button, i) => {
       button.addEventListener('click', () => go(i));
       button.addEventListener('focus', () => (focusStop = i));
       button.addEventListener('blur', () => (focusStop = null));
       button.addEventListener('pointerenter', () => (focusStop = i));
       button.addEventListener('pointerleave', () => (focusStop = document.activeElement === button ? i : null));
-      item.append(button);
-      rail.append(item);
-      return button;
     });
 
     // Labels floating over the clearing's objects; clicking one highlights its card.

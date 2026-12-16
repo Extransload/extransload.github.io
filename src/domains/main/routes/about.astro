@@ -165,9 +165,34 @@ const { tools, way, tent, contact } = nowItems;
 
       <nav class="trail-dock" aria-label="걸어온 길의 모든 지점">
         <button class="trail-step" type="button" data-prev aria-label="이전 지점으로">‹</button>
-        <ol class="trail-rail"></ol>
+        <ol class="trail-rail">
+          {
+            trailStops.map((stop) => (
+              <li>
+                <button class="rail-item" type="button" title={`${stop.when} · ${stop.title}`}>
+                  <span class="rail-item__label">{stop.tag ? `${stop.tag} · ${stop.when}` : stop.when}</span>
+                  <span class="rail-item__title">{stop.title}</span>
+                  <span class="rail-item__line">{stop.story[0].replace(/<[^>]+>/g, '')}</span>
+                </button>
+              </li>
+            ))
+          }
+        </ol>
         <button class="trail-step" type="button" data-next-stop aria-label="다음 지점으로">›</button>
       </nav>
+      <script is:inline>
+        // Before the 3D loads: show the first-visit hint and seat it just above the rail, as the 3D view will.
+        (() => {
+          const stage = document.currentScript.closest('.trail');
+          const dock = stage.querySelector('.trail-dock');
+          stage.style.setProperty('--dock', `${stage.clientHeight - dock.offsetTop}px`);
+          try {
+            if (localStorage.getItem('trail-hint-seen') !== '1' && location.hash !== '#now') {
+              stage.querySelector('.trail-hint').dataset.show = 'true';
+            }
+          } catch {}
+        })();
+      </script>
     </section>
   </main>
 </MainSpaceLayout>
@@ -175,11 +200,16 @@ const { tools, way, tent, contact } = nowItems;
 <script>
   const stage = document.querySelector<HTMLElement>('.trail');
   if (stage) {
-    import('../scripts/about-trail')
-      .then(({ startAboutTrail }) => startAboutTrail(stage))
-      .catch((error: unknown) => {
-        stage.classList.add('is-fallback');
-        console.error(error);
-      });
+    // The rail and text paint first; the 3D (three.js) loads once the browser is idle after that first paint.
+    const start = () =>
+      import('../scripts/about-trail')
+        .then(({ startAboutTrail }) => startAboutTrail(stage))
+        .catch((error: unknown) => {
+          stage.classList.add('is-fallback');
+          console.error(error);
+        });
+    requestAnimationFrame(() =>
+      'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1000 }) : setTimeout(start, 200),
+    );
   }
 </script>

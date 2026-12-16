@@ -434,7 +434,7 @@ export const works: WorkProject[] = [
   },
   {
     slug: 'notepane',
-    logo: { src: '/images/works/logo-notepane.png', alt: 'NotePane 로고', width: 1450, height: 400 },
+    logo: { src: '/images/works/logo-notepane.webp', alt: 'NotePane 로고', width: 900, height: 248 },
     folio: 'Folio 02',
     title: 'NotePane',
     subtitle: 'Notion처럼 쓰는 편집기를 가진, 가벼운 메모·스티키 앱',
@@ -458,13 +458,13 @@ export const works: WorkProject[] = [
     ],
     gallery: [
       {
-        src: '/images/works/notepane-desk-light.png',
+        src: '/images/works/notepane-desk-light.webp',
         kind: 'wide',
         alt: 'NotePane의 사이드바 세션 목록과 체크리스트·표를 함께 보여 주는 블록 편집 화면',
         caption: '탭 세션 모드 — 여러 노트를 사이드바에 모아 두고 하나의 편집 창에서 전환.',
       },
       {
-        src: '/images/works/notepane-scatter.png',
+        src: '/images/works/notepane-scatter.webp',
         kind: 'wide',
         alt: '서로 다른 파스텔 색상의 노트 세 개를 독립된 창으로 펼쳐 놓은 NotePane 소개 이미지',
         caption: '스티키 윈도우 소개 이미지 — 같은 노트를 개별 창으로 펼쳐 두는 사용 방식.',

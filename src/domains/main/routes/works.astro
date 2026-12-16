@@ -32,13 +32,22 @@ const cardNumber = (folio: string) => folio.replace(/^Folio\s*/, '');
         <h2 id="works-contents-title" class="works-section__title">작업 목록 · {String(works.length).padStart(2, '0')}</h2>
 
         <ol class="works-index">
-          {works.map((project) => (
+          {works.map((project, index) => (
             <li class="works-index__item" data-works-card>
               <a class="works-index__link" href={`/works/${project.slug}/`} aria-labelledby={`folio-${project.slug}`}>
                 <span class="wb-tape works-index__tape" aria-hidden="true"></span>
                 <span class="works-index__photo">
                   <span class="works-index__cover" data-project={project.slug}>
-                    <img class="works-index__logo" src={project.logo.src} alt={project.slug === 'citewell' ? '' : project.logo.alt} loading="lazy" decoding="async" width={project.logo.width ?? 900} height={project.logo.height ?? 506} />
+                    <img
+                      class="works-index__logo"
+                      src={project.logo.src}
+                      alt={project.slug === 'citewell' ? '' : project.logo.alt}
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      fetchpriority={index === 0 ? 'high' : undefined}
+                      decoding="async"
+                      width={project.logo.width ?? 900}
+                      height={project.logo.height ?? 506}
+                    />
                     {project.slug === 'citewell' && <span class="works-index__cover-wordmark" aria-hidden="true">CiteWell</span>}
                     {project.slug === 'tablepeek' && <span class="works-index__cover-wordmark works-index__cover-wordmark--tablepeek" aria-hidden="true">Table<em>Peek</em></span>}
                   </span>
