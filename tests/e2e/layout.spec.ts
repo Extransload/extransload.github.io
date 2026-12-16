@@ -795,9 +795,45 @@ test('playroom lists Omokmaru, opens its board, and About introduces the site', 
   await expect(page.locator('#create')).toBeVisible();
   await expect(page.locator('#create')).toBeEnabled();
   await page.goto('/about/');
-  await expect(page.getByRole('heading', { level: 1, name: 'About' })).toBeVisible();
-  await expect(page.locator('.about-card a[href="/"]')).toHaveText('입구로 돌아가기');
+  await expect(page.getByRole('heading', { level: 1, name: '이승규 소개' })).toBeAttached();
+  await expect(page.locator('.now-item a[href="/"]')).toHaveText('입구로 돌아가기');
   await expect(page.locator('.site-header')).toHaveCount(0);
+});
+
+test('About walks a 3D trail of six stops and opens each one in a card', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/about/');
+  const trail = page.locator('.trail');
+  await expect(trail).toHaveClass(/is-3d/, { timeout: 20_000 });
+  const rail = page.locator('.trail-rail .rail-item');
+  await expect(rail).toHaveCount(6);
+
+  await rail.nth(3).click();
+  await expect(page.locator('.trail-sheet')).toHaveAttribute('data-open', 'true');
+  await expect(page.locator('.trail-sheet__title')).toHaveText('삼성 청년 SW 아카데미(SSAFY) 9기 · 서울캠퍼스');
+  // People photos follow the story; the building facts stay in "이곳은".
+  await expect(page.locator('.trail-sheet__story figcaption')).toHaveText('SSAFY에서 함께한 사람들');
+  await expect(page.locator('.trail-sheet__place .place__label')).toHaveText('이곳은');
+
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('.trail-sheet__title')).toHaveText('17사단 공병대대 · 영선반 공사행정병');
+  await expect(page.locator('.trail-sheet__when')).toHaveText('2018.06.11 – 2020.02.01');
+
+  await page.getByRole('tab', { name: '나라는 사람' }).click();
+  await expect(trail).toHaveAttribute('data-view', 'now');
+  await expect(page.locator('.now-list')).toBeVisible();
+  await expect(page.locator('.trail-sheet')).toHaveAttribute('data-open', 'false');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test('About keeps every stop readable without WebGL', async ({ page }) => {
+  await page.goto('/about/?nowebgl');
+  await expect(page.locator('.trail')).toHaveClass(/is-fallback/);
+  await expect(page.locator('.trail-list__item')).toHaveCount(6);
+  await expect(page.locator('.trail-list__where').first()).toBeVisible();
+  await expect(page.locator('.trail-list img[src="/images/about/inu.webp"]')).toBeAttached();
+  await expect(page.getByRole('heading', { level: 3, name: '일하는 방식' })).toBeVisible();
+  await expect(page.locator('.trail__canvas')).toBeHidden();
 });
 
 test.describe('Playroom animations stay active under reduced motion', () => {
@@ -1785,7 +1821,7 @@ test('short pages fill at least the viewport height', async ({ page }) => {
   // Independent spaces render through the main-space layout, which has its own
   // filling container rather than the blog shell's .site-content.
   const shortPages = [
-    { route: '/about/', container: '.about-dusk' },
+    { route: '/about/', container: '.trail' },
     { route: '/blog/categories/', container: '.site-content' },
     { route: '/guestbook/', container: '.guestbook-page' },
     { route: '/blog/posts/3/', container: '.site-content' },

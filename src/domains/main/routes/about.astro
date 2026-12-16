@@ -1,191 +1,184 @@
 ---
 import MainSpaceLayout from '../layouts/MainSpaceLayout.astro';
 import ChapterIsland from '../../../shared/components/ChapterIsland.astro';
-import { works } from '../data/work-archive';
+import { MOTTO, mapLinks, nowItems, trailStops } from '../data/about-trail';
 
 import '../styles/about.css';
 
-const work = (slug: string) => {
-  const project = works.find((item) => item.slug === slug);
-  if (!project) throw new Error(`About links to a missing work: ${slug}`);
-  return { href: `/works/${project.slug}/`, title: project.title };
-};
-const citewell = work('citewell');
-const degureure = work('degureure');
-const danchu = work('danchu');
-const tablepeek = work('tablepeek');
-const notepane = work('notepane');
-
-// Fixed positions keep the drifting particles identical between builds.
-const fireflies = [
-  [8, 62, 0, 9],
-  [17, 28, 2.4, 11],
-  [29, 78, 5.1, 8],
-  [41, 18, 1.2, 12],
-  [56, 70, 3.6, 10],
-  [66, 34, 6.3, 9],
-  [77, 82, 0.8, 11],
-  [86, 22, 4.4, 10],
-  [93, 56, 2.9, 12],
-];
-const leaves = [
-  [12, 0, 17, 'amber'],
-  [27, 6.5, 21, 'rust'],
-  [46, 3, 19, 'amber'],
-  [63, 10, 23, 'rust'],
-  [78, 1.5, 18, 'amber'],
-  [90, 8, 22, 'rust'],
-];
+const { tools, way, tent, contact } = nowItems;
 ---
 
 <MainSpaceLayout title="About — Extransload" description="이승규(Extransload)를 소개합니다." canonicalPath="/about/" space="about">
   <Fragment slot="head">
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+    <script is:inline>
+      // The 3D trail needs scripts; until it comes up (or if it never does) the plain text stays readable.
+      document.documentElement.classList.add('js');
+      setTimeout(() => {
+        const trail = document.querySelector('.trail');
+        if (trail && !trail.classList.contains('is-3d')) trail.classList.add('is-fallback');
+      }, 9000);
+    </script>
   </Fragment>
   <ChapterIsland current="about" />
-  <main class="about-dusk" aria-labelledby="about-title">
-    <div class="about-dusk__sky" aria-hidden="true">
-      {fireflies.map(([x, y, delay, duration]) => <span class="about-dusk__firefly" style={`--x: ${x}%; --y: ${y}%; --delay: -${delay}s; --duration: ${duration}s`}></span>)}
-      {leaves.map(([x, delay, duration, tone]) => <span class={`about-dusk__leaf about-dusk__leaf--${tone}`} style={`--x: ${x}%; --delay: -${delay}s; --duration: ${duration}s`}></span>)}
-    </div>
-
-    <div class="about-dusk__stage">
-      <header class="about-hero">
-        <div class="about-hero__text">
-          <h1 id="about-title" class="about-hero__name"><span class="about-hero__label">About</span> 이승규</h1>
-          <p class="about-hero__alias">Lee Seunggyu · Extransload</p>
+  <main>
+    <section class="trail" data-view="trail" aria-labelledby="trail-title">
+      <h1 id="trail-title" class="sr-only">이승규 소개</h1>
+      <div class="trail__canvas" aria-hidden="true"></div>
+      <p class="trail__loading" aria-hidden="true">오솔길을 준비하고 있어요…</p>
+      <div class="trail-top">
+        <div class="view-switch" role="tablist" aria-label="보기 전환">
+          <button class="view-switch__tab" type="button" role="tab" aria-selected="true" data-view-tab="trail">걸어온 길</button>
+          <button class="view-switch__tab" type="button" role="tab" aria-selected="false" data-view-tab="now">나라는 사람</button>
         </div>
+      </div>
+      <p class="trail__motto">{MOTTO}</p>
 
-        <svg class="about-isle" viewBox="0 0 320 310" aria-hidden="true" focusable="false">
-          <defs>
-            <radialGradient id="about-isle-glow">
-              <stop offset="0" stop-color="#ffb35c" stop-opacity="0.75" />
-              <stop offset="1" stop-color="#ffb35c" stop-opacity="0" />
-            </radialGradient>
-          </defs>
-          <g class="about-isle__body">
-            <circle class="about-isle__glow" cx="236" cy="104" r="64" fill="url(#about-isle-glow)" />
-            <path class="about-isle__root" d="M124 252 Q118 266 112 280 M206 244 Q212 256 208 268 M164 290 Q166 298 160 306" />
-            <path class="about-isle__rock-light" d="M30 186 L100 196 L124 252 L70 224 Z" />
-            <path class="about-isle__rock" d="M100 196 L190 197 L160 296 L124 252 Z" />
-            <path class="about-isle__rock-shade" d="M190 197 L290 186 L258 220 L214 246 Z" />
-            <path class="about-isle__rock-deep" d="M190 197 L214 246 L160 296 Z" />
-            <path class="about-isle__grass-edge" d="M30 184 Q160 206 290 184 L290 190 Q160 214 30 190 Z" />
-            <ellipse class="about-isle__grass" cx="160" cy="184" rx="130" ry="15" />
-            <path class="about-isle__trunk" d="M92 182 L96 112 L104 112 L108 182 Z" />
-            <g class="about-isle__crown">
-              <circle cx="100" cy="92" r="34" />
-              <circle cx="72" cy="104" r="24" />
-              <circle cx="128" cy="106" r="24" />
-              <circle class="about-isle__crown-dark" cx="86" cy="120" r="18" />
-              <circle class="about-isle__crown-dark" cx="116" cy="70" r="20" />
-            </g>
-            <path class="about-isle__book-cover" d="M146 186 L176 180 L206 186 L206 190 L176 185 L146 190 Z" />
-            <path class="about-isle__book" d="M148 184 Q162 174 176 179 L176 183 Q162 179 148 187 Z" />
-            <path class="about-isle__book about-isle__book--right" d="M176 179 Q190 174 204 184 L204 187 Q190 179 176 183 Z" />
-            <path class="about-isle__post" d="M234 182 L234 114" />
-            <path class="about-isle__cap" d="M224 100 L236 90 L248 100 Z" />
-            <rect class="about-isle__lamp" x="227" y="100" width="18" height="20" rx="3" />
-          </g>
-          <path class="about-isle__pebble" d="M22 236 L44 230 L50 240 L34 252 Z" />
-          <path class="about-isle__pebble about-isle__pebble--late" d="M276 250 L300 246 L304 256 L288 266 Z" />
-        </svg>
-
-        <p class="about-hero__line">끝까지 가면 내가 다 이겨.</p>
-      </header>
-
-      <article class="about-card" aria-label="이승규 소개">
-        <section class="about-section" aria-labelledby="about-now-title">
-          <h2 id="about-now-title" class="about-section__title">지금</h2>
-          <p class="about-now__role">
-            <span class="about-now__when">2023.12 – 현재</span>
-            리서치팩토리(Research Factory) 프로그램팀 주임
-          </p>
-          <p>논문의 참고문헌을 검증하고 형식을 바꾸는 <a href={citewell.href}>{citewell.title}</a>을 풀스택으로 만들고 있다.</p>
-          <p>저널마다 다른 논문 구조·스타일을 자동으로 바꾸는 논문 변환 프로그램(Manuscript Converter)도 만들었다.</p>
-        </section>
-
-        <section class="about-section" aria-labelledby="about-path-title">
-          <h2 id="about-path-title" class="about-section__title">걸어온 길</h2>
-          <ol class="about-path">
-            <li class="about-path__step">
-              <p class="about-path__when">2012 – 2015</p>
-              <div class="about-path__body">
-                <h3 class="about-path__where">인천상정고등학교</h3>
-                <p>사람들 앞에서 말하는 게 무서운 소심한 성격이었다. 그걸 깨고 싶어서 2학년 때 반장 선거에 나가 반장이 됐다. 처음엔 목소리가 떨렸지만 계속 앞에 서다 보니 익숙해졌다.</p>
-                <p>매달 첫날 아침 반 친구들 생일 이벤트를 열고, 학급비로 독서 코너를 만들었다.</p>
-              </div>
-            </li>
-            <li class="about-path__step">
-              <p class="about-path__when">2017 – 2023</p>
-              <div class="about-path__body">
-                <h3 class="about-path__where">인천대학교 컴퓨터공학과</h3>
-                <p>Python으로 공부했다. 머신러닝을 써서 AI 브레인스토밍 앱을 만들었는데, 발표용까지만 만들고 운영까지는 못 가고 망했다.</p>
-              </div>
-            </li>
-            <li class="about-path__step">
-              <p class="about-path__when">군 복무</p>
-              <div class="about-path__body">
-                <h3 class="about-path__where">공사행정계원</h3>
-                <p>처음 해 보는 일을 맡았다. 6개월 동안 밤에 따로 공부해서 사단에서 그 일을 맡는 핵심 인력이 됐다.</p>
-              </div>
-            </li>
-            <li class="about-path__step">
-              <p class="about-path__when">2023</p>
-              <div class="about-path__body">
-                <h3 class="about-path__where">삼성 청년 SW 아카데미(SSAFY) 9기 · 서울캠퍼스</h3>
-                <p>취업을 위해 Java 백엔드 개발자의 길을 걷겠다고 Java Spring을 배웠다. 팀 프로젝트는 모두 풀스택 자리에서 설계·인프라·핵심 기능을 맡았다.</p>
-                <p>
-                  <a href={degureure.href}>{degureure.title}</a>(1:1 웃음 참기 화상 대결)와 <a href={danchu.href}>{danchu.title}</a>(뉴스 단어 추측 게임)를 만들었다. 프론트엔드 팀원이 빠졌을 때는 대신 화면을 완성했다.
+      <h2 class="trail__heading">걸어온 길</h2>
+      <ol class="trail-list">
+        {
+          trailStops.map((stop) => {
+            const photos = stop.place?.photos;
+            const maps = stop.place && mapLinks(stop.place.mapQuery);
+            return (
+              <li class="trail-list__item" data-tag={stop.tag}>
+                <p class="trail-list__when" data-full={stop.whenFull}>
+                  {stop.when}
                 </p>
-              </div>
-            </li>
-            <li class="about-path__step">
-              <p class="about-path__when">2023.12 –</p>
-              <div class="about-path__body">
-                <h3 class="about-path__where">리서치팩토리</h3>
-                <p>프로그램팀 주임으로 일하고 있다.</p>
-              </div>
-            </li>
-            <li class="about-path__step">
-              <p class="about-path__when">요즘</p>
-              <div class="about-path__body">
-                <h3 class="about-path__where">만들고 싶던 도구</h3>
-                <p>
-                  AI가 똑똑해져서, 예전부터 만들고 싶던 도구를 직접 만들고 있다. 브라우저에서 쓰는 DB 툴 <a href={tablepeek.href}>{tablepeek.title}</a>, Notion 같은 편집기를 가진 메모 앱 <a href={notepane.href}>{notepane.title}</a>.
-                </p>
-              </div>
-            </li>
-          </ol>
-        </section>
+                <div class="trail-list__text">
+                  <h3 class="trail-list__where">{stop.title}</h3>
+                  <div class="trail-list__story">
+                    {stop.story.map((paragraph) => (
+                      <p set:html={paragraph} />
+                    ))}
+                  </div>
+                  {stop.place && maps && (
+                    <div class="place">
+                      {photos && (
+                        <figure class:list={['place__photo', { 'place__photo--pair': photos.items.length > 1 }]} data-kind={photos.kind === 'people' ? 'people' : undefined}>
+                          {photos.items.map((photo) => (
+                            <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" style={photo.position ? `object-position: ${photo.position}` : undefined} />
+                          ))}
+                          {(photos.caption || photos.credit) && (
+                            <figcaption>
+                              {photos.caption}
+                              {photos.credit && (
+                                <>
+                                  {photos.caption && ' · '}사진 출처:{' '}
+                                  <a href={photos.credit.href} target="_blank" rel="noopener">
+                                    {photos.credit.label}
+                                  </a>
+                                </>
+                              )}
+                            </figcaption>
+                          )}
+                        </figure>
+                      )}
+                      <div class="place__about">
+                        <p class="place__label">이곳은</p>
+                        <p class="place__address" set:html={stop.place.address} />
+                        <ul class="place__facts">
+                          {stop.place.facts.map((fact) => (
+                            <li>{fact}</li>
+                          ))}
+                        </ul>
+                        <p class="place__source">
+                          출처: <a href={stop.place.source.href}>{stop.place.source.label}</a>
+                        </p>
+                        <p class="place__maps">
+                          지도에서 보기: <a href={maps.naver}>네이버 지도</a> · <a href={maps.kakao}>카카오맵</a>
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </li>
+            );
+          })
+        }
+      </ol>
 
-        <section class="about-section" aria-labelledby="about-way-title">
-          <h2 id="about-way-title" class="about-section__title">일하는 방식</h2>
-          <p>나는 물건을 사도 설명서를 잘 안 읽는다. 일단 직접 만져 보고, 틀려 보면서 "아, 이거구나" 하고 안다. 시간도 더 걸리고 실수도 많다. 그래도 그 덕분에 처음 보는 것도 어떻게 돌아가는지 남들보다 빨리 감이 온다.</p>
-          <p>그래서 나는 직관적인 걸 좋아한다. 글을 읽어야만 알 수 있는 건 누구나 만들 수 있다.</p>
-          <p class="about-way__point">중요한 건 설명 없이도 딱 보면 아는 것이다.</p>
-        </section>
+      <h2 class="trail__heading">나라는 사람</h2>
+      <ul class="now-list" aria-label="나라는 사람">
+        <li class="now-item" data-area={tools.area} data-chip={tools.chip}>
+          <p class="now-item__kicker">{tools.kicker}</p>
+          <h3 class="now-item__title">{tools.title}</h3>
+          <div class="now-item__text"><p set:html={tools.text} /></div>
+        </li>
+        <li class="now-item" data-area={way.area} data-chip={way.chip}>
+          <p class="now-item__kicker">{way.kicker}</p>
+          <h3 class="now-item__title">{way.title}</h3>
+          <div class="now-item__text">
+            {way.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            <p class="now-point">{way.point}</p>
+          </div>
+        </li>
+        <li class="now-item" data-area={tent.area} data-chip={tent.chip}>
+          <p class="now-item__kicker">{tent.kicker}</p>
+          <h3 class="now-item__title">{tent.title}</h3>
+          <div class="now-item__text"><p>{tent.text}</p></div>
+        </li>
+        <li class="now-item" data-area={contact.area} data-chip={contact.chip}>
+          <p class="now-item__kicker">{contact.kicker}</p>
+          <h3 class="now-item__title">{contact.title}</h3>
+          <div class="now-item__text">
+            <ul>
+              {
+                contact.links.map((link) => (
+                  <li>
+                    <span class="now-contact__label">{link.label}</span>
+                    <a href={link.href}>{link.text}</a>
+                  </li>
+                ))
+              }
+            </ul>
+            <p><a href="/">입구로 돌아가기</a></p>
+          </div>
+        </li>
+      </ul>
 
-        <section class="about-section" aria-labelledby="about-more-title">
-          <h2 id="about-more-title" class="about-section__title">그 밖에</h2>
-          <ul class="about-more">
-            <li>친구 결혼식 사회를 맡았을 때, 3개월 동안 대본 20개 넘게 외워서 실수 없이 진행했다.</li>
-            <li>좋아하는 것: 오토캠핑.</li>
-          </ul>
-        </section>
+      <div class="now-labels" aria-hidden="true"></div>
 
-        <section class="about-section" aria-labelledby="about-contact-title">
-          <h2 id="about-contact-title" class="about-section__title">연락</h2>
-          <ul class="about-contact">
-            <li><span class="about-contact__label">GitHub</span><a href="https://github.com/Extransload">github.com/Extransload</a></li>
-            <li><span class="about-contact__label">이메일</span><a href="mailto:danger121@naver.com">danger121@naver.com</a></li>
-          </ul>
-        </section>
+      <aside class="trail-sheet" data-open="false" data-collapsed="false" aria-labelledby="trail-sheet-title" inert>
+        <header class="trail-sheet__head">
+          <div class="trail-sheet__heading">
+            <p class="trail-sheet__step"></p>
+            <p class="trail-sheet__when"></p>
+            <h3 id="trail-sheet-title" class="trail-sheet__title" aria-live="polite"></h3>
+          </div>
+          <div class="trail-sheet__tools">
+            <button class="trail-btn" type="button" data-card-next>다음 길로 <span aria-hidden="true">›</span></button>
+            <button class="trail-ghost" type="button" data-sheet-toggle aria-expanded="true">접기</button>
+          </div>
+        </header>
+        <div class="trail-sheet__body">
+          <div class="trail-sheet__visual"></div>
+          <div class="trail-sheet__info">
+            <div class="trail-sheet__story"></div>
+            <div class="trail-sheet__place"></div>
+          </div>
+        </div>
+      </aside>
 
-        <footer class="about-card__foot">
-          <a class="about-card__home" href="/">입구로 돌아가기</a>
-        </footer>
-      </article>
-    </div>
+      <p class="trail-hint" data-show="false" aria-hidden="true">← → 또는 표지판을 눌러 걸어 보세요</p>
+
+      <nav class="trail-dock" aria-label="걸어온 길의 모든 지점">
+        <button class="trail-step" type="button" data-prev aria-label="이전 지점으로">‹</button>
+        <ol class="trail-rail"></ol>
+        <button class="trail-step" type="button" data-next-stop aria-label="다음 지점으로">›</button>
+      </nav>
+    </section>
   </main>
 </MainSpaceLayout>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('.trail');
+  if (stage) {
+    import('../scripts/about-trail')
+      .then(({ startAboutTrail }) => startAboutTrail(stage))
+      .catch((error: unknown) => {
+        stage.classList.add('is-fallback');
+        console.error(error);
+      });
+  }
+</script>
