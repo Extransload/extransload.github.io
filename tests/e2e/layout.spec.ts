@@ -252,6 +252,8 @@ test('splash follows the link immediately without waiting for hover', async ({ p
 test('splash keyboard focus follows editorial order and draws the same contour', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
+  // The chapters stay hidden behind the loader until the 3D backdrop is ready, and hidden links cannot take focus.
+  await expect(page.locator('a.splash-stop').first()).toBeVisible();
   await page.locator('a.splash-stop').first().focus();
   for (const chapter of splashChapters) {
     const stop = page.locator(`#${chapter.id}`);
