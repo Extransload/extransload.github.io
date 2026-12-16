@@ -26,9 +26,9 @@ xcode-select --install
 
 해결 후
 
-![](/images/posts/macos-xcrun-error-invalied-active-developer-path/56e722f4cf3a1f08a0f9.png)
+![](/images/posts/macos-xcrun-error-invalied-active-developer-path/56e722f4cf3a1f08a0f9.webp)
 
-![](/images/posts/macos-xcrun-error-invalied-active-developer-path/6f442076331308888dc4.png)
+![](/images/posts/macos-xcrun-error-invalied-active-developer-path/6f442076331308888dc4.webp)
 
 출처
 

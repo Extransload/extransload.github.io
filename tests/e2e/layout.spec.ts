@@ -795,7 +795,7 @@ test('playroom lists Omokmaru, opens its board, and About introduces the site', 
   await expect(page.locator('#create')).toBeVisible();
   await expect(page.locator('#create')).toBeEnabled();
   await page.goto('/about/');
-  await expect(page.getByRole('heading', { level: 1, name: '이승규 소개' })).toBeAttached();
+  await expect(page.getByRole('heading', { level: 1, name: 'About · 이승규 소개' })).toBeAttached();
   await expect(page.locator('.now-item a[href="/"]')).toHaveText('입구로 돌아가기');
   await expect(page.locator('.site-header')).toHaveCount(0);
 });

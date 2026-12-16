@@ -12,6 +12,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import type { ChapterId } from '../data/splash-chapters';
 import { damp, glowTexture, loadImage, medallion } from './splash-pieces';
 import { SUBJECT_WIDTH, WORLDS, rng } from './splash-worlds';
+import { fontStylesheetsReady } from '../../../shared/scripts/font-stylesheets';
 
 const COUNT = 5;
 /** How much of each region's own backdrop covers the leather (the rest shows through). */
@@ -88,7 +89,7 @@ export async function mountSplashBackdrop(trail: HTMLElement) {
   const [paper, crest] = await Promise.all([
     loadImage('/article-manuscript-paper-texture.webp'),
     loadImage('/images/splash-crest-embroidered.webp'),
-    document.fonts.load(`italic 500 38px "Cormorant Garamond"`),
+    fontStylesheetsReady().then(() => document.fonts.load(`italic 500 38px "Cormorant Garamond"`)),
   ]);
   const kit = { paper, crest, glow: glowTexture() };
 

@@ -45,9 +45,9 @@ WSL와 연결하고 싶으면 무료로는 VSCode를 사용하면 된다.
 
 기존 프로젝트를 열어준다.
 
-![](/images/posts/window-linux-feat-pycharm-django/f5b6dafd662eaf56fce4.png)
+![](/images/posts/window-linux-feat-pycharm-django/f5b6dafd662eaf56fce4.webp)
 
-![](/images/posts/window-linux-feat-pycharm-django/d0247af7bbcabd632a95.png)
+![](/images/posts/window-linux-feat-pycharm-django/d0247af7bbcabd632a95.webp)
 
 이제 인터프리터(Interpreter)를 설정해야한다.
 
@@ -55,23 +55,23 @@ WSL와 연결하고 싶으면 무료로는 VSCode를 사용하면 된다.
 
 오른쪽 하단 윈도우 작업표시줄의 시간부분 위에 usr/bin/python3이 default를 클릭한 뒤, Interpreter Settings...를 클릭해준다.
 
-![](/images/posts/window-linux-feat-pycharm-django/e506a9c51713a0cd1eec.png)
+![](/images/posts/window-linux-feat-pycharm-django/e506a9c51713a0cd1eec.webp)
 
 Add Interpreter를 클릭 후 On WSL ...을 눌러준다.
 
-![](/images/posts/window-linux-feat-pycharm-django/6e8a0bb20c593b591c5e.png)
+![](/images/posts/window-linux-feat-pycharm-django/6e8a0bb20c593b591c5e.webp)
 
 현재 깔린 ubuntu버전을 자동으로 읽어온다.
 
 Next를 눌러준다.
 
-![](/images/posts/window-linux-feat-pycharm-django/03b0311a61c537d25530.png)
+![](/images/posts/window-linux-feat-pycharm-django/03b0311a61c537d25530.webp)
 
 왼쪽의 System Interpreter로 들어가서
 
 본인이 사용하고 싶은 interpreter 경로를 적어주면 된다.
 
-![](/images/posts/window-linux-feat-pycharm-django/0b1276b2a45daae8cb99.png)
+![](/images/posts/window-linux-feat-pycharm-django/0b1276b2a45daae8cb99.webp)
 
 나는 /home/gyu/Project/server\_dev/.venv/bin/python 경로에 있다.
 
@@ -85,15 +85,15 @@ Next를 눌러준다.
 
 이 부분은 다음과 같이 해결할 수 있었다.
 
-![](/images/posts/window-linux-feat-pycharm-django/57b7acf7146e750e5f32.png)
+![](/images/posts/window-linux-feat-pycharm-django/57b7acf7146e750e5f32.webp)
 
 실행 버튼 왼쪽의 Edit COnfigurations... 클릭
 
-![](/images/posts/window-linux-feat-pycharm-django/932c23b1a0fe14e8afe8.png)
+![](/images/posts/window-linux-feat-pycharm-django/932c23b1a0fe14e8afe8.webp)
 
 Python Configuration을 새로 만들어 준 뒤
 
-![](/images/posts/window-linux-feat-pycharm-django/f91e2aecaa7cbd905588.png)
+![](/images/posts/window-linux-feat-pycharm-django/f91e2aecaa7cbd905588.webp)
 
 Name : Runserver
 
@@ -105,6 +105,6 @@ Parameters : runserver
 
 프로젝트 실행을 눌러보면
 
-![](/images/posts/window-linux-feat-pycharm-django/33234b727d68b60def55.png)
+![](/images/posts/window-linux-feat-pycharm-django/33234b727d68b60def55.webp)
 
 잘 돌아가는 것을 볼 수 있다.

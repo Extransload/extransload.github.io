@@ -1,6 +1,7 @@
 ---
 import MainSpaceLayout from '../layouts/MainSpaceLayout.astro';
 import ChapterIsland from '../../../shared/components/ChapterIsland.astro';
+import GoogleFonts from '../../../shared/components/GoogleFonts.astro';
 import WorkIcon from '../components/WorkIcon.astro';
 import { works, patents, papers } from '../data/work-archive';
 
@@ -12,7 +13,7 @@ const cardNumber = (folio: string) => folio.replace(/^Folio\s*/, '');
 
 <MainSpaceLayout title="Works — Extransload" description="문제를 제품으로 바꾸며 쌓아 온 Extransload의 작업 기록" canonicalPath="/works/" space="works">
   <Fragment slot="head">
-    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet" />
+    <GoogleFonts href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" />
   </Fragment>
   <ChapterIsland current="works" />
   <main class="works-page" aria-labelledby="works-title" data-works-scroll data-works-view="index">

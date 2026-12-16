@@ -23,7 +23,7 @@ python의 가상환경으로는 크게 2가지가 있습니다.
 
 먼저 python 버전 체크!!
 
-![](/images/posts/python-venv/6c280ec91b3733c491dd.png)
+![](/images/posts/python-venv/6c280ec91b3733c491dd.webp)
 
 네 저는 3.10.5 버전을 사용하고있습니다.
 
@@ -35,7 +35,7 @@ python -m venv '가상환경 이름'
 
 저는 .venv라는 이름으로 생성하였습니다.
 
-![](/images/posts/python-venv/7e373fcfb809be22a852.png)
+![](/images/posts/python-venv/7e373fcfb809be22a852.webp)
 
 아무것도 안보이죠?
 
@@ -45,7 +45,7 @@ python -m venv '가상환경 이름'
 ls -a
 ```
 
-![](/images/posts/python-venv/c89cb2de15ba5edbcf03.png)
+![](/images/posts/python-venv/c89cb2de15ba5edbcf03.webp)
 
 이제 보입니다.이유는... 파일명 앞에 '.'을 붙이면 이 파일 및 폴더를 숨겨라란 뜻이며,
 
@@ -61,7 +61,7 @@ source .venv/bin/activate
 . .venv/bin/activate
 ```
 
-![](/images/posts/python-venv/cf1e36cdd43fb0efa284.png)
+![](/images/posts/python-venv/cf1e36cdd43fb0efa284.webp)
 
 비활성화 하기 위해선 아래와 같이 쳐줍니다
 

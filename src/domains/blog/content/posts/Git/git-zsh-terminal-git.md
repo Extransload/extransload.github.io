@@ -31,7 +31,7 @@ git add -i
 
 ### interactive 모드 메뉴
 
-![](/images/posts/git-zsh-terminal-git/f49ac4ba26e01dcc6574.png)
+![](/images/posts/git-zsh-terminal-git/f49ac4ba26e01dcc6574.webp)
 
 git add -i를 실행하면 스테이징되지 않은 파일 목록을 먼저 보여주고 이후 다음과 같은 메뉴가 나타납니다.
 

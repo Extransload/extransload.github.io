@@ -9,6 +9,7 @@ import PageLoader from '../../../shared/components/PageLoader.astro';
 import ScrollProgress from '../../../shared/components/ScrollProgress.astro';
 import ImageLightbox from '../../../shared/components/ImageLightbox.astro';
 import SeoHead from '../../../shared/components/SeoHead.astro';
+import GoogleFonts from '../../../shared/components/GoogleFonts.astro';
 
 interface Props {
   title: string;
@@ -35,9 +36,7 @@ const {
     <meta name="viewport" content="width=device-width" />
     <SeoHead title={title} description={description} canonicalPath={canonicalPath} />
     <link rel="preload" as="image" href="/works-leather-texture-v2.webp" fetchpriority="high" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet" />
+    <GoogleFonts preconnect href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+KR:wght@400;500;600&display=swap" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <title>{title}</title>

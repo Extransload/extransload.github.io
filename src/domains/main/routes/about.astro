@@ -1,6 +1,7 @@
 ---
 import MainSpaceLayout from '../layouts/MainSpaceLayout.astro';
 import ChapterIsland from '../../../shared/components/ChapterIsland.astro';
+import GoogleFonts from '../../../shared/components/GoogleFonts.astro';
 import { MOTTO, mapLinks, nowItems, trailStops } from '../data/about-trail';
 
 import '../styles/about.css';
@@ -10,7 +11,7 @@ const { tools, way, tent, contact } = nowItems;
 
 <MainSpaceLayout title="About — Extransload" description="이승규(Extransload)를 소개합니다." canonicalPath="/about/" space="about">
   <Fragment slot="head">
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+    <GoogleFonts href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&display=swap" />
     <script is:inline>
       // The 3D trail needs scripts; until it comes up (or if it never does) the plain text stays readable.
       document.documentElement.classList.add('js');
@@ -23,7 +24,7 @@ const { tools, way, tent, contact } = nowItems;
   <ChapterIsland current="about" />
   <main>
     <section class="trail" data-view="trail" aria-labelledby="trail-title">
-      <h1 id="trail-title" class="sr-only">이승규 소개</h1>
+      <h1 id="trail-title" class="sr-only">About · 이승규 소개</h1>
       <div class="trail__canvas" aria-hidden="true"></div>
       <p class="trail__loading" aria-hidden="true">오솔길을 준비하고 있어요…</p>
       <div class="trail-top">

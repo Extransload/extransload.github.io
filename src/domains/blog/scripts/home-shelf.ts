@@ -5,6 +5,7 @@
 // keyboard and screen reader path; the canvas is decoration over them.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { fontStylesheetsReady } from '../../../shared/scripts/font-stylesheets';
 
 type Book = {
   name: string;
@@ -214,12 +215,14 @@ export async function mountHomeShelf(host: HTMLElement) {
 
   // Spines are drawn once, so wait (briefly) for the page fonts they use.
   const fontTimeout = Promise.withResolvers<void>();
-  window.setTimeout(fontTimeout.resolve, 1500);
+  window.setTimeout(fontTimeout.resolve, 3000);
   await Promise.race([
-    Promise.all([
-      document.fonts.load(`700 64px "Cormorant Garamond"`),
-      document.fonts.load(`700 64px "Noto Serif KR"`, '일상'),
-    ]),
+    fontStylesheetsReady().then(() =>
+      Promise.all([
+        document.fonts.load(`700 64px "Cormorant Garamond"`),
+        document.fonts.load(`700 64px "Noto Serif KR"`, '일상'),
+      ]),
+    ),
     fontTimeout.promise,
   ]);
 

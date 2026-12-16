@@ -23,11 +23,11 @@ Django로 app 생성
 python manage.py startapp appname
 ```
 
-![](/images/posts/python-django-drf-django-restframework/972f39691e72aed8de2c.png)
+![](/images/posts/python-django-drf-django-restframework/972f39691e72aed8de2c.webp)
 
 app을 만들게 되면, 아래와 같이프로젝트 안에 login이라는 폴더가 생성된다.
 
-![](/images/posts/python-django-drf-django-restframework/52deb953fcb33e1abbfc.png)
+![](/images/posts/python-django-drf-django-restframework/52deb953fcb33e1abbfc.webp)
 
 그 다음에는
 
@@ -102,7 +102,7 @@ python manage.py sqlmigrate app_name migration_name
 
 2. python manage.py migrate app\_name zero 마이그레이션을 초기화
 
-![](/images/posts/python-django-drf-django-restframework/911ac0a79fa3d4b5994a.png)
+![](/images/posts/python-django-drf-django-restframework/911ac0a79fa3d4b5994a.webp)
 
 login\_user 테이블이 생성되었다.
 
@@ -124,7 +124,7 @@ pip install djangorestframework
 
 settings.py의 INSTALLED\_APP에 'rest\_framework'추가 해준다.
 
-![](/images/posts/python-django-drf-django-restframework/36da804dd2440e30aa63.png)
+![](/images/posts/python-django-drf-django-restframework/36da804dd2440e30aa63.webp)
 
 login앱 폴더의 views.py 파일에 새로운 api call을 만든다.
 
@@ -224,9 +224,9 @@ Postman으로 요청을 보내 보았다.
 
 잘 들어간 것을 볼 수 있다.
 
-![](/images/posts/python-django-drf-django-restframework/920fae28f5a3e372ce95.png)
+![](/images/posts/python-django-drf-django-restframework/920fae28f5a3e372ce95.webp)
 
-![](/images/posts/python-django-drf-django-restframework/a497c3926c28a24d0ba6.png)
+![](/images/posts/python-django-drf-django-restframework/a497c3926c28a24d0ba6.webp)
 
 ### api 수정 - 유효성 검증(Validation)
 
@@ -292,7 +292,7 @@ unique 옵션은 default값으로 False이다. True로 설정할 경우, DB에�
 
 유효성 검증의 순서는 models.py에서 먼저 하고 통과했을 경우 views.py에서 검증한다.
 
-![](/images/posts/python-django-drf-django-restframework/95a97720608dee5a5a11.png)
+![](/images/posts/python-django-drf-django-restframework/95a97720608dee5a5a11.webp)
 
 중복처리 외에도 특수문자 불가능, 숫자로 시작 불가능, 길이 제한 등 여러 조건을 설정해야 할 상황도 존재한다. 그건 그때 가서 구글링 해야겠다.
 
@@ -373,7 +373,7 @@ views.py에서는 make\_password라는 django의 기본 함수를 사용하여 u
 
 암호화한 비밀번호를 보내준다.
 
-![](/images/posts/python-django-drf-django-restframework/59d7c3519618221674f2.png)
+![](/images/posts/python-django-drf-django-restframework/59d7c3519618221674f2.webp)
 
 이 비밀번호는 복호화가 불가능하다.
 

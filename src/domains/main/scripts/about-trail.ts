@@ -3,6 +3,7 @@
 // the scene reads it back, so no-WebGL browsers simply keep the plain list.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { fontStylesheetsReady } from '../../../shared/scripts/font-stylesheets';
 
 type View = 'trail' | 'now';
 /** What a click lands on: a stop's signpost/object, a clearing object, or a stretch of path. */
@@ -92,11 +93,13 @@ export async function startAboutTrail(stage: HTMLElement) {
     const SANS = '"IBM Plex Sans KR", "Apple SD Gothic Neo", sans-serif';
     const SERIF = '"Noto Serif KR", "AppleMyungjo", serif';
     await Promise.race([
-      Promise.all([
-        document.fonts.load(`600 64px ${SANS}`, '2012 – 2015 2018 – 2020 2023.09 나 걸어온 길 일하는 방식'),
-        document.fonts.load(`700 80px ${SERIF}`, motto),
-      ]),
-      new Promise((resolve) => setTimeout(resolve, 2500)),
+      fontStylesheetsReady().then(() =>
+        Promise.all([
+          document.fonts.load(`600 64px ${SANS}`, '2012 – 2015 2018 – 2020 2023.09 나 걸어온 길 일하는 방식'),
+          document.fonts.load(`700 80px ${SERIF}`, motto),
+        ]),
+      ),
+      new Promise((resolve) => setTimeout(resolve, 3000)),
     ]);
 
     const { clamp, lerp } = THREE.MathUtils;

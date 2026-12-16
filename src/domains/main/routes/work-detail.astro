@@ -1,6 +1,7 @@
 ---
 import MainSpaceLayout from '../layouts/MainSpaceLayout.astro';
 import ChapterIsland from '../../../shared/components/ChapterIsland.astro';
+import GoogleFonts from '../../../shared/components/GoogleFonts.astro';
 import { works, patents, papers, type WorkProject } from '../data/work-archive';
 import '../styles/space-works.css';
 import '../styles/work-doc.css';
@@ -32,7 +33,7 @@ const galleryGroups = [
   space="works"
 >
   <Fragment slot="head">
-    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet" />
+    <GoogleFonts href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" />
   </Fragment>
   <ChapterIsland current="works" />
   <main class="work-doc" aria-labelledby="work-title" data-work-doc>

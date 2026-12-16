@@ -10,6 +10,7 @@ import '../../../shared/themes/light.css';
 import '../styles/playroom-index.css';
 import '../styles/door.css';
 import DoorIcon from '../components/DoorIcon.astro';
+import GoogleFonts from '../../../shared/components/GoogleFonts.astro';
 
 // A fixed seed keeps the star field identical between builds and the dev server.
 let seed = 20261214;
@@ -35,9 +36,7 @@ const stars = Array.from({ length: 34 }, (_, index) => ({
     <meta name="theme-color" content="#140f2a" />
     <title>Playroom — Extransload</title>
     <SeoHead title="Playroom — Extransload" description="Extransload Playroom의 게임 목록" canonicalPath="/playroom/" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Gowun+Dodum&family=Jua&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+    <GoogleFonts preconnect href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Gowun+Dodum&family=Jua&family=Nunito:wght@400;600;700&display=swap" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <script is:inline>
       if (new URLSearchParams(location.search).has('room'))

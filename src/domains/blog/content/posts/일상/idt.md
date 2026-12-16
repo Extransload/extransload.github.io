@@ -7,7 +7,7 @@ tags: ["서류","아시아나IDT","취업","코딩테스트"]
 slug: "idt"
 draft: false
 ---
-![](/images/posts/idt/f226e898d00e13173f47.png)
+![](/images/posts/idt/f226e898d00e13173f47.webp)
 
 나는 이 지원 공고를 보고 \[시스템 운영 및 개발\] 직군에 지원했다
 

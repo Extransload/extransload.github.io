@@ -2,13 +2,14 @@
 import MainSpaceLayout from '../layouts/MainSpaceLayout.astro';
 import ChapterIsland from '../../../shared/components/ChapterIsland.astro';
 import Comments from '../../../shared/components/Comments.astro';
+import GoogleFonts from '../../../shared/components/GoogleFonts.astro';
 
 import '../styles/guestbook.css';
 ---
 
 <MainSpaceLayout title="방명록 — Extransload" description="Extransload 방명록" canonicalPath="/guestbook/" space="guestbook">
   <Fragment slot="head">
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <GoogleFonts href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" />
   </Fragment>
   <ChapterIsland current="guestbook" />
   <main class="guestbook-page" aria-labelledby="guestbook-title">

@@ -13,7 +13,7 @@ draft: false
 
 적성진단 공부한답시고 교보문고 가서 \[SSAFY 삼성 청년 SW 아카데미 SW적성진단 5일완성\]이란 책을 샀는데
 
-![](/images/posts/ssafy-sw/cb06f34ac3364c180b99.png)
+![](/images/posts/ssafy-sw/cb06f34ac3364c180b99.webp)
 
 샀는데!! 시험 치르기 5일 전에 공지사항을 봤더니 전공자는 코테로 본다고 하더군요..?
 
@@ -45,7 +45,7 @@ SW Exper Academy 기준으로 D1~D3(백준 기준 최대 실버1)문제 정도�
 
 제 알고리즘 실력을 살짝 말씀드리자면 저는 백준 골드5티어이고...(실버 양치기가 좀 많아요) 프로그래머스 3단계는 시간이 많이 주어지면 풀 수 있는 정도의 실력입니다.
 
-![](/images/posts/ssafy-sw/40400b2ee6f0219a4dd3.png)
+![](/images/posts/ssafy-sw/40400b2ee6f0219a4dd3.webp)
 
 이제 면접 스터디와 전공CS지식 공부하며 면접대비를 해야겠네요!!!!
 
@@ -73,7 +73,7 @@ SW Exper Academy 기준으로 D1~D3(백준 기준 최대 실버1)문제 정도�
 
 ㅜ구
 
-![](/images/posts/ssafy-sw/9a923181b700db7ade7f.png)
+![](/images/posts/ssafy-sw/9a923181b700db7ade7f.webp)
 
 합격했습니다...
 

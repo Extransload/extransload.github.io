@@ -28,7 +28,7 @@ git commit -m '1st cmt'
 git push -u origin main
 ```
 
-![](/images/posts/python-django-aws-ec-github/0b36f1bc230ea08f5b7f.png)
+![](/images/posts/python-django-aws-ec-github/0b36f1bc230ea08f5b7f.webp)
 
 짝짞짞ㄱ짜!!
 
@@ -36,7 +36,7 @@ git push -u origin main
 
 ec2 서버에 들어가봅시다!
 
-![](/images/posts/python-django-aws-ec-github/c532a1318fa275f76c45.png)
+![](/images/posts/python-django-aws-ec-github/c532a1318fa275f76c45.webp)
 
 먼저 python과 pip를 설치해봅니다
 
@@ -59,7 +59,7 @@ sudo apt install python3.10
 curl -sS https://bootstrap.pypa.io/get-pip.py | python3.10
 ```
 
-![](/images/posts/python-django-aws-ec-github/104dbdfa7f222c2741bf.png)
+![](/images/posts/python-django-aws-ec-github/104dbdfa7f222c2741bf.webp)
 
 잘 설치 됐네요
 
@@ -77,7 +77,7 @@ curl -sS https://bootstrap.pypa.io/get-pip.py | python3.10
 
 먼저, 파이썬3.10의 위치를 찾아줄게요
 
-![](/images/posts/python-django-aws-ec-github/ed5c77f6fbee7c5ed392.png)
+![](/images/posts/python-django-aws-ec-github/ed5c77f6fbee7c5ed392.webp)
 
 이렇게 확인해보니 링크된 폴더에 파이썬이 여러 버전이 깔려있네요 ㄷ ㄷ
 
@@ -108,13 +108,13 @@ sudo update-alternatives --config python
 
 을 입력해주면 아래와 같이 설정되어있는 python 버전 선택 메뉴가 등장하게 되는데,
 
-![](/images/posts/python-django-aws-ec-github/08c0ccb1853c3e6524be.png)
+![](/images/posts/python-django-aws-ec-github/08c0ccb1853c3e6524be.webp)
 
 원하는 Selection의 번호를 입력하고 Enter를 누르면 python의 해당 버전으로 default path로 설정됩니다.
 
 뭐 이방법 말고 저는 bash 쓰니까 .bashrc에 PATH 설정해줘도 되긴 합니다. 이부분은 pass
 
-![](/images/posts/python-django-aws-ec-github/59614ec935c65bec5506.png)
+![](/images/posts/python-django-aws-ec-github/59614ec935c65bec5506.webp)
 
 이러고 나서 python -m venv .venv를 입력해서 가상환경을 설정했으나...
 
@@ -150,7 +150,7 @@ python -m venv .venv
 
 를 입력하게되면, '.venv'라는 이름으로 가상환경이 생깁니다.
 
-![](/images/posts/python-django-aws-ec-github/c57c43d404e471b2652c.png)
+![](/images/posts/python-django-aws-ec-github/c57c43d404e471b2652c.webp)
 
 잘 됐네요 ㅎㅎ
 
@@ -172,7 +172,7 @@ pip freeze > requirements.txt
 
 이걸 git에 등록하고 push한 뒤, 서버에서 pull로 받아봅니다.
 
-![](/images/posts/python-django-aws-ec-github/512bec6c5f2885a6ca78.png)
+![](/images/posts/python-django-aws-ec-github/512bec6c5f2885a6ca78.webp)
 
 push는 리모트와 브런치가 정해졌다면, 다음과 같이 하면 됩니다.
 
@@ -194,7 +194,7 @@ git fetch
 git pull origin main
 ```
 
-![](/images/posts/python-django-aws-ec-github/672c89e9eef97efc35ed.png)
+![](/images/posts/python-django-aws-ec-github/672c89e9eef97efc35ed.webp)
 
 잘 내려받았습니다.
 
@@ -221,7 +221,7 @@ sudo apt-get install python3.10-dev libmysqlclient-dev gcc # python 버전에 �
 python manage.py runserver
 ```
 
-![](/images/posts/python-django-aws-ec-github/1116abe47272a16e0088.png)
+![](/images/posts/python-django-aws-ec-github/1116abe47272a16e0088.webp)
 
 성공했슴돠~!~~!!~!
 
@@ -239,7 +239,7 @@ python manage.py migrate
 
 입력후 다시 서버 가동 하면?
 
-![](/images/posts/python-django-aws-ec-github/3bfd75064f1db2fc2391.png)
+![](/images/posts/python-django-aws-ec-github/3bfd75064f1db2fc2391.webp)
 
 잘 되는 것 같은데요? 자 이제 127.0.0.1:8000로 들어가봅니다.
 
@@ -257,7 +257,7 @@ python manage.py migrate
 
 해볼게요
 
-![](/images/posts/python-django-aws-ec-github/581148b78a2f18790cf9.png)
+![](/images/posts/python-django-aws-ec-github/581148b78a2f18790cf9.webp)
 
 잘 되네요 ㅎㅎ
 

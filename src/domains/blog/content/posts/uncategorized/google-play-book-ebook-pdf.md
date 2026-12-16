@@ -30,7 +30,7 @@ eBook을 PDF로 추출하고 사용하기 위해서는 eBook 파일을 ACSM용 E
 
 그 다음 내 라이브러리에 가서 아래 그림과 같이 책 오른쪽 하단의 메뉴를 누르고 내보내기 버튼을 누르면 파일 다운이 가능합니다.
 
-![](/images/posts/google-play-book-ebook-pdf/bef16b237bb65620407d.png)
+![](/images/posts/google-play-book-ebook-pdf/bef16b237bb65620407d.webp)
 
 파일이름\_EPUB.ACSM 파일이 다운이 될 텐데, 이 파일을 Adobe에서 제공하는 프로그램으로 PDF로 변환할 수 있습니다.
 
@@ -46,27 +46,27 @@ drm removal tool은 굉장히 여러가지 있는데, 저는 개인적으로는 
 
 위 링크를 따라가면 아래와 같은 화면이 보일 텐데 자신의 OS에 맞게 다운로드해줍니다.
 
-![](/images/posts/google-play-book-ebook-pdf/ca940dc24d3b932eebc6.png)
+![](/images/posts/google-play-book-ebook-pdf/ca940dc24d3b932eebc6.webp)
 
 다운 받고 실행시켜보면 아래와 같은 화면을 볼 수 있습니다.
 
-![](/images/posts/google-play-book-ebook-pdf/2069baccc59358dea246.png)
+![](/images/posts/google-play-book-ebook-pdf/2069baccc59358dea246.webp)
 
-![](/images/posts/google-play-book-ebook-pdf/c1a0623e817b8ee3a463.png)
+![](/images/posts/google-play-book-ebook-pdf/c1a0623e817b8ee3a463.webp)
 
 만약 컴퓨터를 승인하라고 나온다면 왼쪽 하단에 'ID 없이 컴퓨터를 승인하고싶습니다' 체크를 해주세요.
 
 그 다음, 다운 받은 ACSM 파일을 드래그해서 올려놓으면 아래와 같이 등록됩니다.
 
-![](/images/posts/google-play-book-ebook-pdf/15cd941828e50346e7f9.png)
+![](/images/posts/google-play-book-ebook-pdf/15cd941828e50346e7f9.webp)
 
-![](/images/posts/google-play-book-ebook-pdf/b0b8b2139aa6f291a462.png)
+![](/images/posts/google-play-book-ebook-pdf/b0b8b2139aa6f291a462.webp)
 
 만약 이런 E\_GOOGLE\_DEVICE\_LIMIT\_REACHED라는 에러가 뜬다면 adobe 계정으로 컴퓨터를 승인해서 뜬 것이니, 승인을 지워주시기 바랍니다.지금 까지 과정으로 ACSM 확장자로 된 ebook 파일을 읽을 수 있습니다.
 
 파일 경로는 추가된 항목의 우클릭을 하고 항목 정보를 누르면 볼 수 있습니다.
 
-![](/images/posts/google-play-book-ebook-pdf/85b5ff1728825182ebcd.png)
+![](/images/posts/google-play-book-ebook-pdf/85b5ff1728825182ebcd.webp)
 
 근데 이 경로를 따라 추출된 파일을 열면 아무것도 뜨지 않는데요. DRM이 걸려있기 때문입니다.
 
@@ -84,13 +84,13 @@ drm removal tool은 굉장히 여러가지 있는데, 저는 개인적으로는 
 
 다음과 같은 화면이 뜨는데요.
 
-![](/images/posts/google-play-book-ebook-pdf/9257628c8513946824b1.png)
+![](/images/posts/google-play-book-ebook-pdf/9257628c8513946824b1.webp)
 
 무료로 5번 까지는 해주기 때문에, Continue를 누르면 됩니다.
 
 전 2번 남았네요
 
-![](/images/posts/google-play-book-ebook-pdf/6cf53603547dddc9ca16.jpg)
+![](/images/posts/google-play-book-ebook-pdf/6cf53603547dddc9ca16.webp)
 
 그럼 이 화면으로 나오는데, 여기에 방금 추출한 파일을 드래그 한 뒤 Remove DRM을 누르면
 

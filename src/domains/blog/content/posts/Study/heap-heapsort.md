@@ -19,7 +19,7 @@ Java에서는 PriorityQueue를 구현하기 위해서 Heap(힙)을 사용하였�
 
 **이진트리**
 
-![](/images/posts/heap-heapsort/3afe365c96fe8101e8fa.png)
+![](/images/posts/heap-heapsort/3afe365c96fe8101e8fa.webp)
 
 완전 이진 트리 O 완전 이진 트리 X자 그럼 Heap에 대해 알아보자.
 
@@ -37,7 +37,7 @@ MaxHeap을 이해하면 Min Heap은 자연스럽게 이해가 가능하기 때�
 
 완전 이진 트리이면서 모든 부모노드가 자식노드보다 큰 경우를 말한다.
 
-![](/images/posts/heap-heapsort/042c9ecfd913a2ec3905.png)
+![](/images/posts/heap-heapsort/042c9ecfd913a2ec3905.webp)
 
 최대 힙위와 같이 최대 힙 구조에서 루트 노드 12가 가장 높은 우선순위를 가지며
 
@@ -49,7 +49,7 @@ MaxHeap을 이해하면 Min Heap은 자연스럽게 이해가 가능하기 때�
 
 그렇다면 Max Heap은 어떻게 만들고, 어떻게 꺼내는지에 대한 과정을 알아보겠다.
 
-![](/images/posts/heap-heapsort/01229cbe311f129f5f21.png)
+![](/images/posts/heap-heapsort/01229cbe311f129f5f21.webp)
 
 위와 같이 완전 이진트리가 있다고 하자.
 
@@ -61,13 +61,13 @@ MaxHeap을 이해하면 Min Heap은 자연스럽게 이해가 가능하기 때�
 
 heapify의 과정을 그림으로 알아보자.
 
-![](/images/posts/heap-heapsort/d0c25f1431422ab278ad.png)
+![](/images/posts/heap-heapsort/d0c25f1431422ab278ad.webp)
 
 여기서 가장 작은 Sub Tree는 7, 5, 4이다.
 
 완전 이진트리는 왼쪽부터 자식을 채워넣기 때문에 heapify는 오른쪽에서부터 수행한다.
 
-![](/images/posts/heap-heapsort/76db95203af420715ed2.png)
+![](/images/posts/heap-heapsort/76db95203af420715ed2.webp)
 
 빨간색 친 네모 부분을 Sub Tree로 본다면 4는 루트 노드가 된다.
 
@@ -75,25 +75,25 @@ heapify의 과정을 그림으로 알아보자.
 
 (구현에서는 최대 깊이에 대해서는 수행하지 않는다. 어차피 자식이 없기 때문에)
 
-![](/images/posts/heap-heapsort/730fffffd04e96f04164.png)
+![](/images/posts/heap-heapsort/730fffffd04e96f04164.webp)
 
 그 다음으로 처음 자식을 갖게 되는 Sub Tree의 루트노드는 3이다.
 
 자식 4가 부모 3보다 크기때문에 부모 노드와 바꿔준다.
 
-![](/images/posts/heap-heapsort/1d170705a67d1beacfb0.png)
+![](/images/posts/heap-heapsort/1d170705a67d1beacfb0.webp)
 
 이렇게 부모 노드와 자식 노드가 바뀌는 Swap 과정이 한 번 일어나게 되면, 바뀌어진 자식 노드에 대해 다시 heapify를 수행하고, Max Heap 구조를 만족시킬 때까지 반복한다.
 
-![](/images/posts/heap-heapsort/a7b98bbbfa49f1e49e58.png)
+![](/images/posts/heap-heapsort/a7b98bbbfa49f1e49e58.webp)
 
 3의 자식은 없으므로 Max Heap구조를 만족시켰기 때문에 다음으로 넘어간다.
 
-![](/images/posts/heap-heapsort/234a0d52871d982d248d.png)
+![](/images/posts/heap-heapsort/234a0d52871d982d248d.webp)
 
 그 다음으로 볼 것은 루트 노드가 10인 Sub Tree인데, 이 Sub Tree는 Max Heap 구조를 만족시키므로 넘어간다.
 
-![](/images/posts/heap-heapsort/231e8059d8f41071ade3.png)
+![](/images/posts/heap-heapsort/231e8059d8f41071ade3.webp)
 
 마지막 으로 볼 루트 노드가 2인 Sub Tree이다. 이 Sub Tree는 Max Heap 구조를 만족시키지 않는다.
 
@@ -101,13 +101,13 @@ heapify의 과정을 그림으로 알아보자.
 
 Max Heap 에서의 heapify는 자식 노드 중, 가장 큰 것과 swap이 일어나고,
 
-![](/images/posts/heap-heapsort/84d4dc896e7f734bd1ad.png)
+![](/images/posts/heap-heapsort/84d4dc896e7f734bd1ad.webp)
 
 바뀌어진 자식 노드에 대해 반복적으로 heapify를 수행하면 다음과 같다.
 
-![](/images/posts/heap-heapsort/476a99b4f37fb4d5c05e.png)
+![](/images/posts/heap-heapsort/476a99b4f37fb4d5c05e.webp)
 
-![](/images/posts/heap-heapsort/82c2421e38877ef59639.png)
+![](/images/posts/heap-heapsort/82c2421e38877ef59639.webp)
 
 이렇게 heapify 과정을 통해 모든 Sub Tree에 대해 Max Heap 구조를 만족시키게 하여 전체 Tree를 Max Heap 구조로 만들었다.
 
@@ -125,31 +125,31 @@ Max Heap에서 pop연산을 하게 되면 가장 큰 값(루트 노드)이 나�
 
 그림으로 보면 다음과 같다.
 
-![](/images/posts/heap-heapsort/2b044a63c403dda68d93.png)
+![](/images/posts/heap-heapsort/2b044a63c403dda68d93.webp)
 
-루트 노드와 맨 뒤 원소를 swap![](/images/posts/heap-heapsort/9c3424a7d54fb09fc28e.png)
+루트 노드와 맨 뒤 원소를 swap![](/images/posts/heap-heapsort/9c3424a7d54fb09fc28e.webp)
 
-heapify 수행 -1![](/images/posts/heap-heapsort/67fabf0063d139abe3c4.png)
+heapify 수행 -1![](/images/posts/heap-heapsort/67fabf0063d139abe3c4.webp)
 
-heapify 수행 -2![](/images/posts/heap-heapsort/23ab61e936f712a33064.png)
+heapify 수행 -2![](/images/posts/heap-heapsort/23ab61e936f712a33064.webp)
 
-heapify 수행-3![](/images/posts/heap-heapsort/1a7c65b2f9404d95edeb.png)
+heapify 수행-3![](/images/posts/heap-heapsort/1a7c65b2f9404d95edeb.webp)
 
 이렇게 pop을 한 번 하면 노랗게 칠해진 노드를 제외하면 Max Heap 구조를 유지할 수 있다.
 
 이러한 방식으로 그 다음 루트 노드인 7을 제거한다면 다음과 같다.
 
-![](/images/posts/heap-heapsort/3daa3423062468f22e3c.png)
+![](/images/posts/heap-heapsort/3daa3423062468f22e3c.webp)
 
-7과 3 swap![](/images/posts/heap-heapsort/0acd8882ea33de4bc3b4.png)
+7과 3 swap![](/images/posts/heap-heapsort/0acd8882ea33de4bc3b4.webp)
 
-heapify 수행 -1![](/images/posts/heap-heapsort/3f4a30d607c9d626ce9e.png)
+heapify 수행 -1![](/images/posts/heap-heapsort/3f4a30d607c9d626ce9e.webp)
 
-heapify 수행 -2![](/images/posts/heap-heapsort/536dc83e845ccb99638b.png)
+heapify 수행 -2![](/images/posts/heap-heapsort/536dc83e845ccb99638b.webp)
 
 이런 식으로 우선수위가 높은 것을 맨 뒤 노드와 swap하고 heapify를 수행한다면, 루트 노드에는 그 다음 우선순위인 노드가 들어가게 되며
 
-![](/images/posts/heap-heapsort/9dddc895be2ec24d895b.png)
+![](/images/posts/heap-heapsort/9dddc895be2ec24d895b.webp)
 
 결국 위와 같은 상태를 볼 수 있다.
 

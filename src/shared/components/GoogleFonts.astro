@@ -1,0 +1,22 @@
+---
+// Loads a Google Fonts stylesheet without blocking the first paint: the CSS is
+// fetched as a preload and switched to a stylesheet once it arrives. Canvas
+// code that draws with these fonts waits for it via fontStylesheetsReady().
+interface Props {
+  href: string;
+  preconnect?: boolean;
+}
+
+const { href, preconnect = false } = Astro.props;
+---
+
+{
+  preconnect && (
+    <>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    </>
+  )
+}
+<link rel="preload" as="style" href={href} data-font-stylesheet onload="this.onload=null;this.rel='stylesheet'" />
+<noscript><link rel="stylesheet" href={href} /></noscript>

@@ -17,21 +17,21 @@ draft: false
 
 하나는 예~전에 만들었다가 폐기됐었던 거였다.
 
-![](/images/posts/mac-github-support-for-password-authentication-was-removed-on/ca9e0132d87364ba23aa.png)
+![](/images/posts/mac-github-support-for-password-authentication-was-removed-on/ca9e0132d87364ba23aa.webp)
 
-![](/images/posts/mac-github-support-for-password-authentication-was-removed-on/149e032f14c48d5e6a04.png)
+![](/images/posts/mac-github-support-for-password-authentication-was-removed-on/149e032f14c48d5e6a04.webp)
 
 근데 21년 8월꺼를 우클릭해서 삭제해려해도 안됐다.
 
 그래서 그냥 새로 토큰을 만들고, access key를 복사하고
 
-![](/images/posts/mac-github-support-for-password-authentication-was-removed-on/182e505c156cda0f8674.png)
+![](/images/posts/mac-github-support-for-password-authentication-was-removed-on/182e505c156cda0f8674.webp)
 
 위 키체인의 정보를 수정해주었다.
 
-![](/images/posts/mac-github-support-for-password-authentication-was-removed-on/98f7d6eec42f9269a39b.png)
+![](/images/posts/mac-github-support-for-password-authentication-was-removed-on/98f7d6eec42f9269a39b.webp)
 
-![](/images/posts/mac-github-support-for-password-authentication-was-removed-on/89285a9ce8a8e6b93a28.png)
+![](/images/posts/mac-github-support-for-password-authentication-was-removed-on/89285a9ce8a8e6b93a28.webp)
 
 글고 저장하고,
 
@@ -56,7 +56,7 @@ git push -u origin main
 
 을 해주니
 
-![](/images/posts/mac-github-support-for-password-authentication-was-removed-on/57f1f3593e616d1442c6.png)
+![](/images/posts/mac-github-support-for-password-authentication-was-removed-on/57f1f3593e616d1442c6.webp)
 
 정상적으로 됐다...
 

@@ -21,4 +21,4 @@ sudo apt-get install python3.10-dev
 
 을 해주니 해결되었다.
 
-![](/images/posts/python-django-pip-install-uwsgi-error-failed-buliding-wheel-for-uwsgi/287fd1630a66b126ae48.png)
+![](/images/posts/python-django-pip-install-uwsgi-error-failed-buliding-wheel-for-uwsgi/287fd1630a66b126ae48.webp)

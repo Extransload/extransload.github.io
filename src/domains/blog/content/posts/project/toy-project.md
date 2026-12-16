@@ -136,7 +136,7 @@ DB는 MySQL을 connection 시켜주었습니다.
 
 코드를 실행하고 다음과 같이 데이터를 모았습니다. ㅎㅎ
 
-![](/images/posts/toy-project/8b9774f416294dfaa552.png)
+![](/images/posts/toy-project/8b9774f416294dfaa552.webp)
 
 2010년부터 긁어았죠이제 이 데이터로 어떻게 요리를 할까.. 고민중입니다. ㅋㅋ
 
